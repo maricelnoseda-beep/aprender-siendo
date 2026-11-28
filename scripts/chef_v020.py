@@ -218,7 +218,7 @@ def ampliar(G, R_, log):
             opciones=[{"id": p["id"], "txt": p["txt"]} for p in mal], correctas_una_de=[mal[2]["id"], mal[3]["id"]], tipo_error="error_no_detectado",
             pista1="Leé en orden y pensá si se puede hacer así.", ok="Revisaste el orden y encontraste el error."))
     for a, b in [("Lavar la fruta", "Poner la fruta en el bol"), ("Estirar la masa", "Poner la masa en la fuente"), ("Mezclar la masa", "Estirar la masa"), ("Abrir los cereales", "Repartir los cereales"),
-                 ("Batir el huevo", "Sumar la harina"), ("Formar las bolitas", "Pasarlas por coco"), ("Rellenar las tapas", "Cerrar las empanadas"), ("Poner el pan en el plato", "Poner el queso sobre el pan")]:
+                 ("Batir el huevo", "Sumar la harina"), ("Formar las bolitas", "Pasarlas por coco"), ("Rellenar las tapas", "Cerrar las empanadas"), ("Poner el pan en el plato", "Poner el queso y el tomate sobre el pan")]:
         add("4-espacio", "facil", dict(formato="elegir", consigna="¿Qué tiene que pasar antes?", pregunta=f"Para: «{b}».", opciones=[{"id": "a", "txt": a}, {"id": "b", "txt": b}, {"id": "c", "txt": "Servir en los platos"}],
             correcta="a", tipo_error="dependencia_rota", pista1="¿Qué hace falta para poder hacerlo?", ok="Pensaste qué hace falta antes."))
     for c, ok_, malas in [("Mientras se hornea la pizza, ¿qué podemos hacer?", "Poner la mesa", ["Sacar la pizza", "Cortar la pizza"]),

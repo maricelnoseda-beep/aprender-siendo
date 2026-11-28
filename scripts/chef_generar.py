@@ -14,7 +14,7 @@ import json, pathlib, random
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
 dest = raiz / "app" / "herramientas" / "chef"
-VERSION, FECHA = "0.2.1-prueba", "2026-11-24"
+VERSION, FECHA = "0.2.2-prueba", "2026-11-28"
 VALIDADO = "validado por PSP-SR (RT-CHF-001-R v1.0, pendiente de aprobación de la supervisora)"
 PEND = "pendiente de PSP-SR (prototipo v0.1.0, RT-CHF-001 v1.0)"
 R = random.Random(16)
@@ -104,7 +104,7 @@ RECETAS = [
   dict(id="sandwich_queso", nombre="Sándwiches de pan con queso", dulce=False, coccion=False, horno=False, porciones=2, tiempo="corto", region="todo el país",
        ingredientes=["pan_miga", "queso", "tomate"], utensilios=["plato", "cuchillo"], sin_tacc="pan_sin_tacc",
        pasos=[P("cortar", "cuchillo", "tomate", "El adulto corta el tomate", momento="antes"), P("colocar", "plato", "pan_miga", "Poner el pan en el plato"),
-              P("colocar", "plato", "queso", "Poner el queso sobre el pan"), P("completar", "plato", "pan_miga", "Tapar con otro pan")]),
+              P("colocar", "plato", "queso", "Poner el queso y el tomate sobre el pan"), P("completar", "plato", "pan_miga", "Tapar con otro pan")]),
   dict(id="yogur_cereales", nombre="Yogur con cereales y fruta", dulce=True, coccion=False, horno=False, porciones=1, tiempo="corto", region="todo el país",
        ingredientes=["yogur", "cereales", "banana"], utensilios=["bol", "cuchara", "cuchillo"], sin_tacc="arroz",
        pasos=[P("cortar", "cuchillo", "banana", "El adulto corta la banana", momento="antes"), P("colocar", "bol", "yogur", "Poner el yogur en el bol"),
@@ -631,7 +631,7 @@ TEXTOS = {
                       "8": ["Hacer un plan", "Pedir una pista", "Buscar otra opción cuando faltó algo", "Revisar al final"]},
             "ayudo_extra_13_18": {"3": ["Usar la calculadora"]},
             "oral": "Pedile que te cuente cómo lo hizo, sin mirar la pantalla. Escuchá sin corregir.", "con_adulto_3_5": "En 3 a 5 años, «Contar» se hace con la persona adulta."},
- "adulto": {"intro": "Banco v0.2.1 de prueba: PSP-SR validó 562 ítems (RT-CHF-001-R v1.4) y 23 ítems corregidos esperan su revisión. Falta la aprobación de la supervisora.",
+ "adulto": {"intro": "Banco v0.2.2 de prueba: PSP-SR validó 568 ítems (RT-CHF-001-R v1.5) y 17 ítems corregidos esperan su revisión. Falta la aprobación de la supervisora.",
    "parlante": "Ningún texto suena solo: tocá el parlante para escuchar cualquier texto.", "letra": "La letra es un apoyo de acceso. Si hay un ejercicio en curso, el cambio rige desde el siguiente.",
    "libre": "En modo libre, quien juega no ve Estación, grado ni variante. Pasar de Zona a Espacio nunca es automático.",
    "sinExposicion": "Sin exposición breve en «Los retos del chef» (el modelo queda a la vista)", "sinArrastre": "Arrastrar es opcional: siempre se puede tocar y después tocar el destino.",
@@ -764,10 +764,15 @@ for v in variantes:   # la ficha publica las recetas que usan los ítems nuevos,
 modulo["minimos_por_combinacion"]["_nota"] = "T12; rige desde 0.2.0: 8 ítems por variante y grado en 3–5 y 12 en 6–8 y 9–12, donde la ficha los ofrece."
 # RT-CHF-001-R v1.4, O1 (decisión D5): orden parcial de los pasos; cambia solo cómo se corrigen los ítems de ordenar (también los nuevos de v0.2.x)
 import chef_o1
+# RT-CHF-001-R v1.5, sección 4: 1-espacio-i5 y estado clínico de los 19 ítems que validó la v1.3
+import chef_psp_v15
+chef_psp_v15.aplicar(_R, _B, CAMBIOS)
 O1_ITEMS = chef_o1.aplicar(_R, _B, CAMBIOS)
 # RT-CHF-001-R v1.4, sección 3: los 22 ítems para corregir y el estado clínico (350 nuevos y 7 cambiados, validados)
 import chef_psp_v14
 V14 = chef_psp_v14.aplicar(_R, _B, V020, CAMBIOS)
+# RT-CHF-001-R v1.5 en el banco v0.2.2: T26, «Rinde más porciones», antes_de validado y estado clínico
+V15 = chef_psp_v15.banco_v022(_R, _B, V14, chef_o1, CAMBIOS)
 import os
 if os.environ.get("CHEF_LOG"): print("\n".join(CAMBIOS[_n0:]))
 

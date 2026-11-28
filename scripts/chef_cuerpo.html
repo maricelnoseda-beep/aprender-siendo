@@ -369,6 +369,8 @@ const Motor = (() => {
           const esperado = []; for (let i = 0; i < k.length; i++) for (let j = 0; j < k.length; j++) if (i !== j && antes(k[i], k[j])) esperado.push(e.pasos[i].id + ">" + e.pasos[j].id);
           if (libres.length && !e.orden_parcial) E.push(`${pos}: ordenar con un solo orden aceptado, pero ${libres[0]} se pueden intercambiar (O1)`);
           if (e.orden_parcial && (decl.size !== esperado.length || esperado.some((x) => !decl.has(x)))) E.push(`${pos}: el orden parcial no coincide con el de la receta (O1)`);
+          if (k.length > 1 && !esperado.length) E.push(`${pos}: ordenar en el que todo orden vale; falta un paso que dependa de otro (T26)`);
+          if (!/validado por PSP-SR/.test(rec.antes_de_estado || "")) E.push(`${pos}: ordenar con una receta cuyo antes_de no validó PSP-SR (RT-CHF-001-R v1.5, 2.3)`);
         }
         // C1: en un ítem de dulce o salado no entra una receta de «los dos», y la correcta tiene el sabor pedido
         const sab = (rid) => (REC[rid] || {}).sabor;

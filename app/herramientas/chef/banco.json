@@ -1,8 +1,8 @@
 {
- "version": "0.2.1-prueba",
- "fecha": "2026-11-24",
+ "version": "0.2.2-prueba",
+ "fecha": "2026-11-28",
  "fec": "FEC-016 v0.3",
- "estado": "validado por PSP-SR en RT-CHF-001-R v1.4, salvo 23 ítems corregidos a revisar; pendiente de la supervisora",
+ "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), salvo 17 ítems corregidos a revisar; pendiente de la supervisora",
  "ingredientes": {
   "harina": {
    "nombre": "harina",
@@ -737,7 +737,7 @@
    "con_adulto_3_5": "En 3 a 5 años, «Contar» se hace con la persona adulta."
   },
   "adulto": {
-   "intro": "Banco v0.2.1 de prueba: PSP-SR validó 562 ítems (RT-CHF-001-R v1.4) y 23 ítems corregidos esperan su revisión. Falta la aprobación de la supervisora.",
+   "intro": "Banco v0.2.2 de prueba: PSP-SR validó 568 ítems (RT-CHF-001-R v1.5) y 17 ítems corregidos esperan su revisión. Falta la aprobación de la supervisora.",
    "parlante": "Ningún texto suena solo: tocá el parlante para escuchar cualquier texto.",
    "letra": "La letra es un apoyo de acceso. Si hay un ejercicio en curso, el cambio rige desde el siguiente.",
    "libre": "En modo libre, quien juega no ve Estación, grado ni variante. Pasar de Zona a Espacio nunca es automático.",
@@ -2243,8 +2243,8 @@
      ],
      "pista1": "Mirá los ingredientes de cada tarjeta.",
      "ok": "Revisaste los ingredientes de cada receta.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-zona-d8",
      "rutas": [
@@ -3030,8 +3030,8 @@
      ],
      "pista1": "Fijate las porciones y si hace falta horno.",
      "ok": "Pensaste en cuántos son y en lo que hay.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "id": "1-espacio-i5",
      "rutas": [
       "13-18"
@@ -3376,7 +3376,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3403,11 +3403,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3438,7 +3438,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3465,11 +3465,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3500,7 +3500,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3527,11 +3527,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3562,7 +3562,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3589,11 +3589,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3624,7 +3624,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3647,8 +3647,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d5",
      "rutas": [
@@ -3687,7 +3687,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3710,8 +3710,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d6",
      "rutas": [
@@ -3750,7 +3750,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3773,8 +3773,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d7",
      "rutas": [
@@ -3813,7 +3813,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3836,8 +3836,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d8",
      "rutas": [
@@ -3876,7 +3876,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3899,8 +3899,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d9",
      "rutas": [
@@ -3939,7 +3939,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -3962,8 +3962,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d10",
      "rutas": [
@@ -4002,7 +4002,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -4025,8 +4025,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d11",
      "rutas": [
@@ -4065,7 +4065,7 @@
       },
       {
        "id": "alcanza",
-       "txt": "Alcanza para todos"
+       "txt": "Rinde más porciones"
       }
      ],
      "validas": [
@@ -4088,8 +4088,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d12",
      "rutas": [
@@ -8280,8 +8280,8 @@
      "correcta": "no",
      "pista1": "Una docena son 12.",
      "ok": "Usaste que una docena son 12.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "3-zona-d7",
      "rutas": [
@@ -8313,8 +8313,8 @@
      "correcta": "no",
      "pista1": "Una docena son 12.",
      "ok": "Usaste que una docena son 12.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "3-zona-d8",
      "rutas": [
@@ -9882,7 +9882,7 @@
       },
       {
        "id": "p2",
-       "txt": "Poner el queso sobre el pan",
+       "txt": "Poner el queso y el tomate sobre el pan",
        "accion": "colocar",
        "utensilio": "plato",
        "adulto": false
@@ -10182,6 +10182,16 @@
      ],
      "dimension": [
       "autonomia"
+     ],
+     "orden_parcial": [
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p2",
+       "p3"
+      ]
      ]
     }
    ],
@@ -10578,7 +10588,7 @@
       },
       {
        "id": "p2",
-       "txt": "Poner el queso sobre el pan",
+       "txt": "Poner el queso y el tomate sobre el pan",
        "accion": "colocar",
        "utensilio": "plato",
        "adulto": false
@@ -10608,6 +10618,28 @@
      ],
      "dimension": [
       "informacion"
+     ],
+     "orden_parcial": [
+      [
+       "p0",
+       "p2"
+      ],
+      [
+       "p0",
+       "p3"
+      ],
+      [
+       "p1",
+       "p2"
+      ],
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p2",
+       "p3"
+      ]
      ]
     },
     {
@@ -10663,14 +10695,6 @@
       "informacion"
      ],
      "orden_parcial": [
-      [
-       "p0",
-       "p1"
-      ],
-      [
-       "p0",
-       "p2"
-      ],
       [
        "p0",
        "p3"
@@ -10849,6 +10873,40 @@
      ],
      "dimension": [
       "informacion"
+     ],
+     "orden_parcial": [
+      [
+       "p0",
+       "p1"
+      ],
+      [
+       "p0",
+       "p3"
+      ],
+      [
+       "p0",
+       "p4"
+      ],
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p1",
+       "p4"
+      ],
+      [
+       "p2",
+       "p3"
+      ],
+      [
+       "p2",
+       "p4"
+      ],
+      [
+       "p3",
+       "p4"
+      ]
      ]
     },
     {
@@ -10962,6 +11020,24 @@
      ],
      "dimension": [
       "informacion"
+     ],
+     "orden_parcial": [
+      [
+       "p0",
+       "p2"
+      ],
+      [
+       "p0",
+       "p3"
+      ],
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p2",
+       "p3"
+      ]
      ]
     }
    ],
@@ -11185,8 +11261,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d5",
      "rutas": [
@@ -11232,8 +11308,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d6",
      "rutas": [
@@ -11279,8 +11355,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d7",
      "rutas": [
@@ -11326,8 +11402,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d8",
      "rutas": [
@@ -11373,8 +11449,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d9",
      "rutas": [
@@ -11420,8 +11496,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d10",
      "rutas": [
@@ -11467,8 +11543,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d11",
      "rutas": [
@@ -11514,8 +11590,8 @@
      "tipo_error": "error_no_detectado",
      "pista1": "Leé en orden y pensá si se puede hacer así.",
      "ok": "Revisaste el orden y encontraste el error.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-zona-d12",
      "rutas": [
@@ -11903,7 +11979,7 @@
     {
      "formato": "elegir",
      "consigna": "¿Qué tiene que pasar antes?",
-     "pregunta": "Para: «Poner el queso sobre el pan».",
+     "pregunta": "Para: «Poner el queso y el tomate sobre el pan».",
      "opciones": [
       {
        "id": "a",
@@ -11911,7 +11987,7 @@
       },
       {
        "id": "b",
-       "txt": "Poner el queso sobre el pan"
+       "txt": "Poner el queso y el tomate sobre el pan"
       },
       {
        "id": "c",
@@ -12336,8 +12412,8 @@
      "correcta": "ok",
      "pista1": "¿Qué se puede hacer sin esperar?",
      "ok": "Usaste el tiempo de espera.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "4-espacio-i13",
      "rutas": [
@@ -18718,8 +18794,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f5",
      "rutas": [
@@ -18755,8 +18831,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f6",
      "rutas": [
@@ -18792,8 +18868,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f7",
      "rutas": [
@@ -18829,8 +18905,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f8",
      "rutas": [
@@ -18866,8 +18942,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f9",
      "rutas": [
@@ -18903,8 +18979,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f10",
      "rutas": [
@@ -18940,8 +19016,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f11",
      "rutas": [
@@ -18977,8 +19053,8 @@
      "tipo_error": "palabra_equivocada",
      "pista1": "¿Qué se usa para eso en la cocina?",
      "ok": "Elegiste la palabra que completa la frase.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "6-espacio-f12",
      "rutas": [
@@ -19491,14 +19567,6 @@
      "orden_parcial": [
       [
        "p0",
-       "p1"
-      ],
-      [
-       "p0",
-       "p2"
-      ],
-      [
-       "p0",
        "p3"
       ],
       [
@@ -19532,7 +19600,7 @@
       },
       {
        "id": "p2",
-       "txt": "Poner el queso sobre el pan",
+       "txt": "Poner el queso y el tomate sobre el pan",
        "accion": "colocar",
        "utensilio": "plato",
        "adulto": false
@@ -19557,7 +19625,29 @@
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "validado por PSP-SR",
+     "orden_parcial": [
+      [
+       "p0",
+       "p2"
+      ],
+      [
+       "p0",
+       "p3"
+      ],
+      [
+       "p1",
+       "p2"
+      ],
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p2",
+       "p3"
+      ]
+     ]
     },
     {
      "formato": "ordenar",
@@ -20034,6 +20124,28 @@
      "dimension": [
       "planificacion",
       "resolucion"
+     ],
+     "orden_parcial": [
+      [
+       "p0",
+       "p2"
+      ],
+      [
+       "p0",
+       "p3"
+      ],
+      [
+       "p1",
+       "p2"
+      ],
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p2",
+       "p3"
+      ]
      ]
     }
    ]
@@ -20298,7 +20410,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -20767,7 +20879,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -22116,7 +22228,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -22407,7 +22519,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -23412,7 +23524,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -24099,7 +24211,7 @@
      "opciones": [
       {
        "id": "ok",
-       "txt": "Poner el queso sobre el pan"
+       "txt": "Poner el queso y el tomate sobre el pan"
       },
       {
        "id": "m1",
@@ -24366,7 +24478,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -24486,14 +24604,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -24526,7 +24654,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -24738,14 +24866,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -24778,7 +24916,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -25137,7 +25275,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -25390,11 +25534,31 @@
          "accion": "lavar",
          "utensilio": "colador",
          "adulto": false
+        },
+        {
+         "id": "p3",
+         "txt": "Poner todo en el bol",
+         "accion": "colocar",
+         "utensilio": "bol",
+         "adulto": false
         }
        ],
        "modelo_disponible": true,
        "ok": "Ordenaste los pasos.",
-       "orden_parcial": []
+       "orden_parcial": [
+        [
+         "p0",
+         "p3"
+        ],
+        [
+         "p1",
+         "p3"
+        ],
+        [
+         "p2",
+         "p3"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -25436,8 +25600,8 @@
      ],
      "apoyo_por_etapa": 2,
      "ok": "Hiciste toda la receta.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "8-zona-f10",
      "rutas": [
@@ -26351,14 +26515,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -26391,7 +26565,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -26773,7 +26947,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p1"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -26910,7 +27090,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -27050,7 +27236,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -27606,7 +27802,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -27742,11 +27944,31 @@
          "accion": "lavar",
          "utensilio": "colador",
          "adulto": false
+        },
+        {
+         "id": "p3",
+         "txt": "Poner todo en el bol",
+         "accion": "colocar",
+         "utensilio": "bol",
+         "adulto": false
         }
        ],
        "modelo_disponible": true,
        "ok": "Ordenaste los pasos.",
-       "orden_parcial": []
+       "orden_parcial": [
+        [
+         "p0",
+         "p3"
+        ],
+        [
+         "p1",
+         "p3"
+        ],
+        [
+         "p2",
+         "p3"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -27792,12 +28014,12 @@
       "6-8",
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "autonomia",
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -27882,7 +28104,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p1"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -28579,7 +28807,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -28857,7 +29095,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -29158,11 +29402,31 @@
          "accion": "lavar",
          "utensilio": "colador",
          "adulto": false
+        },
+        {
+         "id": "p3",
+         "txt": "Poner todo en el bol",
+         "accion": "colocar",
+         "utensilio": "bol",
+         "adulto": false
         }
        ],
        "modelo_disponible": true,
        "ok": "Ordenaste los pasos.",
-       "orden_parcial": []
+       "orden_parcial": [
+        [
+         "p0",
+         "p3"
+        ],
+        [
+         "p1",
+         "p3"
+        ],
+        [
+         "p2",
+         "p3"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -29208,12 +29472,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "relaciones",
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -29652,7 +29916,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -29985,14 +30259,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -30025,7 +30309,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -30817,7 +31101,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -31351,11 +31645,31 @@
          "accion": "lavar",
          "utensilio": "colador",
          "adulto": false
+        },
+        {
+         "id": "p3",
+         "txt": "Poner todo en el bol",
+         "accion": "colocar",
+         "utensilio": "bol",
+         "adulto": false
         }
        ],
        "modelo_disponible": true,
        "ok": "Ordenaste los pasos.",
-       "orden_parcial": []
+       "orden_parcial": [
+        [
+         "p0",
+         "p3"
+        ],
+        [
+         "p1",
+         "p3"
+        ],
+        [
+         "p2",
+         "p3"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -31428,12 +31742,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "dimension": [
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -31937,7 +32251,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -32315,14 +32639,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -32382,7 +32716,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -32730,7 +33064,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       }
      ],
      "apoyo_por_etapa": 0,
@@ -32827,11 +33167,31 @@
          "accion": "lavar",
          "utensilio": "colador",
          "adulto": false
+        },
+        {
+         "id": "p3",
+         "txt": "Poner todo en el bol",
+         "accion": "colocar",
+         "utensilio": "bol",
+         "adulto": false
         }
        ],
        "modelo_disponible": true,
        "ok": "Ordenaste los pasos.",
-       "orden_parcial": []
+       "orden_parcial": [
+        [
+         "p0",
+         "p3"
+        ],
+        [
+         "p1",
+         "p3"
+        ],
+        [
+         "p2",
+         "p3"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -32929,8 +33289,8 @@
      "apoyo_por_etapa": 0,
      "como_salio": true,
      "ok": "Resolviste los imprevistos.",
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.4), pendiente de aprobación de la supervisora",
-     "estado_clinico": "validado por PSP-SR",
+     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
      "nuevo_v020": true,
      "id": "8-espacio-i10",
      "rutas": [
@@ -33896,7 +34256,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -34563,7 +34933,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p1"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -35008,7 +35384,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -35231,7 +35613,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -35979,8 +36367,8 @@
      "apoyo_por_etapa": 0,
      "como_salio": true,
      "ok": "Resolviste los imprevistos.",
-     "estado": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.4, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "8-espacio-d11",
      "rutas": [

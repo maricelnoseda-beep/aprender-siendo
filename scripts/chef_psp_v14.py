@@ -44,8 +44,8 @@ def aplicar(R, B, V020, log):
         it = IT[f"6-espacio-f{k}"]; assert "en tu casa" in it["pista1"]
         it["pista1"] = PISTA_COCINA; corr(it["id"], f"pista «{PISTA_COCINA}»")
     # 1-espacio-i5: la misma regla
-    it = IT["1-espacio-i5"]; assert it["consigna"].startswith("Hay juntada en tu casa.")
-    it["consigna"] = it["consigna"].replace("Hay juntada en tu casa.", "Hoy hay juntada."); corr(it["id"], f"consigna «{it['consigna']}»")
+    it = IT["1-espacio-i5"]   # desde la v0.1.6 lo corrige antes chef_psp_v15 (RT-CHF-001-R v1.5, 4.3)
+    it["consigna"] = it["consigna"].replace("Hay juntada en tu casa.", "Hoy hay juntada."); assert it["consigna"].startswith("Hoy hay juntada."); corr(it["id"], f"consigna «{it['consigna']}»")
 
     # 4-zona-d5 a d12: el error en distintos lugares
     for iid, k in PAR_4ZD.items():
