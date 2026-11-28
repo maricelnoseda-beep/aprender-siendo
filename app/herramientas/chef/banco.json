@@ -1,8 +1,8 @@
 {
- "version": "0.1.5-prueba",
- "fecha": "2026-11-24",
+ "version": "0.1.6-prueba",
+ "fecha": "2026-11-28",
  "fec": "FEC-016 v0.3",
- "estado": "corregido según RT-CHF-001-R v1.2 (C1 a C4); pendiente de PSP-SR (19 ítems) y de la supervisora",
+ "estado": "validado por PSP-SR (RT-CHF-001-R v1.3 y v1.5); pendiente de la supervisora",
  "ingredientes": {
   "harina": {
    "nombre": "harina",
@@ -1040,12 +1040,12 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "relaciones",
       "cantidad-estimulos"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "clasificar",
@@ -1202,12 +1202,12 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "relaciones",
       "cantidad-estimulos"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     }
    ],
    "dificil": [
@@ -1524,11 +1524,11 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "consignas"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     }
    ],
    "intermedio": [
@@ -1686,7 +1686,7 @@
      "mostrar_ingredientes": true,
      "mostrar_porciones": true,
      "tipo_error": "condicion_omitida",
-     "consigna": "Hay juntada en tu casa. Son 6 y no hay horno. ¿Qué preparás?",
+     "consigna": "Hoy hay juntada. Son 6 y no hay horno. ¿Qué preparás?",
      "opciones": [
       {
        "id": "bolitas_coco",
@@ -7329,14 +7329,6 @@
      "orden_parcial": [
       [
        "p0",
-       "p1"
-      ],
-      [
-       "p0",
-       "p2"
-      ],
-      [
-       "p0",
        "p3"
       ],
       [
@@ -7370,7 +7362,7 @@
       },
       {
        "id": "p2",
-       "txt": "Poner el queso sobre el pan",
+       "txt": "Poner el queso y el tomate sobre el pan",
        "accion": "colocar",
        "utensilio": "plato",
        "adulto": false
@@ -7395,7 +7387,29 @@
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "validado por PSP-SR",
+     "orden_parcial": [
+      [
+       "p0",
+       "p2"
+      ],
+      [
+       "p0",
+       "p3"
+      ],
+      [
+       "p1",
+       "p2"
+      ],
+      [
+       "p1",
+       "p3"
+      ],
+      [
+       "p2",
+       "p3"
+      ]
+     ]
     },
     {
      "formato": "ordenar",
@@ -7696,7 +7710,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -8361,7 +8375,7 @@
        "actor": "persona",
        "riesgo": null,
        "momento": "durante",
-       "texto": "Poner el queso sobre el pan"
+       "texto": "Poner el queso y el tomate sobre el pan"
       },
       {
        "accion": "completar",
@@ -8999,7 +9013,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -9046,11 +9066,11 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -9119,14 +9139,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -9159,7 +9189,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -9715,12 +9745,12 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "autonomia",
       "planificacion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -9861,12 +9891,12 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "autonomia",
       "planificacion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     }
    ],
    "dificil": [
@@ -10089,7 +10119,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -10365,7 +10401,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p1"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -11024,7 +11066,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -11246,12 +11298,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "relaciones",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -11357,14 +11409,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 7,
@@ -11397,7 +11459,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -11577,12 +11639,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "relaciones",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -11944,12 +12006,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -12327,12 +12389,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -12528,12 +12590,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -12645,7 +12707,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -13023,14 +13095,24 @@
         },
         {
          "id": "p2",
-         "txt": "Poner el queso sobre el pan",
+         "txt": "Poner el queso y el tomate sobre el pan",
          "accion": "colocar",
          "utensilio": "plato",
          "adulto": false
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -13090,7 +13172,7 @@
          "actor": "persona",
          "riesgo": null,
          "momento": "durante",
-         "texto": "Poner el queso sobre el pan"
+         "texto": "Poner el queso y el tomate sobre el pan"
         }
        ],
        "ok": "Preparaste la receta."
@@ -13300,12 +13382,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -13438,14 +13520,20 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       }
      ],
      "apoyo_por_etapa": 0,
      "como_salio": true,
      "ok": "Resolviste los imprevistos.",
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "id": "8-espacio-i9",
      "rutas": [
       "13-18"
@@ -13673,13 +13761,13 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion",
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -13819,7 +13907,17 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ],
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -14115,13 +14213,13 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion",
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -14340,13 +14438,13 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion",
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -14486,7 +14584,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p1"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -14559,13 +14663,13 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion",
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -14784,13 +14888,13 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion",
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -14931,7 +15035,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p0",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,
@@ -15008,13 +15118,13 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido por DEV-IA según RT-CHF-001-R v1.2, a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.3), pendiente de supervisora",
      "dimension": [
       "planificacion",
       "resolucion",
       "autonomia"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.2, a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -15154,7 +15264,13 @@
         }
        ],
        "modelo_disponible": true,
-       "ok": "Ordenaste los pasos."
+       "ok": "Ordenaste los pasos.",
+       "orden_parcial": [
+        [
+         "p1",
+         "p2"
+        ]
+       ]
       },
       {
        "rincon": 8,

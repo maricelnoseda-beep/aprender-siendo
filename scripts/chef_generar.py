@@ -14,7 +14,7 @@ import json, pathlib, random
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
 dest = raiz / "app" / "herramientas" / "chef"
-VERSION, FECHA = "0.1.5-prueba", "2026-11-24"
+VERSION, FECHA = "0.1.6-prueba", "2026-11-28"
 VALIDADO = "validado por PSP-SR (RT-CHF-001-R v1.0, pendiente de aprobación de la supervisora)"
 PEND = "pendiente de PSP-SR (prototipo v0.1.0, RT-CHF-001 v1.0)"
 R = random.Random(16)
@@ -104,7 +104,7 @@ RECETAS = [
   dict(id="sandwich_queso", nombre="Sándwiches de pan con queso", dulce=False, coccion=False, horno=False, porciones=2, tiempo="corto", region="todo el país",
        ingredientes=["pan_miga", "queso", "tomate"], utensilios=["plato", "cuchillo"], sin_tacc="pan_sin_tacc",
        pasos=[P("cortar", "cuchillo", "tomate", "El adulto corta el tomate", momento="antes"), P("colocar", "plato", "pan_miga", "Poner el pan en el plato"),
-              P("colocar", "plato", "queso", "Poner el queso sobre el pan"), P("completar", "plato", "pan_miga", "Tapar con otro pan")]),
+              P("colocar", "plato", "queso", "Poner el queso y el tomate sobre el pan"), P("completar", "plato", "pan_miga", "Tapar con otro pan")]),
   dict(id="yogur_cereales", nombre="Yogur con cereales y fruta", dulce=True, coccion=False, horno=False, porciones=1, tiempo="corto", region="todo el país",
        ingredientes=["yogur", "cereales", "banana"], utensilios=["bol", "cuchara", "cuchillo"], sin_tacc="arroz",
        pasos=[P("cortar", "cuchillo", "banana", "El adulto corta la banana", momento="antes"), P("colocar", "bol", "yogur", "Poner el yogur en el bol"),
@@ -757,6 +757,9 @@ import chef_psp_v12
 _n0 = len(CAMBIOS); ESTADO_V12 = chef_psp_v12.aplicar(_R, _B, CAMBIOS)
 # RT-CHF-001-R v1.4, O1 (decisión D5): orden parcial de los pasos; cambia solo cómo se corrigen los ítems de ordenar
 import chef_o1
+# RT-CHF-001-R v1.5, sección 4: 1-espacio-i5 y estado clínico de los 19 ítems que validó la v1.3
+import chef_psp_v15
+chef_psp_v15.aplicar(_R, _B, CAMBIOS)
 O1_ITEMS = chef_o1.aplicar(_R, _B, CAMBIOS)
 import os
 if os.environ.get("CHEF_LOG"): print("\n".join(CAMBIOS[_n0:]))

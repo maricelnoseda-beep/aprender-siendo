@@ -1,7 +1,7 @@
 {
- "version": "0.1.5-prueba",
- "fecha": "2026-11-24",
- "estado": "corregido según RT-CHF-001-R v1.2 (C1 a C4); pendiente de PSP-SR (19 ítems) y de la supervisora",
+ "version": "0.1.6-prueba",
+ "fecha": "2026-11-28",
+ "estado": "validado por PSP-SR (RT-CHF-001-R v1.3 y v1.5); pendiente de la supervisora",
  "recetas": [
   {
    "id": "ensalada_frutas",
@@ -117,7 +117,7 @@
      "momento": "antes",
      "texto": "El adulto corta el tomate",
      "antes_de": [
-      1
+      2
      ]
     },
     {
@@ -139,7 +139,7 @@
      "actor": "persona",
      "riesgo": null,
      "momento": "durante",
-     "texto": "Poner el queso sobre el pan",
+     "texto": "Poner el queso y el tomate sobre el pan",
      "antes_de": [
       3
      ]
@@ -206,7 +206,7 @@
      "momento": "antes",
      "texto": "El adulto corta la banana",
      "antes_de": [
-      1
+      3
      ]
     },
     {
@@ -1027,7 +1027,7 @@
      "momento": "durante",
      "texto": "Mezclar espinaca, huevo y queso",
      "antes_de": [
-      2
+      3
      ]
     },
     {
@@ -1229,7 +1229,7 @@
      "texto": "Hervir los fideos",
      "recipiente": "olla",
      "antes_de": [
-      1
+      2
      ]
     },
     {
@@ -1242,7 +1242,7 @@
      "texto": "Calentar la salsa",
      "recipiente": "sarten",
      "antes_de": [
-      2
+      3
      ]
     },
     {
@@ -1322,7 +1322,7 @@
      "momento": "durante",
      "texto": "Cortar las verduras",
      "antes_de": [
-      1
+      2
      ]
     },
     {

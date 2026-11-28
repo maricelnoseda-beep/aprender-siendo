@@ -7,16 +7,25 @@ entre sus propios pasos. Si el orden queda único, no se agrega nada y la correc
 El contenido de los ítems no cambia: cambia cómo se corrigen.
 """
 
-# Pares [i, j]: el paso i va antes que el j. Solo para las recetas de la tabla de O1; el resto, en cadena.
+# Pares [i, j]: el paso i va antes que el j. Solo para las recetas de las tablas de O1 (v1.4) y 2.1 (v1.5); el resto, en cadena.
 PARCIAL = {
  # 0 tuesta · 1 untar queso · 2 untar mermelada · 3 servir
  "tostadas": [(0, 1), (0, 2), (1, 3), (2, 3)],
- # 0 corta banana · 1 poner yogur · 2 repartir cereales · 3 sumar banana
- "yogur_cereales": [(0, 1), (1, 2), (1, 3)],
+ # 0 corta banana · 1 poner yogur · 2 repartir cereales · 3 sumar banana (RT-CHF-001-R v1.5, 2.1: el corte solo va antes de sumar la banana)
+ "yogur_cereales": [(0, 3), (1, 2), (1, 3)],
  # 0 ralla zanahoria · 1 corta tomate · 2 lavar lechuga · 3 poner todo en el bol · 4 condimentar y mezclar
  "ensalada_verde": [(0, 3), (1, 3), (2, 3), (3, 4)],
  # 0 prender el horno · 1 batir · 2 sumar la harina · 3 pasar a la fuente · 4 hornear
  "bizcochuelo": [(0, 4), (1, 2), (2, 3), (3, 4)],
+ # RT-CHF-001-R v1.5, tabla 2.1: las cinco recetas que faltaban
+ # 0 hervir fideos · 1 calentar salsa · 2 el adulto cuela · 3 servir
+ "fideos_salsa": [(0, 2), (1, 3), (2, 3)],
+ # 0 cortar verduras · 1 hervir arroz · 2 el adulto suma las verduras · 3 servir
+ "arroz_verduras": [(0, 2), (1, 2), (2, 3)],
+ # 0 cortar cebolla · 1 mezclar el relleno · 2 tapa en la fuente · 3 rellenar · 4 hornear
+ "tarta_verdura": [(0, 1), (1, 3), (2, 3), (3, 4)],
+ # 0 el adulto corta el tomate · 1 pan en el plato · 2 queso y tomate sobre el pan · 3 tapar
+ "sandwich_queso": [(0, 2), (1, 2), (2, 3)],
 }
 
 

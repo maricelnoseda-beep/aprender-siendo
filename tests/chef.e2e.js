@@ -134,14 +134,14 @@ async function jugarVariante(page, id, grado) {
       enDulceSalado: enDulceSalado.map((it) => it.id), c2, i9: i9.situacion, i9lista: i9.etapas.find((e) => e.rincon === 2).lista.includes('queso'),
       emp: (paso('empanadas', /relleno/) || {}).enfria === true && /deja enfriar/.test(paso('empanadas', /relleno/).texto), tor: (paso('tortas_fritas', /fr[ií]e/) || {}).enfria === true && /deja entibiar/.test(paso('tortas_fritas', /fr[ií]e/).texto),
       pasosIguales: REC.empanadas.pasos.length === 5 && REC.tortas_fritas.pasos.length === 4,
-      validados: est['validado por PSP-SR'], corregidos: todos.filter((it) => /RT-CHF-001-R v1\.2, a revisar por PSP-SR/.test(it.estado_clinico)).map((it) => it.id).sort() }; });
+      validados: est['validado por PSP-SR'], corregidos: todos.filter((it) => /RT-CHF-001-R v1\.3\)/.test(it.estado || '')).map((it) => it.id).sort() }; });
   must(v12.sabores, 'C1: cada receta declara su sabor; tostadas y tortas fritas son «los dos»');
   must(!v12.enDulceSalado.length, `C1: ninguna receta de «los dos» en un ítem de dulce o salado (${v12.enDulceSalado})`);
   must(v12.c2, 'C2: cada faltante está en la lista del Rincón 2 y aparece después de buscarla');
   must(v12.emp && v12.tor && v12.pasosIguales, 'C3: empanadas y tortas fritas enfrían dentro del paso del adulto, con la misma cantidad de pasos');
   must(v12.i9 === 'El domingo cocinás para varias personas. Falta un ingrediente y viene alguien más.' && v12.i9lista, 'C4: la situación de 13–18 no da por sentada la familia (y su faltante está en la lista)');
   const DIECINUEVE = ['1-espacio-f4', '1-zona-i1', '1-zona-i4', '8-espacio-d1', '8-espacio-d3', '8-espacio-d4', '8-espacio-d5', '8-espacio-d6', '8-espacio-d7', '8-espacio-f5', '8-espacio-f7', '8-espacio-i1', '8-espacio-i3', '8-espacio-i4', '8-espacio-i8', '8-espacio-i9', '8-zona-f2', '8-zona-i3', '8-zona-i4'];
-  must(v12.validados === 194 && JSON.stringify(v12.corregidos) === JSON.stringify(DIECINUEVE), `estado clínico: 194 validados y los 19 corregidos de la sección 6 (${v12.validados}, ${v12.corregidos.length})`);
+  must(v12.validados === 213 && JSON.stringify(v12.corregidos) === JSON.stringify(DIECINUEVE), `estado clínico: los 213 validados; los 19 de la sección 6, validados en RT-CHF-001-R v1.3 (${v12.validados}, ${v12.corregidos})`);
   const r12 = await page.evaluate(() => { const b = JSON.parse(JSON.stringify(BANCO));
     b.variantes['1-zona'].intermedio[0].fichas[0].receta = 'tostadas';
     const it = b.variantes['8-espacio'].facil.find((x) => x.receta === 'tortas_fritas'); const e = it.etapas.find((x) => x.imprevisto && x.falta); e.falta = 'manteca'; e.consigna = 'No hay manteca.';
@@ -253,7 +253,13 @@ async function jugarVariante(page, id, grado) {
     const ids = Object.values(BANCO.variantes).flatMap((g) => Object.values(g).flat()).filter((x) => x.orden_parcial || (x.etapas || []).some((e) => e.orden_parcial)).map((x) => x.id).sort();
     return { ok, quitado: v.some((e) => /O1/.test(e) && /se pueden intercambiar/.test(e)), incompleto: Motor.validarBanco(b2, MODULO).some((e) => /orden parcial no coincide/.test(e)), ids }; });
   must(o1.ok && o1.quitado && o1.incompleto, 'O1: el validador rechaza un ítem de ordenar sin orden parcial cuando hay pasos intercambiables, y un orden parcial incompleto');
-  must(JSON.stringify(o1.ids) === JSON.stringify(['4-zona-i1', '4-zona-i4', '6-espacio-d3', '8-espacio-f1', '8-espacio-f5', '8-espacio-i1', '8-espacio-i2', '8-espacio-i4', '8-zona-d3', '8-zona-i3', '8-zona-i4']), `O1: cambian de corrección exactamente los 11 ítems de la lista de PSP-SR (${o1.ids})`);
+  const O1_V14 = ['4-zona-i1', '4-zona-i4', '6-espacio-d3', '8-espacio-f1', '8-espacio-f5', '8-espacio-i1', '8-espacio-i2', '8-espacio-i4', '8-zona-d3', '8-zona-i3', '8-zona-i4'];
+  const O1_V15 = ['6-espacio-d4', '8-zona-f2', '8-zona-f3', '8-zona-d2', '8-zona-d4', '8-espacio-f4', '8-espacio-f6', '8-espacio-i5', '8-espacio-i7', '8-espacio-i9', '8-espacio-d2', '8-espacio-d5', '8-espacio-d7', '8-espacio-d8'];
+  must(JSON.stringify(o1.ids) === JSON.stringify([...O1_V14, ...O1_V15].sort()), `O1: cambian de corrección los 11 ítems de la v1.4 y los 14 de la tabla 2.1 de la v1.5 (${o1.ids})`);
+  const v15 = await page.evaluate(() => { const todos = Object.values(BANCO.variantes).flatMap((g) => Object.values(g).flat()); const sw = BANCO.recetas.find((r) => r.id === 'sandwich_queso');
+    return { i5: todos.find((x) => x.id === '1-espacio-i5').consigna, aRevisar: todos.filter((x) => /a revisar/.test(x.estado_clinico)).length, sandwich: sw.pasos[2].texto, viejo: /Poner el queso sobre el pan/.test(JSON.stringify(BANCO)) }; });
+  must(v15.i5 === 'Hoy hay juntada. Son 6 y no hay horno. ¿Qué preparás?' && v15.aRevisar === 0, `RT-CHF-001-R v1.5: 1-espacio-i5 corregido y ningún ítem «a revisar» (${JSON.stringify(v15)})`);
+  must(v15.sandwich === 'Poner el queso y el tomate sobre el pan' && !v15.viejo, 'RT-CHF-001-R v1.5: el sándwich pone el queso y el tomate, en la receta y en los ítems');
   must(errores.length === 0, 'sin errores de JavaScript: ' + errores.slice(0, 3).join(' | '));
   await browser.close();
   console.log(`chef e2e: ${casos - fallas} de ${casos} verificaciones`);
