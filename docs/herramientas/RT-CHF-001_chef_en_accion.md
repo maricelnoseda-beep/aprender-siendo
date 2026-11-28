@@ -2,9 +2,9 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-CHF-001 v1.6
-FECHA: 2026-11-24 (v1.5 y v1.4: 2026-11-23; v1.3, v1.2 y v1.1: 2026-11-22; v1.0: 2026-11-21)
-REFIERE A: RT-CHF-001-R v1.4 y decisión D5 (2026-11-24); RT-CHF-001-R v1.3 y APR-CHF-001 (2026-11-22); RT-CHF-001-R v1.2 y decisión D4 de la supervisora (2026-11-22); RT-CHF-001-R v1.1 y su anexo B1–B2 (2026-11-22); RT-CHF-001-R v1.0 de PSP-SR (2026-11-22); FEC-016 v0.3 («Chef en Acción: ¡Hoy cocinamos!»); decisiones D1 a D3 de la supervisora (2026-11-21); FEC-013 v0.1; FEC-014 v0.2; FEC-015 v0.3 y RT-CEX-001 v1.2; RT-EST-001-R v1.0; ADR-009
+ID: RT-CHF-001 v1.7
+FECHA: 2026-11-28 (v1.6: 2026-11-24; v1.5 y v1.4: 2026-11-23; v1.3, v1.2 y v1.1: 2026-11-22; v1.0: 2026-11-21)
+REFIERE A: RT-CHF-001-R v1.5 (2026-11-28); RT-CHF-001-R v1.4 y decisión D5 (2026-11-24); RT-CHF-001-R v1.3 y APR-CHF-001 (2026-11-22); RT-CHF-001-R v1.2 y decisión D4 de la supervisora (2026-11-22); RT-CHF-001-R v1.1 y su anexo B1–B2 (2026-11-22); RT-CHF-001-R v1.0 de PSP-SR (2026-11-22); FEC-016 v0.3 («Chef en Acción: ¡Hoy cocinamos!»); decisiones D1 a D3 de la supervisora (2026-11-21); FEC-013 v0.1; FEC-014 v0.2; FEC-015 v0.3 y RT-CEX-001 v1.2; RT-EST-001-R v1.0; ADR-009
 ```
 
 # RT-CHF-001 · «Chef en Acción»: revisión técnica
@@ -507,5 +507,31 @@ Cada regla se probó rompiendo el banco a propósito.
 **Pruebas.** [Seguro]
 - v0.1.5: 946 de 946 verificaciones.
 - v0.2.1: 940 de 940 verificaciones.
+- El validador devuelve cero observaciones y el control de originalidad pasa.
+
+## Parte M. RT-CHF-001-R v1.5 · v0.1.6 y banco v0.2.2
+
+**v0.1.6.** [Seguro] Es la v0.1.5 más los cuatro puntos de la sección 4 y nada más. No cambia ninguna línea de programa.
+1. La tabla 2.1 va en `chef_o1.PARCIAL`: fideos, arroz, tarta, yogur y sándwich.
+2. El texto «Poner el queso y el tomate sobre el pan» está en la receta y en los 6 ítems que la muestran.
+3. 1-espacio-i5 dice «Hoy hay juntada…».
+4. Los 19 ítems de la v1.3 quedan con `estado_clinico` «validado por PSP-SR».
+
+Respecto de la v0.1.5 cambian de corrección 15 ítems, los mismos de la sección 2.2. Respecto de la v0.1.3 cambian 25.
+- SHA-256: `612fb374a80661b43ab420888474b02dc4db52046a387c7d795186db94a9df4e`.
+- Commit: 69fe5d1.
+- Cambios verificados byte por byte: `propuestas/Chef_v0.1.6_cambios_respecto_de_v0.1.3_para_aprobacion.md`.
+
+**Banco v0.2.2.** [Seguro] Es el v0.2.1 con los puntos 1 y 2, más lo que respondiste en la sección 6.
+- **O1:** 52 ítems de ordenar tienen orden parcial. Son los 25 de la v0.1.6 y 27 de v0.2.x. Respecto de la v0.2.1 cambian de corrección 35.
+- **T26:** el Rincón 4 de la ensalada termina en «Poner todo en el bol». Pasa en 8-zona-d3 y f10, y en 8-espacio-f1, i2 e i10. Regla nueva del validador: toda etapa de ordenar tiene al menos una dependencia.
+- **2.3:** cada receta declara `antes_de_estado`; hoy las 16 están «validado por PSP-SR (RT-CHF-001-R v1.5)». El validador rechaza un ítem de ordenar si su receta no tiene el `antes_de` validado.
+- **«Rinde más porciones»:** en 1-espacio-d1 a d12.
+- **Estado:** los 23 de la v1.4 quedan validados. Hay 568 validados y 17 a revisar: los 5 de T26 y los 12 de «Rinde más porciones».
+- **Envío:** `propuestas/Chef_v0.2.2_cambios_para_PSP-SR.json`.
+
+**Pruebas.** [Seguro]
+- v0.1.6: 950 de 950 verificaciones.
+- v0.2.2: 949 de 949 verificaciones.
 - El validador devuelve cero observaciones y el control de originalidad pasa.
 
