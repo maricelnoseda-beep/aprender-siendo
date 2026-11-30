@@ -14,7 +14,7 @@ import json, pathlib, random
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
 dest = raiz / "app" / "herramientas" / "chef"
-VERSION, FECHA = "0.2.3-prueba", "2026-11-30"
+VERSION, FECHA = "0.2.4-prueba", "2026-11-30"
 VALIDADO = "validado por PSP-SR (RT-CHF-001-R v1.0, pendiente de aprobación de la supervisora)"
 PEND = "pendiente de PSP-SR (prototipo v0.1.0, RT-CHF-001 v1.0)"
 R = random.Random(16)
@@ -631,7 +631,7 @@ TEXTOS = {
                       "8": ["Hacer un plan", "Pedir una pista", "Buscar otra opción cuando faltó algo", "Revisar al final"]},
             "ayudo_extra_13_18": {"3": ["Usar la calculadora"]},
             "oral": "Pedile que te cuente cómo lo hizo, sin mirar la pantalla. Escuchá sin corregir.", "con_adulto_3_5": "En 3 a 5 años, «Contar» se hace con la persona adulta."},
- "adulto": {"intro": "Banco v0.2.3 de prueba: PSP-SR validó 576 ítems (RT-CHF-001-R v1.6) y 9 ítems corregidos esperan su verificación. Falta la aprobación de la supervisora.",
+ "adulto": {"intro": "Banco v0.2.4 de prueba: PSP-SR validó los 585 ítems (RT-CHF-001-R v1.7). Falta la aprobación de la supervisora.",
    "parlante": "Ningún texto suena solo: tocá el parlante para escuchar cualquier texto.", "letra": "La letra es un apoyo de acceso. Si hay un ejercicio en curso, el cambio rige desde el siguiente.",
    "libre": "En modo libre, quien juega no ve Estación, grado ni variante. Pasar de Zona a Espacio nunca es automático.",
    "sinExposicion": "Sin exposición breve en «Los retos del chef» (el modelo queda a la vista)", "sinArrastre": "Arrastrar es opcional: siempre se puede tocar y después tocar el destino.",
@@ -776,6 +776,9 @@ V15 = chef_psp_v15.banco_v022(_R, _B, V14, chef_o1, CAMBIOS)
 # RT-CHF-001-R v1.6 en el banco v0.2.3: textos vigentes de la receta y Rincón 7 igual al Rincón 4
 import chef_psp_v16
 V16 = chef_psp_v16.aplicar(_R, _B, V15, CAMBIOS)
+# RT-CHF-001-R v1.7: O10 (situación sin «la familia») y O11 (el estado de cada ítem dice solo la validación de PSP-SR)
+import chef_psp_v17
+V17 = chef_psp_v17.aplicar(_R, _B, CAMBIOS)
 import os
 if os.environ.get("CHEF_LOG"): print("\n".join(CAMBIOS[_n0:]))
 

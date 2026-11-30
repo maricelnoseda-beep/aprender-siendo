@@ -1,7 +1,7 @@
 {
- "version": "0.2.3-prueba",
+ "version": "0.2.4-prueba",
  "fecha": "2026-11-30",
- "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), salvo 9 ítems corregidos con su texto, a verificar; pendiente de la supervisora",
+ "estado": "validado por PSP-SR (RT-CHF-001-R v1.7)",
  "recetas": [
   {
    "id": "ensalada_frutas",
@@ -1598,7 +1598,7 @@
    "panqueques",
    "tortas_fritas"
   ],
-  "Hoy cocinamos para la familia.": [
+  "Hoy cocinamos para varias personas.": [
    "ensalada_verde",
    "fideos_salsa",
    "arroz_verduras",

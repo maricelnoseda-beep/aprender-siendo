@@ -134,7 +134,7 @@ async function jugarVariante(page, id, grado) {
       enDulceSalado: enDulceSalado.map((it) => it.id), c2, i9: i9.situacion, i9lista: i9.etapas.find((e) => e.rincon === 2).lista.includes('queso'),
       emp: (paso('empanadas', /relleno/) || {}).enfria === true && /deja enfriar/.test(paso('empanadas', /relleno/).texto), tor: (paso('tortas_fritas', /fr[ií]e/) || {}).enfria === true && /deja entibiar/.test(paso('tortas_fritas', /fr[ií]e/).texto),
       pasosIguales: REC.empanadas.pasos.length === 5 && REC.tortas_fritas.pasos.length === 4,
-      validados: est['validado por PSP-SR'], corregidos: todos.filter((it) => it.estado_clinico === 'validado por PSP-SR' && /RT-CHF-001-R v1\.[34]\)/.test(it.estado || '')).map((it) => it.id) }; });
+      validados: est['validado por PSP-SR'], corregidos: todos.filter((it) => it.estado_clinico === 'validado por PSP-SR' && /RT-CHF-001-R v1\.[347]\)/.test(it.estado || '')).map((it) => it.id) }; });
   must(v12.sabores, 'C1: cada receta declara su sabor; tostadas y tortas fritas son «los dos»');
   must(!v12.enDulceSalado.length, `C1: ninguna receta de «los dos» en un ítem de dulce o salado (${v12.enDulceSalado})`);
   must(v12.c2, 'C2: cada faltante está en la lista del Rincón 2 y aparece después de buscarla');
@@ -153,7 +153,15 @@ async function jugarVariante(page, id, grado) {
   must(v20.total === 585 && v20.nuevos === 372 && v20.pendientes === 0, `v0.2.2: 213 ítems de la v0.1.3 y 372 nuevos, ninguno pendiente de PSP-SR (${JSON.stringify(v20)})`);
   const NUEVE = ['4-zona-d1', '4-zona-d2', '7-espacio-d2', '7-espacio-d4', '8-espacio-f1', '8-espacio-i10', '8-espacio-i2', '8-zona-d3', '8-zona-f10'].sort();
   const aRev = await page.evaluate(() => Object.values(BANCO.variantes).flatMap((g) => Object.values(g).flat()).filter((x) => /a revisar|a verificar/.test(x.estado_clinico)).map((x) => x.id).sort());
-  must(v20.validados === 576 && !v20.corregidos.length && JSON.stringify(aRev) === JSON.stringify(NUEVE), `v0.2.3: 576 validados; a verificar, solo los 9 que cambian por RT-CHF-001-R v1.6 (${v20.validados}, ${aRev})`);
+  must(v20.validados === 585 && !aRev.length && NUEVE.length === 9, `v0.2.4: los 585 ítems validados por PSP-SR (RT-CHF-001-R v1.7) (${v20.validados}, ${aRev})`);
+  const v17 = await page.evaluate(() => { const todos = Object.values(BANCO.variantes).flatMap((g) => Object.values(g).flat());
+    const B = JSON.parse(JSON.stringify(BANCO)), b = (i) => Object.values(B.variantes).flatMap((g) => Object.values(g).flat()).find((x) => x.id === i);
+    b('8-espacio-f4').situacion = 'Hoy cocinamos para la familia.'; b('1-zona-f1').estado = 'validado por PSP-SR, aprobado por la supervisora en v0.1.3 (APR-CHF-001)';
+    const v = Motor.validarBanco(B, MODULO).join('\n');
+    return { familia: /para la familia/.test(JSON.stringify(BANCO)), varias: todos.filter((x) => x.situacion === 'Hoy cocinamos para varias personas.').map((x) => x.id).sort(), tabla: !!BANCO.situaciones['Hoy cocinamos para varias personas.'],
+      estado: todos.every((x) => x.estado === 'validado por PSP-SR (RT-CHF-001-R v1.7)'), reglas: [/8-espacio-f4: la situación da por sentada la familia/.test(v), /1-zona-f1: el estado del ítem habla de la aprobación/.test(v)] }; });
+  must(!v17.familia && v17.tabla && JSON.stringify(v17.varias) === JSON.stringify(['8-espacio-d7', '8-espacio-f12', '8-espacio-f4', '8-espacio-i10', '8-espacio-i5']), `O10: «Hoy cocinamos para varias personas.» en los 5 ítems y en la tabla de situaciones (${v17.varias})`);
+  must(v17.estado && v17.reglas.every(Boolean), `O11: el estado de cada ítem dice solo la validación de PSP-SR, y el validador rechaza O10 y O11 (${v17.reglas})`);
   const v14 = await page.evaluate(() => { const todos = Object.values(BANCO.variantes).flatMap((g) => Object.values(g).flat()); const it = (i) => todos.find((x) => x.id === i);
     const B = JSON.parse(JSON.stringify(BANCO)), b = (i) => Object.values(B.variantes).flatMap((g) => Object.values(g).flat()).find((x) => x.id === i);
     b('6-espacio-f5').pista1 = '¿Qué usás para eso en tu casa?'; b('1-zona-d8').consigna = '¿Cuáles llevan sal?'; b('4-espacio-i13').opciones.find((o) => o.id === 'ok').txt = 'Lavar los utensilios';

@@ -419,6 +419,8 @@ const Motor = (() => {
         if (it.formato === "aventura") { const r4 = it.etapas.find((e) => e.rincon === 4 && e.formato === "ordenar"), r7 = it.etapas.find((e) => e.rincon === 7);
           if (r4 && r7 && JSON.stringify(r4.pasos.map((p) => p.txt).sort()) !== JSON.stringify(r7.pasos.map((p) => p.texto).sort())) E.push(`${pos}: los pasos del Rincón 4 y los del Rincón 7 no son los mismos (v1.6)`); }
         // RT-CHF-001-R v1.4: ningún texto da por sentada la casa o la familia de quien juega
+        if (/para la familia/i.test(it.situacion || "")) E.push(`${pos}: la situación da por sentada la familia de quien juega (O10)`);
+        if (/aprobad[oa] por la supervisora|APR-CHF/.test(it.estado || "")) E.push(`${pos}: el estado del ítem habla de la aprobación de la supervisora; dice solo la validación de PSP-SR (O11)`);
         if (/en tu casa|tu familia/i.test(JSON.stringify(it))) E.push(`${pos}: texto con «en tu casa» o «tu familia» (v1.4)`);
         // v1.4: no se pregunta por ingredientes que casi todo lleva
         if (/llevan? (sal|agua)\?/i.test(it.consigna || "")) E.push(`${pos}: pregunta por un ingrediente que casi todo lleva (v1.4)`);
