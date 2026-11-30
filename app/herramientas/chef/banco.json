@@ -1,8 +1,8 @@
 {
- "version": "0.2.2-prueba",
- "fecha": "2026-11-28",
+ "version": "0.2.3-prueba",
+ "fecha": "2026-11-30",
  "fec": "FEC-016 v0.3",
- "estado": "validado por PSP-SR (RT-CHF-001-R v1.5), salvo 17 ítems corregidos a revisar; pendiente de la supervisora",
+ "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), salvo 9 ítems corregidos con su texto, a verificar; pendiente de la supervisora",
  "ingredientes": {
   "harina": {
    "nombre": "harina",
@@ -737,7 +737,7 @@
    "con_adulto_3_5": "En 3 a 5 años, «Contar» se hace con la persona adulta."
   },
   "adulto": {
-   "intro": "Banco v0.2.2 de prueba: PSP-SR validó 568 ítems (RT-CHF-001-R v1.5) y 17 ítems corregidos esperan su revisión. Falta la aprobación de la supervisora.",
+   "intro": "Banco v0.2.3 de prueba: PSP-SR validó 576 ítems (RT-CHF-001-R v1.6) y 9 ítems corregidos esperan su verificación. Falta la aprobación de la supervisora.",
    "parlante": "Ningún texto suena solo: tocá el parlante para escuchar cualquier texto.",
    "letra": "La letra es un apoyo de acceso. Si hay un ejercicio en curso, el cambio rige desde el siguiente.",
    "libre": "En modo libre, quien juega no ve Estación, grado ni variante. Pasar de Zona a Espacio nunca es automático.",
@@ -3403,11 +3403,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3465,11 +3465,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3527,11 +3527,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3589,11 +3589,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "validado por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -3647,8 +3647,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d5",
      "rutas": [
@@ -3710,8 +3710,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d6",
      "rutas": [
@@ -3773,8 +3773,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d7",
      "rutas": [
@@ -3836,8 +3836,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d8",
      "rutas": [
@@ -3899,8 +3899,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d9",
      "rutas": [
@@ -3962,8 +3962,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d10",
      "rutas": [
@@ -4025,8 +4025,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d11",
      "rutas": [
@@ -4088,8 +4088,8 @@
      ],
      "pista1": "Mirá el tiempo y las porciones de cada una.",
      "ok": "Elegiste y diste una razón que va con tu elección.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "validado por PSP-SR (RT-CHF-001-R v1.6), pendiente de aprobación de la supervisora",
+     "estado_clinico": "validado por PSP-SR",
      "nuevo_v020": true,
      "id": "1-espacio-d12",
      "rutas": [
@@ -11048,7 +11048,7 @@
      "consigna": "Algo está mal. ¿Qué paso cambiarías de lugar?",
      "secuencia": [
       "Estirar la masa",
-      "Mezclar harina y levadura",
+      "Mezclar harina, levadura, agua y sal",
       "Poner la salsa",
       "Repartir el queso"
      ],
@@ -11082,11 +11082,11 @@
       "6-8",
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -11096,7 +11096,7 @@
       "Batir huevo y leche",
       "Sumar la harina",
       "Untar con dulce de leche",
-      "Cocinar en la sartén"
+      "El adulto cocina el panqueque y lo deja entibiar"
      ],
      "opciones": [
       {
@@ -11113,7 +11113,7 @@
       },
       {
        "id": "p2",
-       "txt": "Cocinar en la sartén"
+       "txt": "El adulto cocina el panqueque y lo deja entibiar"
       }
      ],
      "correctas_una_de": [
@@ -11128,11 +11128,11 @@
       "6-8",
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -23860,7 +23860,7 @@
      "receta": "pizza",
      "consigna": "¿Falta algo?",
      "secuencia": [
-      "Mezclar harina y levadura",
+      "Mezclar harina, levadura, agua y sal",
       "Poner la salsa",
       "Repartir el queso",
       "Hornear"
@@ -23887,11 +23887,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -23936,7 +23936,7 @@
      "consigna": "¿Falta algo?",
      "secuencia": [
       "Batir huevo y leche",
-      "Cocinar en la sartén",
+      "El adulto cocina el panqueque y lo deja entibiar",
       "Untar con dulce de leche"
      ],
      "tipo_error": "error_no_detectado",
@@ -23961,11 +23961,11 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "validado por PSP-SR (RT-CHF-001-R v1.2), pendiente de supervisora",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "resolucion"
      ],
-     "estado_clinico": "validado por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "elegir",
@@ -25593,6 +25593,18 @@
          "riesgo": null,
          "momento": "durante",
          "texto": "Lavar la lechuga"
+        },
+        {
+         "accion": "colocar",
+         "utensilio": "bol",
+         "ingrediente": "lechuga",
+         "actor": "persona",
+         "riesgo": null,
+         "momento": "durante",
+         "texto": "Poner todo en el bol",
+         "antes_de": [
+          4
+         ]
         }
        ],
        "ok": "Preparaste la receta."
@@ -25600,8 +25612,8 @@
      ],
      "apoyo_por_etapa": 2,
      "ok": "Hiciste toda la receta.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "nuevo_v020": true,
      "id": "8-zona-f10",
      "rutas": [
@@ -28002,6 +28014,18 @@
          "riesgo": null,
          "momento": "durante",
          "texto": "Lavar la lechuga"
+        },
+        {
+         "accion": "colocar",
+         "utensilio": "bol",
+         "ingrediente": "lechuga",
+         "actor": "persona",
+         "riesgo": null,
+         "momento": "durante",
+         "texto": "Poner todo en el bol",
+         "antes_de": [
+          4
+         ]
         }
        ],
        "ok": "Preparaste la receta."
@@ -28014,12 +28038,12 @@
       "6-8",
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "autonomia",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -29460,6 +29484,18 @@
          "riesgo": null,
          "momento": "durante",
          "texto": "Lavar la lechuga"
+        },
+        {
+         "accion": "colocar",
+         "utensilio": "bol",
+         "ingrediente": "lechuga",
+         "actor": "persona",
+         "riesgo": null,
+         "momento": "durante",
+         "texto": "Poner todo en el bol",
+         "antes_de": [
+          4
+         ]
         }
        ],
        "ok": "Preparaste la receta."
@@ -29472,12 +29508,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "relaciones",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -31730,6 +31766,18 @@
          "riesgo": null,
          "momento": "durante",
          "texto": "Lavar la lechuga"
+        },
+        {
+         "accion": "colocar",
+         "utensilio": "bol",
+         "ingrediente": "lechuga",
+         "actor": "persona",
+         "riesgo": null,
+         "momento": "durante",
+         "texto": "Poner todo en el bol",
+         "antes_de": [
+          4
+         ]
         }
        ],
        "ok": "Preparaste la receta."
@@ -31742,12 +31790,12 @@
      "rutas": [
       "9-12"
      ],
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "dimension": [
       "planificacion",
       "resolucion"
      ],
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR"
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR"
     },
     {
      "formato": "aventura",
@@ -33281,6 +33329,18 @@
          "riesgo": null,
          "momento": "durante",
          "texto": "Lavar la lechuga"
+        },
+        {
+         "accion": "colocar",
+         "utensilio": "bol",
+         "ingrediente": "lechuga",
+         "actor": "persona",
+         "riesgo": null,
+         "momento": "durante",
+         "texto": "Poner todo en el bol",
+         "antes_de": [
+          4
+         ]
         }
        ],
        "ok": "Preparaste la receta."
@@ -33289,8 +33349,8 @@
      "apoyo_por_etapa": 0,
      "como_salio": true,
      "ok": "Resolviste los imprevistos.",
-     "estado": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
-     "estado_clinico": "corregido según RT-CHF-001-R v1.5 (T26 o «Rinde más porciones»), a revisar por PSP-SR",
+     "estado": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
+     "estado_clinico": "corregido con el texto indicado en RT-CHF-001-R v1.6, a verificar por PSP-SR",
      "nuevo_v020": true,
      "id": "8-espacio-i10",
      "rutas": [

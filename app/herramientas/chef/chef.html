@@ -566,6 +566,7 @@ const Motor = (() => {
           if (e.orden_parcial && (decl.size !== esperado.length || esperado.some((x) => !decl.has(x)))) E.push(`${pos}: el orden parcial no coincide con el de la receta (O1)`);
           if (k.length > 1 && !esperado.length) E.push(`${pos}: ordenar en el que todo orden vale; falta un paso que dependa de otro (T26)`);
           if (!/validado por PSP-SR/.test(rec.antes_de_estado || "")) E.push(`${pos}: ordenar con una receta cuyo antes_de no validó PSP-SR (RT-CHF-001-R v1.5, 2.3)`);
+          if (e.pasos.some((p) => p.id !== "x" && !tx.includes(p.txt))) E.push(`${pos}: ordenar con un paso que no es un texto vigente de la receta (v1.6)`);
         }
         // C1: en un ítem de dulce o salado no entra una receta de «los dos», y la correcta tiene el sabor pedido
         const sab = (rid) => (REC[rid] || {}).sabor;
@@ -603,6 +604,15 @@ const Motor = (() => {
             for (const f of faltaron) if (re && re.txt.toLowerCase().includes(((ING[f] || {}).nombre || f).toLowerCase())) E.push(`${pos}: el reemplazo «${re.txt}» usa ${f}, que ya faltó (v1.4)`);
             faltaron.push(e.falta); }
         }
+        // RT-CHF-001-R v1.6: los textos de paso (secuencia, opciones pN y la correcta de «¿Falta algo?») son textos vigentes de la receta
+        if (REC[it.receta] && (it.secuencia || it.correctas_una_de || /^¿Falta algo\?/.test(it.consigna || ""))) {
+          const tx = REC[it.receta].pasos.map((p) => p.texto);
+          for (const s of it.secuencia || []) if (!tx.includes(s)) E.push(`${pos}: la secuencia muestra «${s}», que no es un texto vigente de la receta (v1.6)`);
+          for (const o of it.opciones || []) if ((/^p\d+$/.test(o.id) || (o.id === "ok" && /^¿Falta algo\?/.test(it.consigna || ""))) && !tx.includes(o.txt)) E.push(`${pos}: la opción «${o.txt}» no es un texto vigente de la receta (v1.6)`);
+        }
+        // v1.6 (T26): en el gran reto, el Rincón 7 cocina los mismos pasos que se ordenaron en el Rincón 4
+        if (it.formato === "aventura") { const r4 = it.etapas.find((e) => e.rincon === 4 && e.formato === "ordenar"), r7 = it.etapas.find((e) => e.rincon === 7);
+          if (r4 && r7 && JSON.stringify(r4.pasos.map((p) => p.txt).sort()) !== JSON.stringify(r7.pasos.map((p) => p.texto).sort())) E.push(`${pos}: los pasos del Rincón 4 y los del Rincón 7 no son los mismos (v1.6)`); }
         // RT-CHF-001-R v1.4: ningún texto da por sentada la casa o la familia de quien juega
         if (/en tu casa|tu familia/i.test(JSON.stringify(it))) E.push(`${pos}: texto con «en tu casa» o «tu familia» (v1.4)`);
         // v1.4: no se pregunta por ingredientes que casi todo lleva
