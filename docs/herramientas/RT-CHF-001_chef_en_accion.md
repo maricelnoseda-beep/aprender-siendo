@@ -2,9 +2,9 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-CHF-001 v1.7
-FECHA: 2026-11-28 (v1.6: 2026-11-24; v1.5 y v1.4: 2026-11-23; v1.3, v1.2 y v1.1: 2026-11-22; v1.0: 2026-11-21)
-REFIERE A: RT-CHF-001-R v1.5 (2026-11-28); RT-CHF-001-R v1.4 y decisión D5 (2026-11-24); RT-CHF-001-R v1.3 y APR-CHF-001 (2026-11-22); RT-CHF-001-R v1.2 y decisión D4 de la supervisora (2026-11-22); RT-CHF-001-R v1.1 y su anexo B1–B2 (2026-11-22); RT-CHF-001-R v1.0 de PSP-SR (2026-11-22); FEC-016 v0.3 («Chef en Acción: ¡Hoy cocinamos!»); decisiones D1 a D3 de la supervisora (2026-11-21); FEC-013 v0.1; FEC-014 v0.2; FEC-015 v0.3 y RT-CEX-001 v1.2; RT-EST-001-R v1.0; ADR-009
+ID: RT-CHF-001 v1.8
+FECHA: 2026-11-30 (v1.7: 2026-11-28; v1.6: 2026-11-24; v1.5 y v1.4: 2026-11-23; v1.3, v1.2 y v1.1: 2026-11-22; v1.0: 2026-11-21)
+REFIERE A: RT-CHF-001-R v1.6 y APR-CHF-002 (2026-11-30); RT-CHF-001-R v1.5 (2026-11-28); RT-CHF-001-R v1.4 y decisión D5 (2026-11-24); RT-CHF-001-R v1.3 y APR-CHF-001 (2026-11-22); RT-CHF-001-R v1.2 y decisión D4 de la supervisora (2026-11-22); RT-CHF-001-R v1.1 y su anexo B1–B2 (2026-11-22); RT-CHF-001-R v1.0 de PSP-SR (2026-11-22); FEC-016 v0.3 («Chef en Acción: ¡Hoy cocinamos!»); decisiones D1 a D3 de la supervisora (2026-11-21); FEC-013 v0.1; FEC-014 v0.2; FEC-015 v0.3 y RT-CEX-001 v1.2; RT-EST-001-R v1.0; ADR-009
 ```
 
 # RT-CHF-001 · «Chef en Acción»: revisión técnica
@@ -534,4 +534,16 @@ Respecto de la v0.1.5 cambian de corrección 15 ítems, los mismos de la secció
 - v0.1.6: 950 de 950 verificaciones.
 - v0.2.2: 949 de 949 verificaciones.
 - El validador devuelve cero observaciones y el control de originalidad pasa.
+
+## Parte N. APR-CHF-002 y banco v0.2.3
+
+**APR-CHF-002.** [Seguro] La supervisora aprobó en lo clínico la v0.1.6, con la opción A (SHA-256 `612fb374…`). El registro está en `propuestas/APR-CHF-002_Registro_aprobacion_clinica_Chef_v0.1.6.md`. Deja escrita una limitación: 4 textos viejos de receta, que se corrigen en el banco v0.2.x. Reemplaza a APR-CHF-001 para el uso con usuarios. **La aprobación técnica de la misma versión sigue pendiente**, así que nada sale del entorno de prueba.
+
+**Banco v0.2.3.** [Seguro] Lo hace `scripts/chef_psp_v16.py`, que aplica lo pedido en la RT-CHF-001-R v1.6:
+- **Sección 2:** 4-zona-d1 y d2, y 7-espacio-d2 y d4, muestran el texto vigente de la receta. Regla nueva del validador: todo texto de paso en `secuencia`, en una opción `pN`, en la correcta de «¿Falta algo?» o en un paso de ordenar es un texto vigente de la receta.
+- **Sección 3 (T26):** el Rincón 7 de los 5 ítems de la ensalada termina en «Poner todo en el bol». Regla nueva: en el gran reto, los pasos del Rincón 4 y los del Rincón 7 son los mismos.
+- **Estado:** 576 validados y 9 a verificar por PSP-SR.
+- **Archivo y envío:** SHA-256 `d82da4fc…`; envío ENV-CHF-008.
+
+**Pruebas.** [Seguro] 951 de 951 verificaciones. El validador no da observaciones y el control de originalidad pasa.
 
