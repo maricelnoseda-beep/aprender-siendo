@@ -2,9 +2,9 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-CHF-001 v1.8
-FECHA: 2026-11-30 (v1.7: 2026-11-28; v1.6: 2026-11-24; v1.5 y v1.4: 2026-11-23; v1.3, v1.2 y v1.1: 2026-11-22; v1.0: 2026-11-21)
-REFIERE A: RT-CHF-001-R v1.6 y APR-CHF-002 (2026-11-30); RT-CHF-001-R v1.5 (2026-11-28); RT-CHF-001-R v1.4 y decisión D5 (2026-11-24); RT-CHF-001-R v1.3 y APR-CHF-001 (2026-11-22); RT-CHF-001-R v1.2 y decisión D4 de la supervisora (2026-11-22); RT-CHF-001-R v1.1 y su anexo B1–B2 (2026-11-22); RT-CHF-001-R v1.0 de PSP-SR (2026-11-22); FEC-016 v0.3 («Chef en Acción: ¡Hoy cocinamos!»); decisiones D1 a D3 de la supervisora (2026-11-21); FEC-013 v0.1; FEC-014 v0.2; FEC-015 v0.3 y RT-CEX-001 v1.2; RT-EST-001-R v1.0; ADR-009
+ID: RT-CHF-001 v1.9
+FECHA: 2026-11-30 (v1.8: 2026-11-30; v1.7: 2026-11-28; v1.6: 2026-11-24; v1.5 y v1.4: 2026-11-23; v1.3, v1.2 y v1.1: 2026-11-22; v1.0: 2026-11-21)
+REFIERE A: RT-CHF-001-R v1.7 (2026-11-30); RT-CHF-001-R v1.6 y APR-CHF-002 (2026-11-30); RT-CHF-001-R v1.5 (2026-11-28); RT-CHF-001-R v1.4 y decisión D5 (2026-11-24); RT-CHF-001-R v1.3 y APR-CHF-001 (2026-11-22); RT-CHF-001-R v1.2 y decisión D4 de la supervisora (2026-11-22); RT-CHF-001-R v1.1 y su anexo B1–B2 (2026-11-22); RT-CHF-001-R v1.0 de PSP-SR (2026-11-22); FEC-016 v0.3 («Chef en Acción: ¡Hoy cocinamos!»); decisiones D1 a D3 de la supervisora (2026-11-21); FEC-013 v0.1; FEC-014 v0.2; FEC-015 v0.3 y RT-CEX-001 v1.2; RT-EST-001-R v1.0; ADR-009
 ```
 
 # RT-CHF-001 · «Chef en Acción»: revisión técnica
@@ -546,4 +546,18 @@ Respecto de la v0.1.5 cambian de corrección 15 ítems, los mismos de la secció
 - **Archivo y envío:** SHA-256 `d82da4fc…`; envío ENV-CHF-008.
 
 **Pruebas.** [Seguro] 951 de 951 verificaciones. El validador no da observaciones y el control de originalidad pasa.
+
+## Parte O. RT-CHF-001-R v1.7 · banco v0.2.4
+
+[Seguro] PSP-SR validó los 585 ítems del banco v0.2.3. `scripts/chef_psp_v17.py` aplica las dos observaciones que no bloqueaban:
+- **O10:** «Hoy cocinamos para varias personas.» en 8-espacio-f4, f12, i5, i10 y d7, y en la tabla `situaciones`. Regla del validador: ninguna situación dice «para la familia».
+- **O11:** el campo `estado` de cada ítem dice solo la validación de PSP-SR. Regla del validador: el estado de un ítem no habla de la aprobación de la supervisora.
+
+Datos del banco v0.2.4:
+- SHA-256 `bc216683…`, commit 74866af.
+- 585 de 585 validados.
+- 953 de 953 verificaciones.
+- Envío ENV-CHF-009.
+
+Para que vaya a usuarios le faltan su registro de aprobación y la aprobación técnica.
 
