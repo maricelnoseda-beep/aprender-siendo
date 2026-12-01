@@ -2,14 +2,16 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-MEM-001 v1.0
+ID: RT-MEM-001 v1.1
 FECHA: 2026-12-01
-REFIERE A: FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
+REFIERE A: RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
 ```
 
 # RT-MEM-001 · Memotest de las cinco categorías (nombre de trabajo)
 
-**Estado.** Prototipo v0.1.0-prueba armado en el entorno de prueba, con datos sintéticos y el banco de la FEC-017 v0.2 sin validar. Este documento no es un registro de aprobación (Contexto §4). Nada sale del entorno de prueba sin las dos aprobaciones sobre la misma versión.
+**Estado (v1.1).** Prototipo v0.1.1-prueba con la respuesta de PSP-SR aplicada: ver la Parte C. Las Partes A y B quedan como estaban en v1.0, como registro.
+
+**Estado (v1.0).** Prototipo v0.1.0-prueba armado en el entorno de prueba, con datos sintéticos y el banco de la FEC-017 v0.2 sin validar. Este documento no es un registro de aprobación (Contexto §4). Nada sale del entorno de prueba sin las dos aprobaciones sobre la misma versión.
 
 ---
 
@@ -131,3 +133,62 @@ Pruebas: `tests/memotest.test.js` (37.735 verificaciones) y `tests/memotest.e2e.
 - **T13. Lector de pantalla.** Una carta de palabra boca arriba se anuncia con su palabra (como leerla). ¿Lo tomamos como acceso o como audio de la palabra (REQ-13)?
 
 *DEV-IA · Portal Especializado en Psicopedagogía Moderna · Bajo supervisión clínica de la Lic. Maricel Guadalupe Noseda, Mat. 101, Provincia del Neuquén. Este documento no es un registro de aprobación.*
+
+---
+
+## Parte C · Cambios de la v0.1.1-prueba (respuesta RT-MEM-001-R v1.0 y Anexo A)
+
+### C.1 Para la supervisora, en pocas palabras
+
+[Seguro] Se aplicó todo lo que pidió PSP-SR en su respuesta y en el control del archivo:
+- Las palabras ya no se cortan en dos renglones en ningún tamaño de pantalla (era la observación que frenaba la revisión).
+- Las frases corregidas: «Todos son animales», «Cuando quieras, tocá "Ya miré"», y la pantalla de la persona adulta explica cada forma de jugar con palabras simples.
+- Se puede pedir una pista en cualquier momento; volver a mirar una carta conocida ya no cuenta como error.
+- Después de cada tablero se puede «Contar» qué ayudó, y al llegar al tiempo de la sesión el juego cierra con suavidad.
+- El registro de cada tablero ya no sale del juego hacia cualquier página: solo lo recibe el portal.
+
+### C.2 Respuestas T1–T13 aplicadas
+
+| Punto | Qué se hizo | Dónde se verifica |
+| --- | --- | --- |
+| T1 | Formas alternas validadas; rotan entre sesiones (ya lo hacía el armado) | `tests/memotest.test.js`, REQ-14 |
+| T2 | Panadero/a pasa a Fácil; cartero sale; repartidor/a en Intermedio con boceto propio (bolso y caja) | prueba «T2» |
+| T3 | Equitación fuera; deportes de Difícil nuevos (maratón, béisbol, bochas…) con bocetos; parecidos atletismo–maratón–triatlón y softbol–béisbol | 8.000 tableros |
+| T4 | La contraestereotipada se cumple también con una epicena dibujada en contraestereotipo (electricista mujer) | validación REQ-14 |
+| T5 | Pavo, lobo (sin amenaza), avestruz y águila con bocetos; parecidos ñandú–avestruz y cóndor–águila; vecinos pavo–pato y lobo–loro | prueba «T5» y «T7» |
+| T6 | Umbral ΔE ≥ 16 en CI con la métrica declarada; rojo–marrón prohibido | `scripts/memotest_daltonismo.py`, informe INF-MEM-DALT-001 |
+| T7 | Errores: memoria, semejanza y ortográfico solo con información previa; `carta_conocida` aparte, sin racha ni pistas | pruebas «T7» |
+| T8 | Nivel 2: solo la fila de la carta que falta | prueba «T8» |
+| Pista | «Pedir una pista» siempre a la vista; sin error previo empieza en nivel 1 y cuenta como apoyo | prueba y e2e |
+| T11 | El tipo de discapacidad rota entre los tableros de la sesión y nunca va en un distractor parecido | prueba «T11» y validación de cada tablero |
+| T12 | «Contar» opcional con pictogramas y respuestas cerradas; cierre suave por tiempo de la ruta; en 3–5 sigue solo con la persona adulta | e2e |
+| T13 | Ajuste «Uso con lector de pantalla»: `ip` y `pp` se registran `resuelto_con_audio`; la ficha lo declara; sin detección automática | prueba «T13» y e2e |
+
+### C.3 Observaciones del Anexo A
+
+| Obs. | Qué se hizo |
+| --- | --- |
+| O3 (bloqueante, REQ-CLI-MEM-26) | Ninguna palabra se corta: la letra se achica hasta 16 px; si no entra, las cartas se agrandan (el tablero pasa a menos columnas, con las mismas cartas). Prueba automática con «medialuna», «fonoaudiólogo» y «programadora» en 360 px, mayúscula y minúscula. |
+| O1 | Frase de cierre completa por categoría, sin armarla. |
+| O2 | «Mirá las cartas. Cuando quieras, tocá "Ya miré".» |
+| O4 | Oso–mono declarados parecidos (no van juntos en Fácil). Revisión de Fácil en grises: INF-MEM-GRIS-001. |
+| O5 | Columna «Qué se practica» con las tres frases simples; los códigos quedan en la vista profesional. |
+| O6 | «Sesión de 20 min» cuando los dos números son iguales. |
+| O7 | En el cierre el parlante va debajo de la palabra. |
+| O8 | Nivel 2: «Mirá la fila que se ilumina.» |
+| O9 | La carta de dibujo boca arriba se anuncia «Carta 3. Dibujo: vaca». |
+| O10 (decisión técnica) | Se eliminó todo envío con destino abierto. El juego solo manda datos a la página que lo contiene si esa página es del mismo origen que el juego (el portal). Si no se puede confirmar el origen (archivo suelto, otro sitio), no manda nada. Una prueba en CI impide volver a usar el destino «*». Se informa al responsable técnico (a designar). [Probable] Otras herramientas del portal todavía usan destino abierto; propongo corregirlas en una tarea aparte. |
+
+### C.4 Preguntas nuevas para PSP-SR
+
+1. **Palabras largas en celular (O3).** [Seguro] En 360 px, un tablero de Difícil con «FONOAUDIÓLOGO» en mayúscula solo entra a 16 px en **una columna** (cartas apaisadas, 16 cartas una debajo de otra). Las opciones son: (a) aceptarlo así; (b) bajar el mínimo a 15 px solo en tableros de 4 columnas; (c) que en Difícil `pp` de celular la grilla sea de 2 columnas y las palabras de 12 letras o más no entren en tableros de 4×4. ¿Cuál preferís?
+2. **Luminosidad en Fácil (5.9).** [Seguro] El par de colores de Fácil con menos diferencia de claridad es rojo–azul (ΔL* 10,6). ¿Qué mínimo de ΔL* pedís? Con ese número lo sumo a la validación de cada tablero.
+3. **Grises (O4).** [Probable] En la revisión en grises, «policía» y «piloto» de Fácil quedan oscuros y con gorra; los distingue el avión y la placa. ¿Los declarás parecidos hasta las láminas finales, como oso–mono?
+4. **Cierre suave en 6–12.** [Suposición] Después de «Terminar», en 6–8 y 9–12 se vuelve a los memotest sin otro aviso en esa sesión; en 3–5 hace falta la persona adulta. ¿Está bien así o en 6–12 también tiene que confirmar el adulto?
+
+### C.5 Archivos para el control clínico 2
+
+- `AprenderSiendo_Memotest_cinco_categorias_prueba.html` (v0.1.1-prueba, se abre sin conexión).
+- `banco.json` y `laminas.json` regenerados; `modulo.json`.
+- `Informe_daltonismo_memotest` (HTML y Markdown) y `Revision_grises_Facil_memotest.html`.
+- Pruebas: 37.000+ verificaciones con 8.000 tableros y 100+ tableros jugados con clics en el navegador.

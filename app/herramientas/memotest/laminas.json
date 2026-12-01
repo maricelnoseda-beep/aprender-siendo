@@ -56,7 +56,7 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
-   "elemento": "profesiones.cartero",
+   "elemento": "profesiones.panadero",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",
@@ -101,7 +101,7 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
-   "elemento": "profesiones.panadero",
+   "elemento": "profesiones.repartidor",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",
@@ -731,7 +731,7 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
-   "elemento": "deportes.ajedrez",
+   "elemento": "deportes.maraton",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",
@@ -740,7 +740,16 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
-   "elemento": "deportes.basquet-en-silla-de-ruedas",
+   "elemento": "deportes.triatlon",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.ajedrez",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",
@@ -767,15 +776,6 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
-   "elemento": "deportes.paracanotaje",
-   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
-   "fecha": "2026-12-01",
-   "herramienta_ia_generativa": "ninguna",
-   "cesion_de_derechos": "código propio del portal",
-   "variantes": "género, 5 tonos de piel, discapacidad",
-   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
-  },
-  {
    "elemento": "deportes.softbol",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
@@ -785,7 +785,7 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
-   "elemento": "deportes.triatlon",
+   "elemento": "deportes.beisbol",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",
@@ -795,6 +795,15 @@
   },
   {
    "elemento": "deportes.badminton",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.bochas",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",
@@ -983,6 +992,24 @@
    "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
   },
   {
+   "elemento": "animales.pavo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.lobo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
    "elemento": "animales.yaguarete",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
@@ -1065,6 +1092,24 @@
   },
   {
    "elemento": "animales.tucan",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.avestruz",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.aguila",
    "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
    "fecha": "2026-12-01",
    "herramienta_ia_generativa": "ninguna",

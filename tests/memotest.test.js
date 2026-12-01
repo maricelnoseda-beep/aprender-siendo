@@ -32,7 +32,9 @@ for (const c of CATS) for (const g of M.GR) {
   const n = banco.elementos.filter((e) => e.cat === c && e.grado === g && !e.excluido).length;
   if (n < 10) console.log(`  aviso 5.4: ${c}/${g} tiene ${n} elementos (la FEC pide 10)`);
 }
-must(idx['deportes.equitacion'].excluido, '5.7 y REQ-19: equitación fuera del banco hasta que PSP-SR decida (deportes con animales)');
+must(!idx['deportes.equitacion'] && !idx['profesiones.cartero'], 'RT-MEM-001-R T2 y T3: sin equitación ni cartero en el banco');
+must(idx['profesiones.repartidor'] && idx['profesiones.panadero'].grado === 'facil', 'T2: panadero en Fácil y repartidor/a en Intermedio');
+must(['pavo', 'lobo', 'avestruz', 'aguila'].every((d) => banco.elementos.some((e) => e.cat === 'animales' && e.dib === d)), 'T5: animales nuevos');
 for (const e of banco.elementos.filter((x) => x.cat === 'profesiones' && x.genero === 'variable')) must(e.formas.f && e.formas.m, `REQ-14: ${e.id} tiene las dos formas`);
 for (const e of banco.elementos.filter((x) => x.cat === 'comidas')) must(!/chatarra|sano|engorda/i.test(e.palabra), 'REQ-18');
 
@@ -65,7 +67,7 @@ for (const ruta of Object.keys(modulo.rutas)) for (const modo of M.modosDe(modul
     t.relleno.forEach((r) => rellenos.add(`${cat}/${grado}: ${r}`));
     if (letra === 'mayuscula') must(t.pares.every((p) => p.texto === p.texto.toLocaleUpperCase('es-AR')), 'REQ-12: mayúscula');
     must(t.pares.every((p) => p.texto === M.letraDe(p.palabra, letra)), 'REQ-05: un solo tipo de letra');
-    if (cat === 'profesiones') must(t.pares.some((p) => (idx[p.el].contraestereotipo || []).includes(p.palabra)), 'caso 8: contraestereotipada');
+    if (cat === 'profesiones') must(t.pares.some((p) => (idx[p.el].contraestereotipo || []).includes(p.palabra) || (idx[p.el].contraestereotipo_ilustracion && p.ilus.genero === idx[p.el].contraestereotipo_ilustracion)), 'caso 8: contraestereotipada (forma o ilustración, T4)');
     must(t.cartas.length === t.filas * t.cols || t.filas * t.cols >= t.cartas.length, 'grilla');
   }
 }
@@ -80,6 +82,10 @@ const tc = M.armarTablero(banco, modulo, { cat: 'colores', modo: 'ii', grado: 'f
 const malo = JSON.parse(JSON.stringify(tc)); malo.pares[0].el = 'colores.verde'; malo.pares[1].el = 'colores.rojo';
 must(M.validarTablero(banco, modulo, malo).some((e) => e.startsWith('REQ-15')), 'caso 9: rojo y verde en Fácil se rechaza');
 
+// ---------- O10: el registro nunca se manda con destino abierto ----------
+must(!/postMessage\([^)]*["']\*["']/.test(html) && /function avisarMarco/.test(html), 'O10: sin postMessage con destino «*»; solo al portal de mismo origen');
+must(banco.textos.cierre.animales.startsWith('¡Encontraste') && /Todos son animales/.test(banco.textos.cierre.animales) && !/estés listo/.test(JSON.stringify(banco.textos)), 'O1 y O2: concordancia y consigna sin género');
+must(!!idx['animales.oso'] && M.grupoDe(banco, 'animales', 'animales.oso', 'animales.mono'), 'O4: oso y mono declarados parecidos (no van juntos en Fácil)');
 // ---------- REQ-16: las palabras de color se escriben en la tinta del portal ----------
 must(/\.palabra\{color:#102F54!important/.test(html), 'REQ-16: la palabra se pinta siempre con la tinta #102F54');
 must(!/class="palabra[^"]*"[^>]*style="[^"]*color/.test(html), 'caso 10: ninguna palabra lleva un color propio');
@@ -96,9 +102,12 @@ let r = M.girar(J, a0); must(r.tipo === 'primera', 'primera carta');
 r = M.girar(J, b0); must(r.tipo === 'no-pareja' && r.error === null && r.ofrecer === 0, 'caso 5: explorar cartas nuevas no es error ni activa pistas');
 must(J.c[a0].arriba && J.c[b0].arriba && J.pendiente, 'caso 4 / REQ-06: las cartas que no son pareja quedan a la vista');
 r = M.girar(J, c0); must(!J.c[a0].arriba && !J.c[b0].arriba && J.c[c0].arriba, 'REQ-06: tocar otra carta tapa las anteriores');
-r = M.girar(J, b0); must(r.error === 'memoria' && r.ofrecer === 1, 'caso 6: la pareja ya vista y dio vuelta otra → error de memoria, pista 1');
+r = M.girar(J, a0); must(r.error === null && r.conocida && J.carta_conocida === 1 && J.seguidos === 0 && J.ofrecida === 0, 'T7: carta ya vista sin relación = carta_conocida, no es error ni activa pistas');
 M.seguir(J);
-M.girar(J, c0); r = M.girar(J, a0); must(r.error === 'memoria' && r.ofrecer === 2, 'dos seguidos → nivel 2');
+M.girar(J, b1); r = M.girar(J, a0); must(r.error === 'memoria' && r.ofrecer === 1, 'caso 6 / T7: la pareja de la primera ya vista y la segunda no es esa → memoria, pista 1');
+M.seguir(J);
+M.girar(J, a1); r = M.girar(J, b0); must(r.error === 'memoria' && r.ofrecer === 2, 'dos seguidos → nivel 2');
+const ap2 = M.usarApoyo(J, 2); must(ap2.filas.length === 1 && ap2.filas[0] === Math.floor(a0 / J.t.cols), 'T8: el nivel 2 ilumina solo la fila de la carta que falta');
 M.seguir(J);
 M.girar(J, b1); r = M.girar(J, a0); must(r.error === 'memoria' && r.ofrecer === 3, 'caso 7: tres seguidos → demostración');
 const ap = M.usarApoyo(J, 3); must(ap.cartas.length === 2 && J.apoyo_max === 3 && !J.pendiente, 'caso 7: la demostración muestra la pareja y la persona la da vuelta');
@@ -121,6 +130,29 @@ if (Jt) {
   r = M.girar(Jt, t2); r = M.girar(Jt, ta);
   must(r.error === 'ortografico', 'caso 11: elegir «tarta» buscando «torta» se registra ortografico');
 }
+// T7: en Difícil, semejanza solo si la segunda carta ya se había visto; si era nueva, explora
+{ let Jp = null, g = null;
+  for (let s = 1; s < 400 && !Jp; s++) { const x = juego({ cat: 'animales', modo: 'ii', grado: 'dificil', ruta: '9-12', letra: 'minuscula', semilla: s });
+    for (const p of x.t.pares) for (const q of x.t.pares) if (!g && p.id !== q.id && M.grupoDe(banco, 'animales', p.el, q.el)) g = [p.id, q.id];
+    if (g) Jp = x; else g = null; }
+  must(!!Jp, 'T5: hay tableros de animales Difícil con parecidos');
+  if (Jp) { const [p1, p2] = de(Jp, g[0]), [q1] = de(Jp, g[1]);
+    M.girar(Jp, p1); r = M.girar(Jp, q1); must(r.error === null, 'T7: el parecido nuevo es explorar'); M.seguir(Jp);
+    M.girar(Jp, p2); r = M.girar(Jp, q1); must(r.error === 'semejanza', 'T7: el parecido ya visto elegido como pareja = semejanza'); } }
+// Pista sin error previo: nivel 1 y cuenta como apoyo (RT-MEM-001-R §2)
+J = juego({ cat: 'comidas', modo: 'ii', grado: 'facil', ruta: '6-8', letra: 'mayuscula', semilla: 4 }); M.yaMire(J);
+must(M.nivelPista(J) === 1 && M.usarApoyo(J).nivel === 1 && J.apoyo_max === 1 && M.usarApoyo(J, 3).nivel === 1, 'pista sin error previo: nivel 1, registrada como apoyo');
+// T11: el tipo de discapacidad rota entre tableros y nunca va en un distractor parecido
+{ const tipos = new Set();
+  for (let k = 0; k < 4; k++) { const t = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'ii', grado: 'intermedio', ruta: '9-12', letra: 'minuscula', semilla: 31 + k, rotacion: k });
+    t.pares.forEach((p) => p.ilus.disc && tipos.add(p.ilus.disc)); }
+  must(tipos.size === 4, 'T11: en cuatro tableros seguidos aparecen los cuatro tipos de discapacidad: ' + [...tipos]); }
+// T13: con lector de pantalla, ip y pp se registran con audio; ii no cambia
+J = juego({ cat: 'animales', modo: 'pp', grado: 'facil', ruta: '9-12', letra: 'minuscula', semilla: 5 });
+must(M.registro(J, modulo, 1, { lector: true }).resuelto_con_audio && !M.registro(J, modulo, 1).resuelto_con_audio, 'T13: lector de pantalla en pp → resuelto_con_audio');
+J = juego({ cat: 'animales', modo: 'ii', grado: 'facil', ruta: '9-12', letra: 'minuscula', semilla: 5 });
+must(!M.registro(J, modulo, 1, { lector: true }).resuelto_con_audio, 'T13: en dibujo-dibujo el lector no cambia el registro');
+must(!!modulo.ficha.lector_pantalla, 'T13: la ficha lo declara');
 // caso 12: audio de la palabra en `ip` 9–12
 J = juego({ cat: 'animales', modo: 'ip', grado: 'facil', ruta: '9-12', letra: 'minuscula', semilla: 5 });
 M.parlante(J, 'img'); must(!J.audio_palabra, 'escuchar el nombre de la imagen es acceso');

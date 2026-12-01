@@ -1,7 +1,8 @@
 {
  "_nota": "Generado por scripts/memotest_generar.py desde la FEC-017 v0.2. CONTENIDO DE PRUEBA NO VALIDADO: listas propuestas por PSP-SR para validar con la supervisora (5.4). No editar a mano.",
  "fec": "FEC-017 v0.2",
- "version": "0.1.0-prueba",
+ "respuesta_psp_sr": "RT-MEM-001-R v1.0",
+ "version": "0.1.1-prueba",
  "fecha": "2026-12-01",
  "categorias": [
   {
@@ -46,7 +47,7 @@
     "m": "médico"
    },
    "forma_fec": "médica",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.bombera",
@@ -60,7 +61,7 @@
     "m": "bombero"
    },
    "forma_fec": "bombera",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
    "contraestereotipo": [
     "bombera"
    ]
@@ -77,7 +78,7 @@
     "m": "maestro"
    },
    "forma_fec": "maestro",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
    "contraestereotipo": [
     "maestro"
    ]
@@ -99,21 +100,18 @@
    "genero": "epiceno"
   },
   {
-   "id": "profesiones.cartero",
-   "dib": "cartero",
+   "id": "profesiones.panadero",
+   "dib": "panadero",
    "cat": "profesiones",
    "grado": "facil",
-   "palabra": "cartero",
+   "palabra": "panadero",
    "genero": "variable",
    "formas": {
-    "f": "cartera",
-    "m": "cartero"
+    "f": "panadera",
+    "m": "panadero"
    },
-   "forma_fec": "cartero",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
-   "forma_excluida": {
-    "cartera": "también es un bolso"
-   }
+   "forma_fec": "panadero",
+   "origen_forma_alterna": "PSP-SR (RT-MEM-001-R T2)"
   },
   {
    "id": "profesiones.pintora",
@@ -127,7 +125,7 @@
     "m": "pintor"
    },
    "forma_fec": "pintora",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.granjero",
@@ -141,7 +139,7 @@
     "m": "granjero"
    },
    "forma_fec": "granjero",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.piloto",
@@ -163,21 +161,21 @@
     "m": "veterinario"
    },
    "forma_fec": "veterinaria",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
-   "id": "profesiones.panadero",
-   "dib": "panadero",
+   "id": "profesiones.repartidor",
+   "dib": "repartidor",
    "cat": "profesiones",
    "grado": "intermedio",
-   "palabra": "panadero",
+   "palabra": "repartidor",
    "genero": "variable",
    "formas": {
-    "f": "panadera",
-    "m": "panadero"
+    "f": "repartidora",
+    "m": "repartidor"
    },
-   "forma_fec": "panadero",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "forma_fec": "repartidor",
+   "origen_forma_alterna": "PSP-SR (RT-MEM-001-R T2)"
   },
   {
    "id": "profesiones.carpintera",
@@ -191,7 +189,7 @@
     "m": "carpintero"
    },
    "forma_fec": "carpintera",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.enfermero",
@@ -205,7 +203,7 @@
     "m": "enfermero"
    },
    "forma_fec": "enfermero",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
    "contraestereotipo": [
     "enfermero"
    ]
@@ -222,7 +220,7 @@
     "m": "peluquero"
    },
    "forma_fec": "peluquero",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
    "contraestereotipo": [
     "peluquero"
    ]
@@ -239,7 +237,7 @@
     "m": "jardinero"
    },
    "forma_fec": "jardinera",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.mecanica",
@@ -253,7 +251,7 @@
     "m": "mecánico"
    },
    "forma_fec": "mecánica",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
    "contraestereotipo": [
     "mecánica"
    ]
@@ -270,7 +268,7 @@
     "m": "cocinero"
    },
    "forma_fec": "cocinero",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.plomera",
@@ -284,7 +282,7 @@
     "m": "plomero"
    },
    "forma_fec": "plomera",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
    "contraestereotipo": [
     "plomera"
    ]
@@ -311,7 +309,8 @@
    "cat": "profesiones",
    "grado": "dificil",
    "palabra": "electricista",
-   "genero": "epiceno"
+   "genero": "epiceno",
+   "contraestereotipo_ilustracion": "f"
   },
   {
    "id": "profesiones.arquitecta",
@@ -325,7 +324,7 @@
     "m": "arquitecto"
    },
    "forma_fec": "arquitecta",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.fotografo",
@@ -339,7 +338,7 @@
     "m": "fotógrafo"
    },
    "forma_fec": "fotógrafo",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
   },
   {
    "id": "profesiones.periodista",
@@ -361,7 +360,10 @@
     "m": "programador"
    },
    "forma_fec": "programadora",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "programadora"
+   ]
   },
   {
    "id": "profesiones.bibliotecario",
@@ -375,7 +377,10 @@
     "m": "bibliotecario"
    },
    "forma_fec": "bibliotecario",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "bibliotecario"
+   ]
   },
   {
    "id": "profesiones.albanila",
@@ -389,7 +394,10 @@
     "m": "albañil"
    },
    "forma_fec": "albañila",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "albañila"
+   ]
   },
   {
    "id": "profesiones.cientifica",
@@ -403,7 +411,10 @@
     "m": "científico"
    },
    "forma_fec": "científica",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "científica"
+   ]
   },
   {
    "id": "profesiones.fonoaudiologo",
@@ -417,7 +428,10 @@
     "m": "fonoaudiólogo"
    },
    "forma_fec": "fonoaudiólogo",
-   "origen_forma_alterna": "DEV-IA, a validar por PSP-SR"
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "fonoaudiólogo"
+   ]
   },
   {
    "id": "comidas.pan",
@@ -777,12 +791,18 @@
    "palabra": "atletismo"
   },
   {
-   "id": "deportes.equitacion",
-   "dib": "equitacion",
+   "id": "deportes.maraton",
+   "dib": "maraton",
    "cat": "deportes",
    "grado": "dificil",
-   "palabra": "equitación",
-   "excluido": "Choca con 5.7 y REQ-CLI-MEM-19 (deportes con animales). Fuera hasta que PSP-SR decida (RT-MEM-001, T3)."
+   "palabra": "maratón"
+  },
+  {
+   "id": "deportes.triatlon",
+   "dib": "triatlon",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "triatlón"
   },
   {
    "id": "deportes.ajedrez",
@@ -790,14 +810,6 @@
    "cat": "deportes",
    "grado": "dificil",
    "palabra": "ajedrez"
-  },
-  {
-   "id": "deportes.basquet-en-silla-de-ruedas",
-   "dib": "basquet-en-silla-de-ruedas",
-   "cat": "deportes",
-   "grado": "dificil",
-   "palabra": "básquet en silla de ruedas",
-   "adaptado": true
   },
   {
    "id": "deportes.goalball",
@@ -815,14 +827,6 @@
    "palabra": "canotaje"
   },
   {
-   "id": "deportes.paracanotaje",
-   "dib": "paracanotaje",
-   "cat": "deportes",
-   "grado": "dificil",
-   "palabra": "paracanotaje",
-   "adaptado": true
-  },
-  {
    "id": "deportes.softbol",
    "dib": "softbol",
    "cat": "deportes",
@@ -830,11 +834,11 @@
    "palabra": "softbol"
   },
   {
-   "id": "deportes.triatlon",
-   "dib": "triatlon",
+   "id": "deportes.beisbol",
+   "dib": "beisbol",
    "cat": "deportes",
    "grado": "dificil",
-   "palabra": "triatlón"
+   "palabra": "béisbol"
   },
   {
    "id": "deportes.badminton",
@@ -842,6 +846,13 @@
    "cat": "deportes",
    "grado": "dificil",
    "palabra": "bádminton"
+  },
+  {
+   "id": "deportes.bochas",
+   "dib": "bochas",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "bochas"
   },
   {
    "id": "animales.gato",
@@ -984,6 +995,20 @@
    "palabra": "caracol"
   },
   {
+   "id": "animales.pavo",
+   "dib": "pavo",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "pavo"
+  },
+  {
+   "id": "animales.lobo",
+   "dib": "lobo",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "lobo"
+  },
+  {
    "id": "animales.yaguarete",
    "dib": "yaguarete",
    "cat": "animales",
@@ -1052,6 +1077,20 @@
    "cat": "animales",
    "grado": "dificil",
    "palabra": "tucán"
+  },
+  {
+   "id": "animales.avestruz",
+   "dib": "avestruz",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "avestruz"
+  },
+  {
+   "id": "animales.aguila",
+   "dib": "aguila",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "águila"
   },
   {
    "id": "colores.rojo",
@@ -1264,6 +1303,15 @@
    [
     "deportes.rugby",
     "deportes.futbol"
+   ],
+   [
+    "deportes.atletismo",
+    "deportes.maraton",
+    "deportes.triatlon"
+   ],
+   [
+    "deportes.softbol",
+    "deportes.beisbol"
    ]
   ],
   "animales": [
@@ -1274,6 +1322,18 @@
    [
     "animales.guanaco",
     "animales.llama"
+   ],
+   [
+    "animales.nandu",
+    "animales.avestruz"
+   ],
+   [
+    "animales.condor",
+    "animales.aguila"
+   ],
+   [
+    "animales.oso",
+    "animales.mono"
    ]
   ],
   "colores": [
@@ -1330,24 +1390,24 @@
    [
     "animales.gato",
     "animales.pato"
+   ],
+   [
+    "animales.pavo",
+    "animales.pato"
+   ],
+   [
+    "animales.lobo",
+    "animales.loro"
    ]
   ]
  },
  "fuera_del_banco": {
-  "parecidos": [
-   "cartero–repartidora: «repartidora» no está en el banco",
-   "ñandú–avestruz: «avestruz» solo «si se suma»",
-   "cóndor–águila: «águila» no está en el banco"
-  ],
+  "parecidos": [],
   "vecinos": [
-   "pasa–pasta, pavo–pato y lobo–loro: solo «si se suman» al banco"
+   "pasa–pasta: no se suman (RT-MEM-001-R T5)"
   ],
-  "excluidos": {
-   "equitación": "Choca con 5.7 y REQ-CLI-MEM-19 (deportes con animales). Fuera hasta que PSP-SR decida (RT-MEM-001, T3)."
-  },
-  "formas": {
-   "cartera": "también es un bolso"
-  }
+  "excluidos": {},
+  "formas": {}
  },
  "colores_prohibidos_juntos": [
   [
@@ -1367,7 +1427,8 @@
    "colores.marron"
   ]
  ],
- "_colores_prohibidos_nota": "Los tres primeros son de la FEC-017 §5.9. rojo–marrón lo agrega DEV-IA de forma provisoria (rige lo más restrictivo): con protanopía simulada quedan casi iguales (ΔE 3,8; scripts/memotest_daltonismo.py). Lo confirma o lo quita PSP-SR (RT-MEM-001, T6).",
+ "_colores_prohibidos_nota": "Los tres primeros son de la FEC-017 §5.9; rojo–marrón lo confirmó PSP-SR (RT-MEM-001-R T6). Umbral aceptado: ΔE CIE76 de 16 o más en las tres simulaciones para todo par que pueda quedar junto en Fácil o Intermedio (scripts/memotest_daltonismo.py).",
+ "colores_excepcion_cantidad": "Colores: 6 por grado en Fácil e Intermedio y 16 en Difícil, excepción declarada a «10 por grado»; Intermedio se completa con colores de Fácil respetando los pares prohibidos (RT-MEM-001-R T5).",
  "textos": {
   "_fuente": "FEC-017 v0.2 §2, §4, §5.1, §5.3, §5.11, §5.13 y §7.1 (textos de PSP-SR, tal cual). Los rótulos de botones que la FEC no trae se toman de los ya validados en FEC-015 (RT-CEX-001-R v1.0) y se marcan en RT-MEM-001.",
   "para_que_sirve": "Es un memotest. Hay cinco: profesiones, comidas, deportes, animales y colores. Se dan vuelta dos cartas y se busca la pareja. Las parejas pueden ser dos dibujos iguales, un dibujo y su palabra, o dos palabras iguales. Sirve para practicar palabras de cada grupo y para leerlas.",
@@ -1381,7 +1442,7 @@
    "pp": "Palabra y palabra"
   },
   "consigna": "Buscá las parejas.",
-  "consigna_mirar": "Mirá las cartas. Cuando estés listo, tocá «Ya miré».",
+  "consigna_mirar": "Mirá las cartas. Cuando quieras, tocá «Ya miré».",
   "consigna_mirar_neutra": "Cuando quieras, tocá «Ya miré».",
   "ya_mire": "Ya miré",
   "seguir": "Seguir",
@@ -1394,8 +1455,22 @@
   "no_pareja": "Esas no van juntas. Fijate dónde quedaron.",
   "pista1": "¿Te acordás dónde viste la otra?",
   "pista1_pp_dificil": "Mirá bien todas las letras.",
+  "pista2": "Mirá la fila que se ilumina.",
   "demostracion": "Estaba acá, la vi antes",
-  "cierre": "¡Encontraste todas las parejas! Todas son {categoria}.",
+  "cierre": {
+   "_fuente": "RT-MEM-001-R Anexo A, O1: una frase completa por categoría (no se arma con la categoría).",
+   "profesiones": "¡Encontraste todas las parejas! Todas son profesiones.",
+   "comidas": "¡Encontraste todas las parejas! Todas son comidas.",
+   "deportes": "¡Encontraste todas las parejas! Todos son deportes.",
+   "animales": "¡Encontraste todas las parejas! Todos son animales.",
+   "colores": "¡Encontraste todas las parejas! Todos son colores."
+  },
+  "habilidad_familia": {
+   "_fuente": "RT-MEM-001-R Anexo A, O5 (M04-1). Los códigos quedan solo en la vista profesional.",
+   "ii": "Reconocer dibujos y acordarse de dónde están.",
+   "ip": "Unir cada dibujo con su palabra.",
+   "pp": "Reconocer palabras escritas."
+  },
   "idea": {
    "profesiones": "Piensen en personas que trabajan cerca de casa. ¿Qué hacen? ¿Qué usan para trabajar?",
    "comidas": "En la próxima comida, nombren todo lo que hay en la mesa.",
@@ -1420,8 +1495,37 @@
    "idea_nota": "Opcional. Sin registro, sin fotos y sin evaluar a nadie. Con cosas que ya hay en casa.",
    "cierre_piso": "Probaste de muchas formas. Otro día seguimos."
   },
+  "contar": {
+   "_fuente": "RT-MEM-001-R T12 (M07-1, opcional). En 3–5, con el adulto y la consigna en audio (M07-3).",
+   "titulo": "Contar",
+   "que_ayudo": "¿Qué te ayudó?",
+   "ayudas": {
+    "mirar": "Mirar bien antes de empezar",
+    "acordarme": "Acordarme de dónde estaban",
+    "nombre": "Decir el nombre en voz baja",
+    "letras": "Leer todas las letras",
+    "pista": "Pedir una pista"
+   },
+   "como_resulto": "¿Cómo te resultó?",
+   "resultados": {
+    "facil": "Fácil",
+    "mas_o_menos": "Más o menos",
+    "dificil": "Difícil"
+   },
+   "adulto": "Pedile que te cuente cómo hizo para acordarse."
+  },
+  "cierre_suave": {
+   "_fuente": "RT-MEM-001-R T12 (T08, M11).",
+   "texto": "Por hoy jugamos un montón. ¡Hasta la próxima!",
+   "terminar": "Terminar",
+   "tablero_a_medias": "Terminemos este tablero y después descansamos."
+  },
+  "lector_pantalla": {
+   "_fuente": "RT-MEM-001-R T13.",
+   "ajuste": "Uso con lector de pantalla"
+  },
   "rotulos_pendientes": {
-   "_fuente": "Rótulos que la FEC-017 no trae y que el prototipo necesita. Provisorios de DEV-IA: PSP-SR los reemplaza o valida (RT-MEM-001, T9).",
+   "_fuente": "Rótulos que la FEC-017 no traía; validados por PSP-SR (RT-MEM-001-R T9).",
    "album": "Mi álbum",
    "elegir_memotest": "Elegí un memotest.",
    "elegir_modo": "¿Cómo querés jugar?",

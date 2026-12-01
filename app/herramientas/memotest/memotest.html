@@ -42,6 +42,8 @@ body.mayus .nino .adulto-txt{text-transform:none}
 .btn.suave{background:var(--as-menta,#e0f2eb);color:var(--as-tinta,#102f54);border-color:var(--as-borde-verde,#75b8a8)}
 .btn.icono{min-width:48px;padding:8px 12px}
 .btn.chico{min-height:44px;font-size:.95rem;padding:6px 16px}
+.contar .ico svg{width:56px;height:56px}.contar .opcion{align-items:center;text-align:center}.contar .celda{display:flex;align-items:center;gap:6px}.contar .celda .opcion{flex:1}
+.opcion[aria-checked=true]{border-color:var(--as-tinta,#102F54);box-shadow:0 0 0 3px var(--as-sol,#ffb82e)}
 .btn.ofrecida,.opcion.ofrecida{box-shadow:0 0 0 4px var(--as-sol,#ffb82e)}
 .btn[disabled]{opacity:.55;cursor:default}
 .parlante{min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--as-tinta,#102f54);background:var(--as-superficie,#fff);display:inline-grid;place-items:center;flex:none;padding:0}
@@ -90,6 +92,7 @@ select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--as
 .modo-fig span{width:44px;height:44px;border:2px solid var(--as-tinta,#102f54);border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:#fff}
 .modo-fig svg{width:36px;height:36px}
 /* Tablero (FEC-017 §4 y 0.3): sin decoración ni animación de fondo; giro de 300 ms o menos, sin destellos, se quita con «reducir movimiento». */
+.tablero .carta{overflow:hidden}.tablero .carta.arriba:has(.palabra){padding:2px}@media (max-width:400px){.panel.nino{padding:12px 10px}}.tablero.agrandada .carta{aspect-ratio:auto;min-height:72px}.tablero .palabra{display:inline-block;max-width:none}
 .tablero{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(var(--carta-min,64px),var(--carta-max,150px)));justify-content:center}
 @media (max-width:560px){.tablero{gap:8px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
 .tablero.cuatro{--carta-max:112px;gap:6px 10px}
@@ -110,17 +113,17 @@ body.grande .tablero.cuatro{--carta-max:170px}
 .carta.fila-pista{box-shadow:0 0 0 5px var(--as-sol,#ffb82e)}
 .carta.demo{box-shadow:0 0 0 6px var(--as-coral,#f58060)}
 /* Palabra: siempre en la tinta del portal (REQ-CLI-MEM-16, sin interferencia de color). */
-.palabra{color:#102F54!important;font-weight:800;font-size:clamp(.85rem,2.6vw,1.35rem);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:none}
-.palabra.larga{font-size:clamp(.72rem,2vw,1.05rem)}
+.palabra{color:#102F54!important;font-weight:800;font-size:clamp(1rem,2.6vw,1.35rem);line-height:1.1;text-align:center;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.palabra.larga{font-size:clamp(1rem,2vw,1.05rem)}
 .celda .parlante{min-width:44px;min-height:44px;width:44px;height:44px}
 .celda .parlante svg{width:22px;height:22px}
 .celda .parlante.oculto{visibility:hidden}
 .botonera{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 /* Cierre y álbum */
 .parejas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
-.parejas .pj{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--as-borde,#dae3e1);border-radius:var(--as-radio-control,14px);padding:6px;background:#fff;width:118px}
+.parejas .pj{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--as-borde,#dae3e1);border-radius:var(--as-radio-control,14px);padding:6px;background:#fff;min-width:118px}
 .parejas .pj svg{width:72px;height:72px}
-.parejas .pj .fila{display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
+.parejas .pj .fila{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%}
 .parejas .pj .fila .palabra{font-size:1rem;overflow-wrap:normal}
 .parejas .pj .parlante svg{width:22px;height:22px}
 .album{display:grid;gap:14px}
@@ -198,35 +201,43 @@ const Motor = (() => {
 
   /* Forma de la palabra e ilustración (5.5 y 5.7): igualdad de formas femeninas y masculinas, al menos una contraestereotipada,
      imagen coherente con la palabra; epicenas y deportes alternan mujeres y varones. */
-  function asignar(banco, cat, grado, els, r) {
+  /* T11 (RT-MEM-001-R): la discapacidad nunca va en una carta que en ese tablero es distractor parecido de otra. */
+  const enGrupoParecido = (banco, cat, e, els) => els.some((o) => o.id !== e.id && grupoDe(banco, cat, e.id, o.id));
+  const DISC = ["silla", "audifono", "protesis", "baston"];
+  function asignar(banco, cat, grado, els, r, rotacion) {
     const pieles = mezclar(PIELES, r), pelos = mezclar(PELOS, r), out = [];
     let alterna = r() < 0.5 ? "f" : "m";
     const otro = () => { const g = alterna; alterna = alterna === "f" ? "m" : "f"; return g; };
     if (cat === "profesiones") {
       const vars = els.filter((e) => e.genero === "variable");
       const forma = {};
-      const conContra = mezclar(vars.filter((e) => (e.contraestereotipo || []).some((f) => formasDe(e).some((g) => e.formas[g] === f))), r);
-      if (conContra.length) { const e = conContra[0], f = e.contraestereotipo.find((x) => formasDe(e).some((g) => e.formas[g] === x)); forma[e.id] = e.formas.f === f ? "f" : "m"; }
+      const conContra = mezclar(els.filter((e) => e.contraestereotipo_ilustracion || (e.contraestereotipo || []).some((f) => formasDe(e).some((g) => e.formas[g] === f))), r);
+      let ilusFija = null;
+      if (conContra.length) { const e = conContra[0];
+        if (e.genero === "variable") { const f = e.contraestereotipo.find((x) => formasDe(e).some((g) => e.formas[g] === x)); forma[e.id] = e.formas.f === f ? "f" : "m"; }
+        else ilusFija = { id: e.id, g: e.contraestereotipo_ilustracion }; }
       for (const e of vars) if (!forma[e.id] && formasDe(e).length === 1) forma[e.id] = formasDe(e)[0];
       for (const e of mezclar(vars, r)) {
         if (forma[e.id]) continue;
         const nf = Object.values(forma).filter((g) => g === "f").length, nm = Object.values(forma).filter((g) => g === "m").length;
         forma[e.id] = nf <= nm ? "f" : "m";
       }
-      const disc = mezclar(els, r)[0];   // 5.5 regla 5: una persona con discapacidad ejerciendo la profesión (propuesta de variante por tablero)
-      const DISC = ["silla", "audifono", "protesis", "baston"];
+      // 5.5 regla 5 y T11: una persona con discapacidad por tablero; el tipo rota entre tableros de la sesión (no al azar puro)
+      const disc = mezclar(els.filter((e) => !enGrupoParecido(banco, cat, e, els)), r)[0];
+      const tipoDisc = DISC[((rotacion || 0) % DISC.length + DISC.length) % DISC.length];
       els.forEach((e, k) => {
-        const g = e.genero === "variable" ? forma[e.id] : otro();
+        const g = e.genero === "variable" ? forma[e.id] : ilusFija && ilusFija.id === e.id ? ilusFija.g : otro();
         out.push({ el: e.id, palabra: e.genero === "variable" ? e.formas[g] : e.palabra, genero_palabra: e.genero === "variable" ? g : "epiceno",
-          ilus: { genero: g, piel: pieles[k % 5], pelo: pelos[k % 5], disc: e === disc ? DISC[Math.floor(r() * DISC.length)] : null } });
+          ilus: { genero: g, piel: pieles[k % 5], pelo: pelos[k % 5], disc: e === disc ? tipoDisc : null } });
       });
       return out;
     }
     if (cat === "deportes") {
       let adaptado = els.some((e) => e.adaptado) || grado === "facil";
-      const candidatos = els.filter((e) => !["natacion", "surf", "remo", "canotaje", "esqui"].includes(e.dib));
-      const marca = adaptado ? null : candidatos[Math.floor(r() * candidatos.length)];   // 5.7: un deporte adaptado en Intermedio y Difícil
-      els.forEach((e, k) => out.push({ el: e.id, palabra: e.palabra, ilus: { genero: otro(), piel: pieles[k % 5], pelo: pelos[k % 5], disc: e === marca ? "protesis" : null } }));
+      // 5.7 y T3: en Intermedio y Difícil, un deporte adaptado mostrado en el dibujo como el mismo deporte; nunca en el distractor parecido (T11)
+      const candidatos = els.filter((e) => !["natacion", "surf", "remo", "canotaje", "esqui"].includes(e.dib) && !enGrupoParecido(banco, cat, e, els));
+      const marca = adaptado ? null : candidatos[Math.floor(r() * candidatos.length)];
+      els.forEach((e, k) => out.push({ el: e.id, palabra: e.palabra, ilus: { genero: otro(), piel: pieles[k % 5], pelo: pelos[k % 5], disc: e === marca ? (e.dib === "basquet" ? "silla" : "protesis") : null } }));
       return out;
     }
     els.forEach((e) => out.push({ el: e.id, palabra: e.palabra, ilus: {} }));
@@ -236,7 +247,7 @@ const Motor = (() => {
   function firma(t) { return t.cartas.map((c) => t.pares[c.par].el + ":" + c.cara).join(","); }
 
   /* Armar un tablero válido. Si una combinación no cumple las reglas, se arma otra (determinista por semilla). */
-  function armarTablero(banco, mod, { cat, modo, grado, ruta, letra, semilla = 1, anterior = null }) {
+  function armarTablero(banco, mod, { cat, modo, grado, ruta, letra, semilla = 1, anterior = null, rotacion = 0 }) {
     const n = paresDe(mod, ruta, grado);
     if (!n) throw new Error("grado no disponible en la ruta");
     const r = rng(semilla);
@@ -244,7 +255,7 @@ const Motor = (() => {
     for (let intento = 0; intento < 600; intento++) {
       const { els, relleno } = elegir(banco, cat, modo, grado, n, r);
       if (els.length < n) { ultimoError = ["faltan elementos en el banco"]; continue; }
-      const pares = asignar(banco, cat, grado, els, r).map((p, k) => ({ ...p, id: k, texto: letraDe(p.palabra, letra) }));
+      const pares = asignar(banco, cat, grado, els, r, rotacion).map((p, k) => ({ ...p, id: k, texto: letraDe(p.palabra, letra) }));
       const caras = modo === "ii" ? ["img", "img"] : modo === "ip" ? ["img", "pal"] : ["pal", "pal"];
       const cartas = mezclar(pares.flatMap((p) => caras.map((c) => ({ par: p.id, cara: c }))), r);
       const [filas, cols] = grillaDe(mod, grado, n);
@@ -274,11 +285,13 @@ const Motor = (() => {
       const vars = t.pares.filter((p) => p.genero_palabra !== "epiceno");
       const nf = vars.filter((p) => p.genero_palabra === "f").length, nm = vars.length - nf;
       if (nf !== nm) err.push("REQ-14: formas femeninas y masculinas desparejas");
-      if (!t.pares.some((p) => (idx[p.el].contraestereotipo || []).includes(p.palabra))) err.push("REQ-14: sin profesión contraestereotipada");
+      if (!t.pares.some((p) => (idx[p.el].contraestereotipo || []).includes(p.palabra) || (idx[p.el].contraestereotipo_ilustracion && p.ilus.genero === idx[p.el].contraestereotipo_ilustracion)))
+        err.push("REQ-14: sin profesión contraestereotipada");
       if (t.pares.some((p) => p.genero_palabra !== "epiceno" && p.ilus.genero !== p.genero_palabra)) err.push("REQ-14: imagen y palabra de distinto género");
       if (t.pares.some((p) => { const e = idx[p.el]; return e.genero === "variable" && !(e.formas.f && e.formas.m); })) err.push("REQ-14: falta una forma en el banco");
       if (t.pares.some((p) => { const e = idx[p.el]; return e.forma_excluida && e.forma_excluida[p.palabra]; })) err.push("forma excluida por doble sentido");
     }
+    if (t.pares.some((p) => p.ilus.disc && t.pares.some((o) => o.el !== p.el && grupoDe(banco, t.cat, p.el, o.el)))) err.push("T11: discapacidad en un distractor parecido");
     if (t.cat === "deportes") {
       const nf = t.pares.filter((p) => p.ilus.genero === "f").length;
       if (Math.abs(2 * nf - n) > 1) err.push("REQ-14: mujeres y varones desparejos en deportes");
@@ -292,7 +305,7 @@ const Motor = (() => {
   /* ---------- Juego: giros, «Seguir» manual y errores de memoria ---------- */
   function nuevoJuego(t, mod, banco) {
     return { t, B: banco, estado: mod.grados[t.grado].mirar_antes ? "mirando" : "jugando", c: t.cartas.map((x) => ({ ...x, arriba: false, hallada: false, vista: false })),
-      abiertas: [], pendiente: false, giros: 0, errores: { memoria: 0, semejanza: 0, ortografico: 0 }, seguidos: 0, ofrecida: 0, objetivo: null,
+      abiertas: [], pendiente: false, giros: 0, errores: { memoria: 0, semejanza: 0, ortografico: 0 }, carta_conocida: 0, seguidos: 0, ofrecida: 0, objetivo: null, objetivoCarta: null,
       apoyos: [], apoyo_max: 0, mirar_todas: 0, parlantes: 0, audio_palabra: false, demo: null, t0: 0 };
   }
   const pareja = (J, par, sin) => J.c.findIndex((x, k) => x.par === par && k !== sin);
@@ -315,25 +328,32 @@ const Motor = (() => {
       return { tipo: "pareja", fin: J.estado === "terminado" };
     }
     J.pendiente = true;
-    /* Error de memoria (5.3, 5.15): la pareja de la primera carta ya se había visto, o la segunda carta ya se conocía y no era la pareja.
-       Dar vuelta una carta nueva sin pistas previas es explorar, no error (REQ-CLI-MEM-09). */
-    const vistaLaPareja = J.c[pareja(J, a.par, J.abiertas[0])].vista && pareja(J, a.par, J.abiertas[0]) !== i;
-    if (!vistaLaPareja && !antes) return { tipo: "no-pareja", error: null, ofrecer: 0 };
+    /* Errores (RT-MEM-001-R T7). Solo hay error cuando la persona ya tenía la información:
+       - semejanza / ortografico: la segunda carta ya se había visto y es el parecido o el vecino ortográfico de la primera (Difícil);
+       - memoria: la pareja de la primera carta ya se había visto durante el juego y la segunda no es esa;
+       - carta_conocida: la segunda ya se había visto y no tiene relación con la primera. No es error: no suma a la racha ni activa pistas.
+       Dar vuelta cartas nuevas es explorar (REQ-CLI-MEM-09). Mirar al inicio y «Mirar todas» no cuentan como haber visto. */
+    const ip = pareja(J, a.par, J.abiertas[0]);
+    const vistaLaPareja = J.c[ip].vista && ip !== i;
     const ea = J.t.pares[a.par].el, eb = J.t.pares[c.par].el, B = J.B;
-    let tipo = "memoria";
-    if (J.t.grado === "dificil" && B) {
-      if (J.t.modo === "pp" && vecinos(B, J.t.cat, ea, eb)) tipo = "ortografico";
-      else if (grupoDe(B, J.t.cat, ea, eb)) tipo = "semejanza";
-    }
-    J.errores[tipo] += 1; J.seguidos += 1; J.ofrecida = Math.min(3, J.seguidos); J.objetivo = a.par;
+    let tipo = null;
+    if (antes && J.t.grado === "dificil" && B && J.t.modo === "pp" && vecinos(B, J.t.cat, ea, eb)) tipo = "ortografico";
+    else if (antes && J.t.grado === "dificil" && B && grupoDe(B, J.t.cat, ea, eb)) tipo = "semejanza";
+    else if (vistaLaPareja) tipo = "memoria";
+    if (!tipo) { if (antes) J.carta_conocida += 1; return { tipo: "no-pareja", error: null, ofrecer: 0, conocida: antes }; }
+    J.errores[tipo] += 1; J.seguidos += 1; J.ofrecida = Math.min(3, J.seguidos); J.objetivo = a.par; J.objetivoCarta = ip;
     return { tipo: "no-pareja", error: tipo, ofrecer: J.ofrecida };
   }
   /* Usar un apoyo ofrecido (escala 0–3). Devuelve qué mostrar; la interfaz nunca lo aplica sin que la persona lo pida. */
-  function usarApoyo(J, nivel) {
+  /* «Pedir una pista» está siempre disponible (RT-MEM-001-R §2): sin un error previo empieza en nivel 1. Tras un error se ofrece
+     el nivel de la racha. Nivel 2: solo la fila de la carta que falta, la pareja de la primera (T8). */
+  function nivelPista(J) { return J.ofrecida || 1; }
+  function usarApoyo(J, nivel = nivelPista(J)) {
+    if (J.objetivo === null && nivel > 1) nivel = 1;
     J.apoyos.push(nivel); J.apoyo_max = Math.max(J.apoyo_max, nivel); J.ofrecida = 0;
     const cartas = J.c.map((x, k) => (x.par === J.objetivo ? k : -1)).filter((k) => k >= 0);
     if (nivel === 1) return { nivel };
-    if (nivel === 2) { const filas = [...new Set(cartas.map((k) => Math.floor(k / J.t.cols)))]; return { nivel, filas }; }
+    if (nivel === 2) return { nivel, filas: [Math.floor(J.objetivoCarta / J.t.cols)] };
     if (J.pendiente) seguir(J);
     J.demo = J.objetivo; return { nivel, cartas };
   }
@@ -343,11 +363,11 @@ const Motor = (() => {
   function parlante(J, cara) { J.parlantes += 1; if (cara === "pal" && J.t.ruta !== "3-5" && J.t.modo !== "ii") J.audio_palabra = true; }
 
   const totalErrores = (J) => J.errores.memoria + J.errores.semejanza + J.errores.ortografico;
-  function registro(J, mod, ms) {
+  function registro(J, mod, ms, { lector = false } = {}) {
     const m = mod.modos.find((x) => x.modo === J.t.modo);
-    const conAudio = J.audio_palabra;
+    const conAudio = J.audio_palabra || (lector && J.t.modo !== "ii");   // T13: con lector de pantalla, ip y pp se registran resuelto_con_audio
     return { categoria: J.t.cat, modo: J.t.modo, estacion: m.estacion, habilidad: m.habilidad_referencia, grado: J.t.grado,
-      palabras: J.t.pares.map((p) => p.palabra), tipo_letra: J.t.letra, pares: J.t.pares.length, giros: J.giros, errores: { ...J.errores },
+      palabras: J.t.pares.map((p) => p.palabra), tipo_letra: J.t.letra, pares: J.t.pares.length, giros: J.giros, errores: { ...J.errores }, carta_conocida: J.carta_conocida, lector_pantalla: !!lector,
       apoyos: J.apoyos.slice(), apoyo_max: J.apoyo_max, mirar_todas: J.mirar_todas, parlantes: J.parlantes, resuelto_con_audio: conAudio,
       imputado_a: conAudio ? "asociacion-visual-auditiva" : m.habilidad_referencia, terminado: J.estado === "terminado", ms,
       logrado: J.estado === "terminado" && J.apoyo_max === 0 && totalErrores(J) <= mod.m10.errores_max_logrado[J.t.grado] };
@@ -364,7 +384,7 @@ const Motor = (() => {
     return { grado, cambio: null, piso };
   }
   return { GR, hash, rng, mezclar, letraDe, modosDe, gradosDe, paresDe, grillaDe, armarTablero, validarTablero, firma, nuevoJuego, yaMire, seguir,
-    girar, usarApoyo, mirarTodas, parlante, registro, ajustar, totalErrores, grupoDe, vecinos, prohibido };
+    girar, usarApoyo, nivelPista, mirarTodas, parlante, registro, ajustar, totalErrores, grupoDe, vecinos, prohibido };
 })();
 if (typeof module !== "undefined") module.exports = { Motor };
 </script>
@@ -419,7 +439,7 @@ const Dibujo = (() => {
     maestro: { ropa: "#BD89C4", detras: `<rect x="58" y="14" width="38" height="30" rx="3" fill="#196B6A" ${T}/><path d="M64 24 H88 M64 32 H82" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>`, brazoArriba: true },
     policia: { ropa: "#1F4FB4", pantalon: "#102F54", sombrero: GORRA("#1F4FB4"), mano: `<path d="M49 46 l3 4 l-3 4 l-3 -4Z" fill="#FFD60A" ${T}/>` },
     dentista: { guarda: true, ropa: "#8EC3E6", mano: `<path d="M64 40 C64 33 71 33 73 37 C75 33 83 33 83 40 C83 48 79 50 79 58 C77 62 75 56 73 52 C71 56 69 62 67 58 C67 50 64 48 64 40Z" fill="#FFFFFF" ${T}/>` },
-    cartero: { ropa: "#F77F00", sombrero: GORRA("#F77F00"), mano: `<path d="M30 40 L52 60" stroke="#7A4A24" stroke-width="3"/><rect x="46" y="56" width="16" height="12" rx="2" fill="#7A4A24" ${T}/><rect x="64" y="38" width="24" height="16" fill="#FFFFFF" ${T}/><path d="M64 38 L76 47 L88 38" ${t1}/>` },
+    repartidor: { ropa: "#2E9E44", sombrero: GORRA("#2E9E44"), mano: `<path d="M31 40 L55 62" stroke="#3B4B5C" stroke-width="3"/><rect x="18" y="58" width="14" height="12" rx="2" fill="#3B4B5C" ${T}/><rect x="60" y="44" width="30" height="24" fill="#C68642" ${T}/><path d="M60 52 H90 M75 44 V52" stroke="#8B5A2B" stroke-width="2"/>` },
     pintora: { ropa: "#7CC6F2", sombrero: `<ellipse cx="44" cy="15" rx="12" ry="4" fill="#D62828" ${T}/>`, mano: `<path d="M64 46 C62 34 88 32 92 42 C94 50 84 48 82 54 C80 60 66 58 64 46Z" fill="#E8D8B8" ${T}/><circle cx="71" cy="42" r="3" fill="#D62828"/><circle cx="79" cy="40" r="3" fill="#1F4FB4"/><circle cx="85" cy="45" r="3" fill="#FFD60A"/>` },
     granjero: { ropa: "#D62828", pantalon: "#1F4FB4", sombrero: `<ellipse cx="42" cy="17" rx="17" ry="4" fill="#E8C468" ${T}/><path d="M33 17 C33 7 51 7 51 17Z" fill="#E8C468" ${T}/>`, mano: `<path d="M62 50 H92 L87 66 H67Z" fill="#C99528" ${T}/><path d="M70 50 L72 38 M78 50 L80 36 M86 50 L86 40" stroke="#F77F00" stroke-width="4" stroke-linecap="round"/>` },
     piloto: { ropa: "#102F54", pantalon: "#102F54", sombrero: GORRA("#102F54") + `<circle cx="42" cy="14" r="2" fill="#FFD60A"/>`, mano: `<path d="M27 50 H57" stroke="#FFD60A" stroke-width="2"/><path d="M62 30 H96 M80 22 L84 30 L80 38 M64 26 L66 30 L64 34" stroke="${INK}" stroke-width="4" stroke-linecap="round" fill="none"/>` },
@@ -472,16 +492,22 @@ const Dibujo = (() => {
     escalada: { ropa: "#F77F00", brazoArriba: true, sombrero: `<path d="M30 20 C30 8 54 8 54 20Z" fill="#FFD60A" ${T}/>`, detras: `<rect x="60" y="4" width="38" height="92" fill="#E8D8B8" ${T}/><circle cx="70" cy="16" r="3" fill="#D62828" ${T}/><circle cx="86" cy="30" r="3" fill="#1F4FB4" ${T}/><circle cx="74" cy="50" r="3" fill="#2E9E44" ${T}/><circle cx="90" cy="66" r="3" fill="#E0218A" ${T}/><path d="M66 4 V96" stroke="#D62828" stroke-width="1.6"/>` },
     atletismo: { ropa: "#FFD60A", mano: `<rect x="35" y="47" width="14" height="10" fill="#FFFFFF" ${T}/><path d="M0 94 H100 M0 86 H100" stroke="#C1440E" stroke-width="2"/><path d="M76 30 V86" ${T}/><path d="M60 50 H96" stroke="#FFFFFF" stroke-width="3"/><path d="M60 50 H96" stroke="${INK}" stroke-width="1" stroke-dasharray="3 3"/>` },
     ajedrez: { ropa: "#196B6A", mano: `<path d="M56 70 H98 V76 H56Z" fill="#7A4A24" ${T}/>` + [0, 1, 2, 3].map((k) => `<rect x="${60 + 9 * k}" y="62" width="9" height="8" fill="${k % 2 ? INK : "#FFFFFF"}" stroke="${INK}" stroke-width="1"/>`).join("") + `<path d="M66 62 V54 C62 54 62 48 66 46 C70 48 70 54 66 54" fill="#FFFFFF" ${T}/><path d="M86 62 V52 C82 50 84 44 88 44 L90 52 V62Z" fill="${INK}" ${T}/>` },
-    "basquet-en-silla-de-ruedas": { ropa: "#D62828", brazoArriba: true, silla: true, detras: `<rect x="70" y="6" width="26" height="18" fill="#FFFFFF" ${T}/><path d="M76 24 H90 L87 34 H79Z" fill="none" stroke="#F77F00" stroke-width="2.4"/>`, mano: PELOTA(66, 16, 7, "#F77F00") + `<path d="M59 16 H73 M66 9 V23" ${t1}/>` },
     goalball: { ropa: "#196B6A", cara: `<rect x="32" y="23" width="20" height="7" rx="3" fill="${INK}"/><path d="M38.5 32 Q42 35 45.5 32" ${t1}/>`, mano: PELOTA(76, 80, 10, "#1F4FB4") + `<circle cx="72" cy="76" r="2" fill="${INK}"/><circle cx="80" cy="78" r="2" fill="${INK}"/><circle cx="75" cy="85" r="2" fill="${INK}"/>` },
     canotaje: { ropa: "#FFD60A", sinPiernas: true, mano: KAYAK + AGUA.replace(/72/g, "84") },
     paracanotaje: { ropa: "#E0218A", sinPiernas: true, mano: KAYAK + AGUA.replace(/72/g, "84") + `<g transform="translate(66 6) scale(.32)"><circle cx="40" cy="60" r="26" fill="#FFFFFF" ${T}/><path d="M30 10 V40 H70 V70" fill="none" ${T}/></g>` },
     softbol: { ropa: "#1F4FB4", mano: linea("M64 56 L88 26", "#E3A866", 4) + PELOTA(88, 60, 5, "#FFD60A") + `<path d="M84 58 Q88 61 92 58" ${t1}/>` },
     triatlon: { ropa: "#F77F00", mano: `<rect x="35" y="47" width="14" height="10" fill="#FFFFFF" ${T}/><path d="M72 14 C66 24 66 30 72 30 C78 30 78 24 72 14Z" fill="#7CC6F2" ${T}/><circle cx="68" cy="48" r="5" fill="none" ${T}/><circle cx="84" cy="48" r="5" fill="none" ${T}/><path d="M68 48 L74 40 H82 L84 48 M74 40 L76 48" fill="none" stroke="#1F4FB4" stroke-width="2"/><path d="M64 76 H86 C90 76 92 80 90 82 H64Z" fill="#D62828" ${T}/>` },
+    maraton: { ropa: "#1F4FB4", detras: `<path d="M64 92 V22 H98 V92" fill="none" stroke="#D62828" stroke-width="4"/><rect x="64" y="22" width="34" height="9" fill="#D62828" ${T}/><path d="M68 26.5 H94" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3"/>`, mano: `<rect x="34" y="46" width="16" height="12" fill="#FFFFFF" ${T}/><path d="M38 49 V55 M42 49 H46 V52 H42 V55 H46" ${t1}/><path d="M0 95 H62 M0 85 H24" stroke="#C1440E" stroke-width="2"/>` },
+    beisbol: { ropa: "#FFFFFF", pantalon: "#8C8C8C", sombrero: GORRA("#D62828"), mano: linea("M64 56 L84 20", "#7A4A24", 5) + `<path d="M12 56 C8 62 12 72 20 70 C26 70 28 62 24 56Z" fill="#A0521D" ${T}/>` + PELOTA(88, 64, 6, "#FFFFFF") + `<path d="M84 60 Q86 64 84 68 M92 60 Q90 64 92 68" stroke="#D62828" stroke-width="1.4" fill="none"/>` },
+    bochas: { ropa: "#BD89C4", mano: `<path d="M56 92 H100" stroke="#C1440E" stroke-width="3"/>` + PELOTA(70, 84, 6, "#D62828") + PELOTA(86, 85, 6, "#1F4FB4") + PELOTA(78, 88, 2.6, "#FFFFFF") + PELOTA(66, 56, 6, "#D62828") },
     badminton: { ropa: "#2E9E44", mano: linea("M64 56 L74 42", "#3B4B5C", 2) + `<ellipse cx="80" cy="34" rx="7" ry="9" transform="rotate(35 80 34)" fill="#FFFFFF" ${T}/><path d="M90 14 L86 22 L94 22Z" fill="#FFFFFF" ${T}/><circle cx="90" cy="24" r="2.5" fill="#F58060" ${T}/>` },
   };
   /* Animales (5.8): anatomía real reconocible, caricatura suave, sin presas ni dientes amenazantes. Cada silueta distinta. */
   const A = {
+    pavo: `<path d="M50 60 C20 60 12 30 20 16 C30 26 34 30 40 36 C38 22 44 10 50 6 C56 10 62 22 60 36 C66 30 70 26 80 16 C88 30 80 60 50 60Z" fill="#A0521D" ${T}/><path d="M50 58 C30 56 26 38 30 30 M50 58 C70 56 74 38 70 30" fill="none" stroke="#FFB82E" stroke-width="3"/><ellipse cx="50" cy="68" rx="20" ry="16" fill="#6D3B1A" ${T}/><path d="M42 82 V94 M58 82 V94" stroke="#F77F00" stroke-width="3"/><circle cx="50" cy="46" r="8" fill="#BFC5CC" ${T}/><path d="M50 50 L46 54 L50 56Z" fill="#FFB82E" ${T}/><path d="M50 54 C46 58 48 64 52 62" fill="#D62828" ${T}/>${ojo(53, 44)}`,
+    lobo: `<path d="M44 92 C38 70 44 52 56 50 C70 50 78 70 74 92Z" fill="#8C8C8C" ${T}/><path d="M74 88 C90 86 94 70 88 64" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M74 88 C90 86 94 70 88 64" fill="none" stroke="#8C8C8C" stroke-width="5" stroke-linecap="round"/><path d="M52 66 C54 76 54 84 52 92 M64 66 C62 76 62 84 64 92" ${t1}/><path d="M34 26 L36 8 L46 20 L60 20 L68 8 L70 26 C72 40 62 50 52 50 C42 50 32 40 34 26Z" fill="#8C8C8C" ${T}/><path d="M42 36 C42 46 62 46 62 36 L52 32Z" fill="#E6E6E6" ${T}/><ellipse cx="52" cy="38" rx="4" ry="3" fill="${INK}"/><path d="M48 44 Q52 46 56 44" ${t1}/>${ojo(45, 29)}${ojo(59, 29)}`,
+    avestruz: `<path d="M58 66 L54 94 M68 66 L72 94" stroke="#E8A08A" stroke-width="4"/><path d="M50 94 H58 M70 94 H78" stroke="${INK}" stroke-width="3"/><ellipse cx="62" cy="58" rx="26" ry="16" fill="#1E1E1E" ${T}/><path d="M84 52 C94 46 96 58 88 62 C96 62 94 72 84 68Z" fill="#FFFFFF" ${T}/><path d="M42 54 C34 40 36 24 32 14" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M42 54 C34 40 36 24 32 14" fill="none" stroke="#E8A08A" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="32" cy="12" rx="7" ry="5.6" fill="#E8A08A" ${T}/><path d="M25 12 L16 14 L25 16Z" fill="#F3D9A4" ${T}/>${ojo(31, 10)}`,
+    aguila: `<path d="M50 40 C30 36 8 40 4 52 C20 50 30 54 40 58Z M50 40 C70 36 92 40 96 52 C80 50 70 54 60 58Z" fill="#6D3B1A" ${T}/><ellipse cx="50" cy="60" rx="15" ry="22" fill="#6D3B1A" ${T}/><path d="M42 80 L50 94 L58 80Z" fill="#FFFFFF" ${T}/><path d="M44 82 L42 90 M56 82 L58 90" stroke="#FFB82E" stroke-width="3"/><circle cx="50" cy="30" r="12" fill="#FFFFFF" ${T}/><path d="M56 30 C64 30 66 36 60 40 L56 36Z" fill="#FFB82E" ${T}/>${ojo(52, 27)}`,
     gato: `<path d="M30 90 C24 60 36 46 50 46 C64 46 74 60 70 90Z" fill="#F2A65A" ${T}/><path d="M70 84 C88 84 92 66 84 60" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M70 84 C88 84 92 66 84 60" fill="none" stroke="#F2A65A" stroke-width="4" stroke-linecap="round"/><path d="M32 30 L30 8 L44 20 L56 20 L70 8 L68 30 C68 46 32 46 32 30Z" fill="#F2A65A" ${T}/>${ojo(42, 30)}${ojo(58, 30)}<path d="M48 36 H52 L50 38Z" fill="#F58060"/><path d="M36 37 H24 M36 40 H26 M64 37 H76 M64 40 H74" ${t1}/>`,
     perro: `<ellipse cx="54" cy="70" rx="28" ry="16" fill="#C68642" ${T}/><rect x="34" y="78" width="8" height="14" fill="#C68642" ${T}/><rect x="66" y="78" width="8" height="14" fill="#C68642" ${T}/><path d="M80 62 L92 50" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="44" r="16" fill="#C68642" ${T}/><path d="M20 36 C12 44 14 56 22 52Z M46 34 C52 42 52 52 46 50Z" fill="#7A4A24" ${T}/><ellipse cx="26" cy="52" rx="6" ry="5" fill="#E8D8B8" ${T}/>${ojo(30, 42)}${ojo(40, 42)}<circle cx="24" cy="50" r="2.4" fill="${INK}"/>`,
     vaca: `<rect x="22" y="44" width="58" height="32" rx="14" fill="#FFFFFF" ${T}/><path d="M40 48 C46 50 48 60 40 62 C34 60 34 50 40 48Z M64 58 C70 56 74 66 66 70 C60 68 60 60 64 58Z" fill="${INK}"/><rect x="28" y="72" width="8" height="18" fill="#FFFFFF" ${T}/><rect x="66" y="72" width="8" height="18" fill="#FFFFFF" ${T}/><path d="M80 50 C88 56 88 66 86 70" ${t1}/><path d="M10 26 L14 18 M30 26 L26 18" ${T}/><rect x="8" y="24" width="24" height="26" rx="10" fill="#FFFFFF" ${T}/><ellipse cx="20" cy="48" rx="11" ry="7" fill="#F7A1C4" ${T}/>${ojo(15, 34)}${ojo(25, 34)}<circle cx="16" cy="48" r="1.6" fill="${INK}"/><circle cx="24" cy="48" r="1.6" fill="${INK}"/>`,
@@ -575,6 +601,17 @@ const BANCO = JSON.parse($("#datos-banco").textContent), MODULO = JSON.parse($("
 let INICIO = {}; try { INICIO = JSON.parse($("#datos-inicio").textContent) || {}; } catch (e) { INICIO = {}; }
 const T = BANCO.textos, R = T.rotulos_fec015, P = T.rotulos_pendientes, D = Dibujo;
 const EN_MARCO = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+/* O10 (Anexo A): los datos de uso se mandan solo a la página del portal que contiene el juego, nunca con destino abierto «*».
+   Se exige que el marco tenga el mismo origen que el juego (el portal sirve la herramienta desde su propio dominio).
+   Si el origen no se puede confirmar (archivo suelto, otro sitio), no se manda nada. */
+const ORIGEN_MARCO = (() => {
+  if (!EN_MARCO) return null;
+  let o = null;
+  try { if (location.ancestorOrigins && location.ancestorOrigins.length) o = location.ancestorOrigins[0]; } catch (e) { }
+  if (!o) { try { o = document.referrer ? new URL(document.referrer).origin : null; } catch (e) { o = null; } }
+  return o && o !== "null" && /^https?:/.test(o) && o === location.origin ? o : null;
+})();
+function avisarMarco(d) { if (!ORIGEN_MARCO) return; try { window.parent.postMessage(d, ORIGEN_MARCO); } catch (e) { } }
 const HAY_VOZ = typeof speechSynthesis !== "undefined";
 const CATS = BANCO.categorias, RUTAS = [["3-5", "3 a 5 años"], ["6-8", "6 a 8 años"], ["9-12", "9 a 12 años"], ["13-18", "13 a 18 años"]];
 const GRADOS = [["facil", "Fácil"], ["intermedio", "Intermedio"], ["dificil", "Difícil"]];
@@ -582,8 +619,12 @@ const NOMBRE_EST = { E1: "E1 Explorar", E2: "E2 Reconocer", E3: "E3 Integrar", E
 const S = {
   ruta: MODULO.rutas[INICIO.ruta] ? INICIO.ruta : "6-8", letra: null, letraPendiente: null, juntos: false, grande: false, contraste: false, sinMov: false,
   gradoDe: { ...(INICIO.grados || {}) }, grado: {}, fijo: false, hist: {}, movio: {}, registros: [], album: {}, anterior: {}, estrategia: new Set(),
-  cat: null, modo: null, J: null, t0: 0, t0Sesion: 0, semilla: (Date.now() % 100000) + 1, filas: [], mostrarDemo: false, piso: false
+  cat: null, modo: null, J: null, t0: 0, t0Sesion: 0, semilla: (Date.now() % 100000) + 1, filas: [], mostrarDemo: false, piso: false,
+  lector: false, rotDisc: Math.floor(Math.random() * 4), avisado: false, ultimoReg: null
 };
+/* Cierre suave por tiempo (RT-MEM-001-R T12, T08): al llegar al tiempo de sesión de la ruta no se empieza otro tablero. */
+const limiteMs = () => (S.limiteMs != null ? S.limiteMs : MODULO.rutas[S.ruta].sesion_min[1] * 60000);
+const tiempoCumplido = () => !!S.t0Sesion && !S.avisado && Date.now() - S.t0Sesion >= limiteMs();
 S.letra = INICIO.letra || MODULO.letra.por_defecto[S.ruta] || "mayuscula";
 const clave = () => S.cat + "/" + S.modo;
 const modoInfo = (m = S.modo) => MODULO.modos.find((x) => x.modo === m);
@@ -618,6 +659,29 @@ function msj(t) {
   if (t) anunciar(t);
 }
 
+/* ---------- REQ-CLI-MEM-26 (Anexo A, O3): una palabra nunca se corta. Se achica la letra hasta 16 px;
+   si aun así no entra, se agrandan las cartas (el tablero pasa a menos columnas, mismas cartas). ---------- */
+const MIN_PX = 16;
+function entra(el) { const c = el.closest(".carta") || el.parentElement; return el.scrollWidth <= c.clientWidth - 8; }
+function achicar(el) {
+  el.style.fontSize = "";
+  let px = parseFloat(getComputedStyle(el).fontSize);
+  while (!entra(el) && px > MIN_PX) { px = Math.max(MIN_PX, px - 1); el.style.fontSize = px + "px"; }
+  return entra(el);
+}
+function ajustarPalabras() {
+  const tab = $(".tablero");
+  if (!tab || !S.J) return;
+  let cols = S.J.t.cols;
+  tab.style.setProperty("--cols", cols); tab.classList.remove("agrandada");
+  while (true) {
+    const ok = [...tab.querySelectorAll(".palabra")].every(achicar);
+    if (ok || cols <= 1) break;
+    cols -= 1; tab.style.setProperty("--cols", cols); tab.classList.add("agrandada");
+  }
+}
+window.addEventListener("resize", () => ajustarPalabras());
+
 /* ---------- Encabezado: letra MAYÚSCULA o minúscula (rige desde el tablero siguiente, REQ-CLI-MEM-12) y pantalla completa ---------- */
 function encabezado() {
   const completa = !EN_MARCO && (document.fullscreenEnabled || document.webkitFullscreenEnabled)
@@ -648,7 +712,7 @@ function pantallaAdulto() {
     <p class="small">${esc(R.rotulo)}: banco y textos de la ${esc(MODULO.fec)}, a validar por PSP-SR y la supervisora. Nombre de trabajo. Láminas de relleno hechas en código.</p>
     <p class="guia">${D.parlante} Nada suena solo: cada texto y cada carta tienen su parlante y se escuchan solo al tocarlo.</p>
     <div class="grupo"><h2>Edad (cómo se presenta)</h2><div class="opciones" style="--min:150px">${RUTAS.map(([r, n]) => { const ok = !!MODULO.rutas[r];
-      return `<button class="opcion" data-ruta="${r}" aria-pressed="${r === S.ruta}" ${ok ? "" : "disabled"}><span class="t">${n}</span><span class="d">${ok ? `Sesión de ${MODULO.rutas[r].sesion_min.join(" a ")} min` : "No disponible"}</span></button>`; }).join("")}</div>
+      return `<button class="opcion" data-ruta="${r}" aria-pressed="${r === S.ruta}" ${ok ? "" : "disabled"}><span class="t">${n}</span><span class="d">${ok ? `Sesión de ${[...new Set(MODULO.rutas[r].sesion_min)].join(" a ")} min` : "No disponible"}</span></button>`; }).join("")}</div>
       <p class="small">${esc(MODULO.rutas_excluidas["13-18"])} ${S.ruta === "3-5" ? "En 3 a 5 años una persona adulta acompaña siempre." : ""}</p></div>
     <div class="grupo"><h2>${esc(T.ajustes_lectura)}</h2><div class="opciones" style="--min:180px">
       <button class="opcion" data-letra="mayuscula" aria-pressed="${S.letra === "mayuscula"}"><span class="t">MAYÚSCULA IMPRENTA</span><span class="d">ABC</span></button>
@@ -656,10 +720,12 @@ function pantallaAdulto() {
       <p class="small">Es un apoyo de acceso: no cuenta como ayuda. Si hay un tablero en curso, el cambio rige desde el siguiente.</p>
       <div class="casillas"><label><input type="checkbox" id="a-grande" ${S.grande ? "checked" : ""}> Cartas más grandes</label>
       <label><input type="checkbox" id="a-contraste" ${S.contraste ? "checked" : ""}> Más contraste</label>
-      <label><input type="checkbox" id="a-mov" ${S.sinMov ? "checked" : ""}> Reducir movimiento (las cartas cambian sin girar)</label></div></div>
+      <label><input type="checkbox" id="a-mov" ${S.sinMov ? "checked" : ""}> Reducir movimiento (las cartas cambian sin girar)</label>
+      <label><input type="checkbox" id="a-lector" ${S.lector ? "checked" : ""}> ${esc(T.lector_pantalla.ajuste)}</label></div>
+      <p class="small">${esc(MODULO.ficha.lector_pantalla)}</p></div>
     <div class="grupo"><h2>Formas de jugar y grado de partida</h2>
-      <div class="tabla-scroll"><table class="reg"><thead><tr><th>Forma de jugar</th><th>Estación</th><th>Habilidad</th><th>Grado de partida</th></tr></thead><tbody>
-      ${MODULO.modos.map((m) => { const gs = Motor.gradosDe(MODULO, S.ruta, m.modo); return `<tr><td>${esc(T.modos[m.modo])}</td><td>${esc(NOMBRE_EST[m.estacion])}${m.estacion_estado ? ` <span class="small">(${esc(m.estacion_estado)})</span>` : ""}</td><td>${esc(m.habilidad_referencia)}</td><td>${gs.length
+      <div class="tabla-scroll"><table class="reg"><thead><tr><th>Forma de jugar</th><th>Estación</th><th>Qué se practica</th><th>Grado de partida</th></tr></thead><tbody>
+      ${MODULO.modos.map((m) => { const gs = Motor.gradosDe(MODULO, S.ruta, m.modo); return `<tr><td>${esc(T.modos[m.modo])}</td><td>${esc(NOMBRE_EST[m.estacion])}${m.estacion_estado ? ` <span class="small">(${esc(m.estacion_estado)})</span>` : ""}</td><td>${esc(T.habilidad_familia[m.modo])}</td><td>${gs.length
         ? `<select data-grado-de="${m.modo}" aria-label="Grado de partida de ${esc(T.modos[m.modo])}">${GRADOS.filter(([g]) => gs.includes(g)).map(([g, n]) => `<option value="${g}" ${(S.gradoDe[m.modo] || gs[0]) === g ? "selected" : ""}>${n}</option>`).join("")}</select>`
         : `<span class="small">No se ofrece en esta edad</span>`}</td></tr>`; }).join("")}</tbody></table></div>
       <p class="small">Los cinco memotest están abiertos desde el inicio, sin orden ni desbloqueos. El grado se ajusta por tablero, dentro de cada forma de jugar y de cada memotest; nunca cambia de forma de jugar sola.</p>
@@ -673,14 +739,15 @@ function pantallaAdulto() {
   $$("[data-ruta]").forEach((b) => b.onclick = () => { if (b.disabled) return; leerAjustes(); S.ruta = b.dataset.ruta; S.letra = MODULO.letra.por_defecto[S.ruta] || S.letra; S.gradoDe = {}; aplicarCuerpo(); encabezado(); pantallaAdulto(); $(`[data-ruta="${S.ruta}"]`).focus(); });
   $$("[data-letra]").forEach((b) => b.onclick = () => { S.letra = b.dataset.letra; S.letraPendiente = null; aplicarCuerpo(); encabezado(); $$("[data-letra]").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
   const r = $("#a-registro"); if (r) r.onclick = verRegistro;
-  $("#a-seguir").onclick = () => { leerAjustes(); S.grado = {}; catalogo(); };
+  // En 3–5, seguir jugando después del cierre suave lo confirma la persona adulta desde acá (T12, M11)
+  $("#a-seguir").onclick = () => { leerAjustes(); S.grado = {}; if (S.avisado || tiempoCumplido()) { S.t0Sesion = Date.now(); S.avisado = false; } catalogo(); };
 }
 function leerAjustes() {
   const v = (id) => { const x = $(id); return x ? x.checked : false; };
-  S.grande = v("#a-grande"); S.contraste = v("#a-contraste"); S.sinMov = v("#a-mov"); S.fijo = v("#a-fijo"); S.juntos = v("#a-juntos");
+  S.grande = v("#a-grande"); S.contraste = v("#a-contraste"); S.sinMov = v("#a-mov"); S.fijo = v("#a-fijo"); S.juntos = v("#a-juntos"); S.lector = v("#a-lector");
   $$("[data-grado-de]").forEach((s) => { S.gradoDe[s.dataset.gradoDe] = s.value; });
   aplicarCuerpo();
-  if (EN_MARCO) parent.postMessage({ type: "memotest-config", grados: S.gradoDe, letra: S.letra }, "*");
+  avisarMarco({ type: "memotest-config", grados: S.gradoDe, letra: S.letra });
 }
 
 /* ---------- Catálogo de quien juega: cinco memotest abiertos, sin orden ni desbloqueos (REQ-CLI-MEM-02) ---------- */
@@ -688,6 +755,7 @@ const ejemplo = (cat) => { const e = BANCO.elementos.find((x) => x.cat === cat &
   return { el: e.id, palabra: e.palabra, ilus: { genero: "f", piel: "#C68642", pelo: "#3B2A1E" } }; };
 function catalogo() {
   S.J = null; aplicarLetraPendiente(); if (!S.t0Sesion) S.t0Sesion = Date.now();
+  if (S.ruta === "3-5" && S.avisado) return pantallaAdulto();
   $("#app").innerHTML = `<section class="panel nino"><div class="consigna"><p>${esc(P.elegir_memotest)}</p>${escuchar(P.elegir_memotest)}</div>
     <div class="cats">${CATS.map((c) => `<button class="cat" data-cat="${c.id}">${D.lamina(BANCO, ejemplo(c.id))}<span class="t">${esc(c.nombre)}</span></button>`).join("")}</div>
     <div class="acciones"><button class="btn sec" id="c-album">${esc(P.album)}</button><button class="btn sec" id="c-adulto"><span class="adulto-txt">${esc(P.persona_adulta)}</span></button></div></section>`;
@@ -732,10 +800,11 @@ function gradoActual() {
   return S.grado[k];
 }
 function nuevoTablero() {
+  if (tiempoCumplido()) return cierreSuave();
   aplicarLetraPendiente();
   const grado = gradoActual(), k = clave() + "/" + grado;
   S.semilla += 7919;
-  const t = Motor.armarTablero(BANCO, MODULO, { cat: S.cat, modo: S.modo, grado, ruta: S.ruta, letra: S.letra, semilla: S.semilla, anterior: S.anterior[k] || null });
+  const t = Motor.armarTablero(BANCO, MODULO, { cat: S.cat, modo: S.modo, grado, ruta: S.ruta, letra: S.letra, semilla: S.semilla, anterior: S.anterior[k] || null, rotacion: S.rotDisc++ });
   S.anterior[k] = Motor.firma(t);   // no se repite el mismo tablero dos veces seguidas (5.2)
   S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.t0 = Date.now(); S.filas = []; S.mostrarDemo = false; S.piso = false;
   tablero();
@@ -747,7 +816,7 @@ function htmlCarta(k) {
   const arriba = c.arriba || c.hallada || J.estado === "mirando" || demo;
   const fila = Math.floor(k / J.t.cols), clases = ["carta", arriba ? "arriba" : "tapada", c.hallada ? "hallada" : "", S.filas.includes(fila) && !c.hallada ? "fila-pista" : "", J.demo === c.par && !c.hallada ? "demo" : ""].join(" ");
   const cont = !arriba ? D.dorso : c.cara === "img" ? D.lamina(BANCO, p) : `<span class="palabra${p.texto.length > 9 ? " larga" : ""}">${esc(p.texto)}</span>`;
-  const et = !arriba ? `${P.carta} ${k + 1}. ${P.carta_tapada}` : `${P.carta} ${k + 1}. ${c.cara === "img" ? "Dibujo" : p.texto}`;
+  const et = !arriba ? `${P.carta} ${k + 1}. ${P.carta_tapada}` : `${P.carta} ${k + 1}. ${c.cara === "img" ? "Dibujo: " + p.palabra : p.texto}`;   // O9
   return `<div class="celda"><button class="${clases}" data-carta="${k}" aria-label="${esc(et)}" ${c.hallada ? 'aria-disabled="true"' : ""}>${cont}</button>`
     + `<button class="parlante${arriba ? "" : " oculto"}" type="button" data-decir="${esc(p.palabra)}" data-cara="${c.cara}" aria-label="${esc(R.escuchar)}" ${arriba ? "" : 'tabindex="-1" aria-hidden="true"'}>${D.parlante}</button></div>`;
 }
@@ -757,13 +826,15 @@ function tablero() {
   const botones = [];
   if (mirando) botones.push(`<button class="btn" id="t-yamire">${esc(T.ya_mire)}</button>`);
   if (S.mostrarDemo || J.pendiente || J.estado === "terminado") botones.push(`<button class="btn" id="t-seguir">${esc(T.seguir)}</button>`);
-  if (J.ofrecida && !mirando && J.estado !== "terminado") botones.push(`<button class="btn suave ofrecida" id="t-ayuda">${esc(R.ayuda)}</button>`);
+  // «Pedir una pista» siempre disponible; se resalta cuando se ofrece tras un error (RT-MEM-001-R §2)
+  if (!mirando && J.estado === "jugando" && !S.mostrarDemo) botones.push(`<button class="btn suave${J.ofrecida ? " ofrecida" : ""}" id="t-ayuda">${esc(J.ofrecida ? R.ofrecer_ayuda : R.ayuda)}</button>`);
   if (J.t.grado === "dificil" && J.estado === "jugando" && !S.mostrarDemo) botones.push(`<button class="btn sec" id="t-todas">${esc(T.mirar_todas)}</button>`);
   botones.push(`<button class="btn sec" id="t-volver">${esc(R.volver)}</button>`);
   $("#app").innerHTML = `<section class="panel nino" data-modo="${J.t.modo}"><div class="consigna"><p id="consigna">${esc(consigna)}</p>${escuchar(consigna)}</div>
     <div class="tablero${J.t.filas >= 4 ? " cuatro" : ""}" style="--cols:${J.t.cols}" role="group" aria-label="${esc(catNombre())}">${J.c.map((_, k) => htmlCarta(k)).join("")}</div>
     <div class="msj-caja" style="margin-top:12px"><p class="msj" id="msj"></p><button class="parlante" id="msj-oir" type="button" data-decir="" aria-label="${esc(R.escuchar)}" hidden>${D.parlante}</button></div>
     <div class="botonera">${botones.join("")}</div></section>`;
+  ajustarPalabras();
   $$("[data-carta]").forEach((b) => b.onclick = () => tocarCarta(+b.dataset.carta));
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
   on("#t-yamire", () => { Motor.yaMire(J); tablero(); msj(""); });
@@ -783,30 +854,31 @@ function tocarCarta(k) {
   if (r.tipo === "pareja") msj(T.pareja[J.t.modo]);
   else if (r.tipo === "no-pareja") msj(T.no_pareja);
   else msj("");
+  if (J.estado !== "terminado" && tiempoCumplido() && !S.avisoTablero) { S.avisoTablero = true; msj(T.cierre_suave.tablero_a_medias); }
   void b;
 }
-/* Pista ofrecida ante un error de memoria; se usa solo si la persona la pide (escala 0–3, 5.3). */
+/* Pista a pedido (escala 0–3, 5.3): tras un error se ofrece el nivel de la racha; sin error previo, nivel 1. */
 function usarAyuda() {
-  const J = S.J, nivel = J.ofrecida; if (!nivel) return;
-  const a = Motor.usarApoyo(J, nivel);
+  const J = S.J; if (J.estado !== "jugando") return;
+  const a = Motor.usarApoyo(J), nivel = a.nivel;
   if (nivel === 1) { tablero(); msj(J.t.modo === "pp" && J.t.grado === "dificil" ? T.pista1_pp_dificil : T.pista1); return; }
-  if (nivel === 2) { S.filas = a.filas; tablero(); msj(T.pista1); return; }
+  if (nivel === 2) { S.filas = a.filas; tablero(); msj(T.pista2); return; }
   S.mostrarDemo = true; tablero(); msj(T.demostracion);   // demostración: se ve la pareja; con «Seguir» se tapa y la da vuelta la persona
 }
 
 /* ---------- Registro, ajuste por tablero y cierre ---------- */
 function registrar(terminado) {
   const J = S.J; if (!J || J.registrado) return null; J.registrado = true;
-  const reg = Motor.registro(J, MODULO, Date.now() - S.t0); reg.terminado = terminado;
+  const reg = Motor.registro(J, MODULO, Date.now() - S.t0, { lector: S.lector }); reg.terminado = terminado; S.ultimoReg = reg;
   if (S.juntos) return reg;                                   // «Jugamos juntos»: no se registra desempeño (5.14)
   S.registros.push(reg);
-  if (EN_MARCO) parent.postMessage({ type: "memotest-tablero", registro: reg }, "*");
+  avisarMarco({ type: "memotest-tablero", registro: reg });
   if (!terminado) return reg;
   const k = clave(); (S.hist[k] = S.hist[k] || []).push(reg);
   if (!S.fijo) {
     const aj = Motor.ajustar(S.hist[k], J.t.grado, Motor.gradosDe(MODULO, S.ruta, S.modo), MODULO.m10, !!S.movio[k]);
     if (aj.cambio) { S.grado[k] = aj.grado; S.movio[k] = true; S.hist[k] = []; reg.ajuste = aj.cambio; }
-    if (aj.piso) { S.piso = true; reg.piso = true; if (EN_MARCO) parent.postMessage({ type: "memotest-piso" }, "*"); }
+    if (aj.piso) { S.piso = true; reg.piso = true; avisarMarco({ type: "memotest-piso" }); }
   }
   return reg;
 }
@@ -814,17 +886,57 @@ function cierre() {
   const J = S.J; registrar(true);
   const fig = J.t.pares[Math.floor(Math.random() * J.t.pares.length)];
   (S.album[S.cat] = S.album[S.cat] || []).push({ el: fig.el, palabra: fig.palabra, ilus: fig.ilus });   // figurita por jugar, con cualquier resultado (REQ-17)
-  const texto = T.cierre.replace("{categoria}", catNombre().toLowerCase());
+  const texto = T.cierre[S.cat];   // O1: frase completa por categoría
   $("#app").innerHTML = `<section class="panel cierre nino"><div class="consigna" style="justify-content:center"><p style="flex:0 1 auto">${esc(texto)}</p>${escuchar(texto)}</div>
     <div class="parejas">${J.t.pares.map((p) => `<div class="pj">${D.lamina(BANCO, p)}<div class="fila"><span class="palabra">${esc(p.texto)}</span>${escuchar(p.palabra)}</div></div>`).join("")}</div>
     <div class="figurita grande" aria-hidden="true">${D.lamina(BANCO, fig)}</div><div class="consigna" style="justify-content:center"><p style="flex:0 1 auto;font-size:1.05rem">${esc(P.figurita_nueva)}</p>${escuchar(P.figurita_nueva)}</div>
     ${S.piso ? `<p class="guia">${esc(R.cierre_piso)}</p>` : ""}
     <div class="idea"><h2>${esc(R.idea_titulo)}</h2><div class="consigna"><p style="font-size:1rem">${esc(T.idea[S.cat])}</p>${escuchar(T.idea[S.cat])}</div>
       <div class="consigna"><p style="font-size:1rem">${esc(T.idea.todas)}</p>${escuchar(T.idea.todas)}</div><p class="small adulto-txt">${esc(R.idea_nota)}</p></div>
-    <div class="acciones"><button class="btn" id="f-otra">${esc(R.otra_vez)}</button><button class="btn sec" id="f-volver">${esc(R.volver)}</button></div></section>`;
-  $("#f-otra").onclick = () => (S.piso ? elegirModo(S.cat) : nuevoTablero());
-  $("#f-volver").onclick = catalogo;
+    ${accionesCierre()}</section>`;
+  conectarCierre();
   S.J = null;
+}
+function accionesCierre() {
+  const contar = S.juntos ? "" : `<button class="btn sec" id="f-contar">${esc(T.contar.titulo)}</button>`;
+  if (tiempoCumplido()) return `<div class="acciones"><button class="btn" id="f-suave">${esc(T.seguir)}</button>${contar}</div>`;
+  return `<div class="acciones"><button class="btn" id="f-otra">${esc(R.otra_vez)}</button>${contar}<button class="btn sec" id="f-volver">${esc(R.volver)}</button></div>`;
+}
+function conectarCierre() {
+  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  on("#f-otra", () => (S.piso ? elegirModo(S.cat) : nuevoTablero()));
+  on("#f-volver", catalogo); on("#f-suave", cierreSuave); on("#f-contar", contar);
+}
+/* «Contar» (M07-1, RT-MEM-001-R T12): opcional, después del cierre; respuestas cerradas, sin evaluar. En 3–5 con la persona adulta. */
+const ICONO = {
+  mirar: `<ellipse cx="50" cy="50" rx="40" ry="24" fill="#fff" stroke="#102F54" stroke-width="5"/><circle cx="50" cy="50" r="13" fill="#2E6FB0" stroke="#102F54" stroke-width="4"/>`,
+  acordarme: [[14, 14], [54, 14], [14, 54], [54, 54]].map(([x, y], k) => `<rect x="${x}" y="${y}" width="32" height="32" rx="5" fill="${k === 3 ? "#FFB82E" : "#102F54"}" stroke="#102F54" stroke-width="4"/>`).join(""),
+  nombre: `<path d="M12 22 H88 V66 H44 L26 84 V66 H12Z" fill="#fff" stroke="#102F54" stroke-width="5" stroke-linejoin="round"/><path d="M28 40 H72 M28 52 H58" stroke="#102F54" stroke-width="5" stroke-linecap="round"/>`,
+  letras: `<text x="50" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#102F54" font-family="sans-serif">Aa</text><path d="M16 80 H84" stroke="#FFB82E" stroke-width="6" stroke-linecap="round"/>`,
+  pista: `<path d="M50 12 C30 12 20 28 22 42 C24 54 36 60 36 72 H64 C64 60 76 54 78 42 C80 28 70 12 50 12Z" fill="#FFE29A" stroke="#102F54" stroke-width="5"/><path d="M38 80 H62 M42 90 H58" stroke="#102F54" stroke-width="5" stroke-linecap="round"/>`
+};
+function contar() {
+  const C = T.contar, ayudas = Object.keys(C.ayudas).filter((k) => k !== "letras" || (S.ultimoReg && S.ultimoReg.modo !== "ii"));
+  $("#app").innerHTML = `<section class="panel nino contar"><h1>${esc(C.titulo)}</h1>
+    <div class="consigna"><p>${esc(C.que_ayudo)}</p>${escuchar(C.que_ayudo)}</div>
+    <div class="opciones" style="--min:170px">${ayudas.map((k) => `<div class="celda"><button class="opcion" data-ayudo="${k}" aria-pressed="false"><span class="ico" aria-hidden="true">${D.svg(ICONO[k], "")}</span><span class="t">${esc(C.ayudas[k])}</span></button>${escuchar(C.ayudas[k])}</div>`).join("")}</div>
+    <div class="consigna"><p>${esc(C.como_resulto)}</p>${escuchar(C.como_resulto)}</div>
+    <div class="opciones" role="radiogroup" style="--min:140px">${Object.entries(C.resultados).map(([k, t]) => `<div class="celda"><button class="opcion" role="radio" data-resulto="${k}" aria-checked="false"><span class="t">${esc(t)}</span></button>${escuchar(t)}</div>`).join("")}</div>
+    <p class="small adulto-txt">${esc(C.adulto)}</p>
+    ${accionesCierre().replace(/<button class="btn sec" id="f-contar">[^<]*<\/button>/, "")}</section>`;
+  const guardar = () => { if (!S.ultimoReg) return;
+    S.ultimoReg.contar = { ayudo: $$("[data-ayudo][aria-pressed=true]").map((b) => b.dataset.ayudo), resultado: ($("[data-resulto][aria-checked=true]") || {}).dataset?.resulto || null }; };
+  $$("[data-ayudo]").forEach((b) => b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); guardar(); });
+  $$("[data-resulto]").forEach((b) => b.onclick = () => { $$("[data-resulto]").forEach((x) => x.setAttribute("aria-checked", x === b)); guardar(); });
+  conectarCierre();
+}
+/* Cierre suave: se termina sin otro tablero. En 3–5, para seguir confirma la persona adulta (M11). */
+function cierreSuave() {
+  S.J = null; S.avisoTablero = false;
+  const C = T.cierre_suave;
+  $("#app").innerHTML = `<section class="panel cierre nino"><div class="consigna" style="justify-content:center"><p style="flex:0 1 auto">${esc(C.texto)}</p>${escuchar(C.texto)}</div>
+    <div class="acciones"><button class="btn" id="s-terminar">${esc(C.terminar)}</button></div></section>`;
+  $("#s-terminar").onclick = () => { S.avisado = true; if (S.ruta === "3-5") pantallaAdulto(); else catalogo(); };
 }
 /* «Mi álbum»: una página por categoría; sin contadores ni «completá el álbum» (REQ-CLI-MEM-17). */
 function album() {
@@ -845,8 +957,8 @@ function verRegistro() {
     <div class="tabla-scroll"><table class="reg"><thead><tr><th>Habilidad</th><th>Memotest</th><th>En esta actividad</th><th>Tableros</th></tr></thead><tbody>
     ${Object.entries(filas).map(([k, rs]) => { const [h, c] = k.split("|"); return `<tr><td>${esc(h)}</td><td>${esc(catNombre(c))}</td><td>${desempeno(rs)}</td><td>${rs.length}</td></tr>`; }).join("") || `<tr><td colspan="4">Sin tableros terminados.</td></tr>`}</tbody></table></div>
     <p class="leyenda">${esc(T.texto_7_1)}</p>
-    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Memotest", "Forma", "Estación", "Grado", "Letra", "Pares", "Giros", "Errores (mem/sem/ort)", "Apoyos", "Máx.", "Mirar todas", "Parlantes", "Con audio", "Imputado a", "Terminado", "Ajuste", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
-    ${S.registros.map((r) => `<tr><td>${esc(catNombre(r.categoria))}</td><td>${esc(T.modos[r.modo])}</td><td>${esc(r.estacion)}</td><td>${esc(r.grado)}</td><td>${esc(r.tipo_letra)}</td><td>${r.pares}</td><td>${r.giros}</td><td>${r.errores.memoria}/${r.errores.semejanza}/${r.errores.ortografico}</td><td>${esc(r.apoyos.join(",") || "–")}</td><td>${r.apoyo_max}</td><td>${r.mirar_todas}</td><td>${r.parlantes}</td><td>${r.resuelto_con_audio ? "sí" : "no"}</td><td>${esc(r.imputado_a)}</td><td>${r.terminado ? "sí" : "no"}</td><td>${esc(r.ajuste || (r.piso ? "piso" : "–"))}</td><td>${Math.round(r.ms / 1000)}</td></tr>`).join("")}</tbody></table></div>
+    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Memotest", "Forma", "Estación", "Grado", "Letra", "Pares", "Giros", "Errores (mem/sem/ort)", "Carta conocida", "Apoyos", "Máx.", "Mirar todas", "Parlantes", "Con audio", "Imputado a", "Terminado", "Ajuste", "Contó", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
+    ${S.registros.map((r) => `<tr><td>${esc(catNombre(r.categoria))}</td><td>${esc(T.modos[r.modo])}</td><td>${esc(r.estacion)}</td><td>${esc(r.grado)}</td><td>${esc(r.tipo_letra)}</td><td>${r.pares}</td><td>${r.giros}</td><td>${r.errores.memoria}/${r.errores.semejanza}/${r.errores.ortografico}</td><td>${r.carta_conocida}</td><td>${esc(r.apoyos.join(",") || "–")}</td><td>${r.apoyo_max}</td><td>${r.mirar_todas}</td><td>${r.parlantes}</td><td>${r.resuelto_con_audio ? "sí" : "no"}</td><td>${esc(r.imputado_a)}</td><td>${r.terminado ? "sí" : "no"}</td><td>${esc(r.ajuste || (r.piso ? "piso" : "–"))}</td><td>${r.contar ? esc([...r.contar.ayudo.map((k) => T.contar.ayudas[k]), r.contar.resultado ? T.contar.resultados[r.contar.resultado] : ""].filter(Boolean).join(", ") || "–") : "–"}</td><td>${Math.round(r.ms / 1000)}</td></tr>`).join("")}</tbody></table></div>
     <div class="acciones"><button class="btn" id="r-cerrar">Cerrar</button></div></div>`;
   document.body.appendChild(d);
   $("#r-cerrar").focus();
