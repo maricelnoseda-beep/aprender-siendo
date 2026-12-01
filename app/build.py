@@ -12,6 +12,8 @@
                                        (las cinco actividades de «Los tres cerditos», para probar con doble clic)
   python3 app/build.py --exploradores → app/dist-exploradores/Los_cuatro_exploradores.html
                                        (los ocho retos de «Los cuatro exploradores», para probar con doble clic)
+  python3 app/build.py --memotest    → app/dist-memotest/Memotest_cinco_categorias.html
+                                       (los cinco memotest de la FEC-017, prototipo, para probar con doble clic)
   python3 app/build.py --chef        → app/dist-chef/Chef_en_Accion.html
                                        (los ocho rincones de «Chef en Acción», prototipo, para probar con doble clic)
 
@@ -115,6 +117,20 @@ if "--chef" in sys.argv:
     out = root / "dist-chef"; out.mkdir(exist_ok=True)
     (out / "Chef_en_Accion.html").write_text(html)
     print("ok chef", (out / "Chef_en_Accion.html").stat().st_size, "bytes")
+    sys.exit()
+
+if "--memotest" in sys.argv:
+    # «Memotest de las cinco categorías» solo, en un archivo: identidad, banco y ficha adentro (RT-MEM-001).
+    datauri = lambda rel: "data:%s;base64,%s" % (MIME[pathlib.Path(rel).suffix], base64.b64encode((root / rel).read_bytes()).decode())
+    js = lambda t: t.replace("<", "\\u003c")
+    html = read("herramientas/memotest/memotest.html")
+    html = html.replace("__BRAND_FONT__", TOKEN.sub(lambda m: datauri(m.group(1)), read("nucleo/estilos/identidad.css")), 1)
+    html = (html.replace("__BANCO__", js(json.dumps(json.loads(read("herramientas/memotest/banco.json")), ensure_ascii=False)), 1)
+                .replace("__MODULO__", js(json.dumps(json.loads(read("herramientas/memotest/modulo.json")), ensure_ascii=False)), 1)
+                .replace("__INICIO__", "{}", 1))
+    out = root / "dist-memotest"; out.mkdir(exist_ok=True)
+    (out / "Memotest_cinco_categorias.html").write_text(html)
+    print("ok memotest", (out / "Memotest_cinco_categorias.html").stat().st_size, "bytes")
     sys.exit()
 
 if "--exploradores" in sys.argv:

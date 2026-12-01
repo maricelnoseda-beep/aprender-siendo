@@ -1,0 +1,1538 @@
+{
+ "_nota": "Generado por scripts/memotest_generar.py desde la FEC-017 v0.2. CONTENIDO DE PRUEBA NO VALIDADO: listas propuestas por PSP-SR para validar con la supervisora (5.4). No editar a mano.",
+ "fec": "FEC-017 v0.2",
+ "respuesta_psp_sr": "RT-MEM-001-R v1.0",
+ "version": "0.1.1-prueba",
+ "fecha": "2026-12-01",
+ "categorias": [
+  {
+   "id": "profesiones",
+   "nombre": "Profesiones"
+  },
+  {
+   "id": "comidas",
+   "nombre": "Comidas"
+  },
+  {
+   "id": "deportes",
+   "nombre": "Deportes"
+  },
+  {
+   "id": "animales",
+   "nombre": "Animales"
+  },
+  {
+   "id": "colores",
+   "nombre": "Colores"
+  }
+ ],
+ "elementos": [
+  {
+   "id": "profesiones.chef",
+   "dib": "chef",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "chef",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.medica",
+   "dib": "medica",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "médica",
+   "genero": "variable",
+   "formas": {
+    "f": "médica",
+    "m": "médico"
+   },
+   "forma_fec": "médica",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.bombera",
+   "dib": "bombera",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "bombera",
+   "genero": "variable",
+   "formas": {
+    "f": "bombera",
+    "m": "bombero"
+   },
+   "forma_fec": "bombera",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "bombera"
+   ]
+  },
+  {
+   "id": "profesiones.maestro",
+   "dib": "maestro",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "maestro",
+   "genero": "variable",
+   "formas": {
+    "f": "maestra",
+    "m": "maestro"
+   },
+   "forma_fec": "maestro",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "maestro"
+   ]
+  },
+  {
+   "id": "profesiones.policia",
+   "dib": "policia",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "policía",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.dentista",
+   "dib": "dentista",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "dentista",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.panadero",
+   "dib": "panadero",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "panadero",
+   "genero": "variable",
+   "formas": {
+    "f": "panadera",
+    "m": "panadero"
+   },
+   "forma_fec": "panadero",
+   "origen_forma_alterna": "PSP-SR (RT-MEM-001-R T2)"
+  },
+  {
+   "id": "profesiones.pintora",
+   "dib": "pintora",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "pintora",
+   "genero": "variable",
+   "formas": {
+    "f": "pintora",
+    "m": "pintor"
+   },
+   "forma_fec": "pintora",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.granjero",
+   "dib": "granjero",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "granjero",
+   "genero": "variable",
+   "formas": {
+    "f": "granjera",
+    "m": "granjero"
+   },
+   "forma_fec": "granjero",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.piloto",
+   "dib": "piloto",
+   "cat": "profesiones",
+   "grado": "facil",
+   "palabra": "piloto",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.veterinaria",
+   "dib": "veterinaria",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "veterinaria",
+   "genero": "variable",
+   "formas": {
+    "f": "veterinaria",
+    "m": "veterinario"
+   },
+   "forma_fec": "veterinaria",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.repartidor",
+   "dib": "repartidor",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "repartidor",
+   "genero": "variable",
+   "formas": {
+    "f": "repartidora",
+    "m": "repartidor"
+   },
+   "forma_fec": "repartidor",
+   "origen_forma_alterna": "PSP-SR (RT-MEM-001-R T2)"
+  },
+  {
+   "id": "profesiones.carpintera",
+   "dib": "carpintera",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "carpintera",
+   "genero": "variable",
+   "formas": {
+    "f": "carpintera",
+    "m": "carpintero"
+   },
+   "forma_fec": "carpintera",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.enfermero",
+   "dib": "enfermero",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "enfermero",
+   "genero": "variable",
+   "formas": {
+    "f": "enfermera",
+    "m": "enfermero"
+   },
+   "forma_fec": "enfermero",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "enfermero"
+   ]
+  },
+  {
+   "id": "profesiones.peluquero",
+   "dib": "peluquero",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "peluquero",
+   "genero": "variable",
+   "formas": {
+    "f": "peluquera",
+    "m": "peluquero"
+   },
+   "forma_fec": "peluquero",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "peluquero"
+   ]
+  },
+  {
+   "id": "profesiones.jardinera",
+   "dib": "jardinera",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "jardinera",
+   "genero": "variable",
+   "formas": {
+    "f": "jardinera",
+    "m": "jardinero"
+   },
+   "forma_fec": "jardinera",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.mecanica",
+   "dib": "mecanica",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "mecánica",
+   "genero": "variable",
+   "formas": {
+    "f": "mecánica",
+    "m": "mecánico"
+   },
+   "forma_fec": "mecánica",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "mecánica"
+   ]
+  },
+  {
+   "id": "profesiones.cocinero",
+   "dib": "cocinero",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "cocinero",
+   "genero": "variable",
+   "formas": {
+    "f": "cocinera",
+    "m": "cocinero"
+   },
+   "forma_fec": "cocinero",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.plomera",
+   "dib": "plomera",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "plomera",
+   "genero": "variable",
+   "formas": {
+    "f": "plomera",
+    "m": "plomero"
+   },
+   "forma_fec": "plomera",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "plomera"
+   ]
+  },
+  {
+   "id": "profesiones.cantante",
+   "dib": "cantante",
+   "cat": "profesiones",
+   "grado": "intermedio",
+   "palabra": "cantante",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.astronauta",
+   "dib": "astronauta",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "astronauta",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.electricista",
+   "dib": "electricista",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "electricista",
+   "genero": "epiceno",
+   "contraestereotipo_ilustracion": "f"
+  },
+  {
+   "id": "profesiones.arquitecta",
+   "dib": "arquitecta",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "arquitecta",
+   "genero": "variable",
+   "formas": {
+    "f": "arquitecta",
+    "m": "arquitecto"
+   },
+   "forma_fec": "arquitecta",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.fotografo",
+   "dib": "fotografo",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "fotógrafo",
+   "genero": "variable",
+   "formas": {
+    "f": "fotógrafa",
+    "m": "fotógrafo"
+   },
+   "forma_fec": "fotógrafo",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)"
+  },
+  {
+   "id": "profesiones.periodista",
+   "dib": "periodista",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "periodista",
+   "genero": "epiceno"
+  },
+  {
+   "id": "profesiones.programadora",
+   "dib": "programadora",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "programadora",
+   "genero": "variable",
+   "formas": {
+    "f": "programadora",
+    "m": "programador"
+   },
+   "forma_fec": "programadora",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "programadora"
+   ]
+  },
+  {
+   "id": "profesiones.bibliotecario",
+   "dib": "bibliotecario",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "bibliotecario",
+   "genero": "variable",
+   "formas": {
+    "f": "bibliotecaria",
+    "m": "bibliotecario"
+   },
+   "forma_fec": "bibliotecario",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "bibliotecario"
+   ]
+  },
+  {
+   "id": "profesiones.albanila",
+   "dib": "albanila",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "albañila",
+   "genero": "variable",
+   "formas": {
+    "f": "albañila",
+    "m": "albañil"
+   },
+   "forma_fec": "albañila",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "albañila"
+   ]
+  },
+  {
+   "id": "profesiones.cientifica",
+   "dib": "cientifica",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "científica",
+   "genero": "variable",
+   "formas": {
+    "f": "científica",
+    "m": "científico"
+   },
+   "forma_fec": "científica",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "científica"
+   ]
+  },
+  {
+   "id": "profesiones.fonoaudiologo",
+   "dib": "fonoaudiologo",
+   "cat": "profesiones",
+   "grado": "dificil",
+   "palabra": "fonoaudiólogo",
+   "genero": "variable",
+   "formas": {
+    "f": "fonoaudióloga",
+    "m": "fonoaudiólogo"
+   },
+   "forma_fec": "fonoaudiólogo",
+   "origen_forma_alterna": "DEV-IA; validada por PSP-SR (RT-MEM-001-R T1)",
+   "contraestereotipo": [
+    "fonoaudiólogo"
+   ]
+  },
+  {
+   "id": "comidas.pan",
+   "dib": "pan",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "pan"
+  },
+  {
+   "id": "comidas.sopa",
+   "dib": "sopa",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "sopa"
+  },
+  {
+   "id": "comidas.torta",
+   "dib": "torta",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "torta"
+  },
+  {
+   "id": "comidas.flan",
+   "dib": "flan",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "flan"
+  },
+  {
+   "id": "comidas.queso",
+   "dib": "queso",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "queso"
+  },
+  {
+   "id": "comidas.huevo",
+   "dib": "huevo",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "huevo"
+  },
+  {
+   "id": "comidas.papa",
+   "dib": "papa",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "papa"
+  },
+  {
+   "id": "comidas.pera",
+   "dib": "pera",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "pera"
+  },
+  {
+   "id": "comidas.uva",
+   "dib": "uva",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "uva"
+  },
+  {
+   "id": "comidas.leche",
+   "dib": "leche",
+   "cat": "comidas",
+   "grado": "facil",
+   "palabra": "leche"
+  },
+  {
+   "id": "comidas.banana",
+   "dib": "banana",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "banana"
+  },
+  {
+   "id": "comidas.tomate",
+   "dib": "tomate",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "tomate"
+  },
+  {
+   "id": "comidas.pizza",
+   "dib": "pizza",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "pizza"
+  },
+  {
+   "id": "comidas.fideos",
+   "dib": "fideos",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "fideos"
+  },
+  {
+   "id": "comidas.arroz",
+   "dib": "arroz",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "arroz"
+  },
+  {
+   "id": "comidas.manzana",
+   "dib": "manzana",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "manzana"
+  },
+  {
+   "id": "comidas.choclo",
+   "dib": "choclo",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "choclo"
+  },
+  {
+   "id": "comidas.zapallo",
+   "dib": "zapallo",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "zapallo"
+  },
+  {
+   "id": "comidas.galletita",
+   "dib": "galletita",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "galletita"
+  },
+  {
+   "id": "comidas.naranja",
+   "dib": "naranja",
+   "cat": "comidas",
+   "grado": "intermedio",
+   "palabra": "naranja"
+  },
+  {
+   "id": "comidas.empanada",
+   "dib": "empanada",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "empanada"
+  },
+  {
+   "id": "comidas.milanesa",
+   "dib": "milanesa",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "milanesa"
+  },
+  {
+   "id": "comidas.medialuna",
+   "dib": "medialuna",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "medialuna"
+  },
+  {
+   "id": "comidas.alfajor",
+   "dib": "alfajor",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "alfajor"
+  },
+  {
+   "id": "comidas.locro",
+   "dib": "locro",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "locro"
+  },
+  {
+   "id": "comidas.noquis",
+   "dib": "noquis",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "ñoquis"
+  },
+  {
+   "id": "comidas.frutilla",
+   "dib": "frutilla",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "frutilla"
+  },
+  {
+   "id": "comidas.mandarina",
+   "dib": "mandarina",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "mandarina"
+  },
+  {
+   "id": "comidas.tarta",
+   "dib": "tarta",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "tarta"
+  },
+  {
+   "id": "comidas.humita",
+   "dib": "humita",
+   "cat": "comidas",
+   "grado": "dificil",
+   "palabra": "humita"
+  },
+  {
+   "id": "deportes.futbol",
+   "dib": "futbol",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "fútbol"
+  },
+  {
+   "id": "deportes.tenis",
+   "dib": "tenis",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "tenis"
+  },
+  {
+   "id": "deportes.basquet",
+   "dib": "basquet",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "básquet"
+  },
+  {
+   "id": "deportes.voley",
+   "dib": "voley",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "vóley"
+  },
+  {
+   "id": "deportes.golf",
+   "dib": "golf",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "golf"
+  },
+  {
+   "id": "deportes.remo",
+   "dib": "remo",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "remo"
+  },
+  {
+   "id": "deportes.surf",
+   "dib": "surf",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "surf"
+  },
+  {
+   "id": "deportes.judo",
+   "dib": "judo",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "judo"
+  },
+  {
+   "id": "deportes.esqui",
+   "dib": "esqui",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "esquí"
+  },
+  {
+   "id": "deportes.patin",
+   "dib": "patin",
+   "cat": "deportes",
+   "grado": "facil",
+   "palabra": "patín"
+  },
+  {
+   "id": "deportes.natacion",
+   "dib": "natacion",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "natación"
+  },
+  {
+   "id": "deportes.ciclismo",
+   "dib": "ciclismo",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "ciclismo"
+  },
+  {
+   "id": "deportes.hockey",
+   "dib": "hockey",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "hockey"
+  },
+  {
+   "id": "deportes.rugby",
+   "dib": "rugby",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "rugby"
+  },
+  {
+   "id": "deportes.karate",
+   "dib": "karate",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "karate"
+  },
+  {
+   "id": "deportes.padel",
+   "dib": "padel",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "pádel"
+  },
+  {
+   "id": "deportes.handball",
+   "dib": "handball",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "handball"
+  },
+  {
+   "id": "deportes.gimnasia",
+   "dib": "gimnasia",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "gimnasia"
+  },
+  {
+   "id": "deportes.danza",
+   "dib": "danza",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "danza"
+  },
+  {
+   "id": "deportes.escalada",
+   "dib": "escalada",
+   "cat": "deportes",
+   "grado": "intermedio",
+   "palabra": "escalada"
+  },
+  {
+   "id": "deportes.atletismo",
+   "dib": "atletismo",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "atletismo"
+  },
+  {
+   "id": "deportes.maraton",
+   "dib": "maraton",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "maratón"
+  },
+  {
+   "id": "deportes.triatlon",
+   "dib": "triatlon",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "triatlón"
+  },
+  {
+   "id": "deportes.ajedrez",
+   "dib": "ajedrez",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "ajedrez"
+  },
+  {
+   "id": "deportes.goalball",
+   "dib": "goalball",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "goalball",
+   "adaptado": true
+  },
+  {
+   "id": "deportes.canotaje",
+   "dib": "canotaje",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "canotaje"
+  },
+  {
+   "id": "deportes.softbol",
+   "dib": "softbol",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "softbol"
+  },
+  {
+   "id": "deportes.beisbol",
+   "dib": "beisbol",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "béisbol"
+  },
+  {
+   "id": "deportes.badminton",
+   "dib": "badminton",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "bádminton"
+  },
+  {
+   "id": "deportes.bochas",
+   "dib": "bochas",
+   "cat": "deportes",
+   "grado": "dificil",
+   "palabra": "bochas"
+  },
+  {
+   "id": "animales.gato",
+   "dib": "gato",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "gato"
+  },
+  {
+   "id": "animales.perro",
+   "dib": "perro",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "perro"
+  },
+  {
+   "id": "animales.vaca",
+   "dib": "vaca",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "vaca"
+  },
+  {
+   "id": "animales.pato",
+   "dib": "pato",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "pato"
+  },
+  {
+   "id": "animales.oso",
+   "dib": "oso",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "oso"
+  },
+  {
+   "id": "animales.pez",
+   "dib": "pez",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "pez"
+  },
+  {
+   "id": "animales.loro",
+   "dib": "loro",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "loro"
+  },
+  {
+   "id": "animales.rana",
+   "dib": "rana",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "rana"
+  },
+  {
+   "id": "animales.foca",
+   "dib": "foca",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "foca"
+  },
+  {
+   "id": "animales.mono",
+   "dib": "mono",
+   "cat": "animales",
+   "grado": "facil",
+   "palabra": "mono"
+  },
+  {
+   "id": "animales.caballo",
+   "dib": "caballo",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "caballo"
+  },
+  {
+   "id": "animales.conejo",
+   "dib": "conejo",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "conejo"
+  },
+  {
+   "id": "animales.gallina",
+   "dib": "gallina",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "gallina"
+  },
+  {
+   "id": "animales.oveja",
+   "dib": "oveja",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "oveja"
+  },
+  {
+   "id": "animales.chancho",
+   "dib": "chancho",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "chancho"
+  },
+  {
+   "id": "animales.tortuga",
+   "dib": "tortuga",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "tortuga"
+  },
+  {
+   "id": "animales.leon",
+   "dib": "leon",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "león"
+  },
+  {
+   "id": "animales.jirafa",
+   "dib": "jirafa",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "jirafa"
+  },
+  {
+   "id": "animales.elefante",
+   "dib": "elefante",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "elefante"
+  },
+  {
+   "id": "animales.caracol",
+   "dib": "caracol",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "caracol"
+  },
+  {
+   "id": "animales.pavo",
+   "dib": "pavo",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "pavo"
+  },
+  {
+   "id": "animales.lobo",
+   "dib": "lobo",
+   "cat": "animales",
+   "grado": "intermedio",
+   "palabra": "lobo"
+  },
+  {
+   "id": "animales.yaguarete",
+   "dib": "yaguarete",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "yaguareté"
+  },
+  {
+   "id": "animales.carpincho",
+   "dib": "carpincho",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "carpincho"
+  },
+  {
+   "id": "animales.nandu",
+   "dib": "nandu",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "ñandú"
+  },
+  {
+   "id": "animales.condor",
+   "dib": "condor",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "cóndor"
+  },
+  {
+   "id": "animales.guanaco",
+   "dib": "guanaco",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "guanaco"
+  },
+  {
+   "id": "animales.pinguino",
+   "dib": "pinguino",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "pingüino"
+  },
+  {
+   "id": "animales.hornero",
+   "dib": "hornero",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "hornero"
+  },
+  {
+   "id": "animales.tigre",
+   "dib": "tigre",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "tigre"
+  },
+  {
+   "id": "animales.llama",
+   "dib": "llama",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "llama"
+  },
+  {
+   "id": "animales.tucan",
+   "dib": "tucan",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "tucán"
+  },
+  {
+   "id": "animales.avestruz",
+   "dib": "avestruz",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "avestruz"
+  },
+  {
+   "id": "animales.aguila",
+   "dib": "aguila",
+   "cat": "animales",
+   "grado": "dificil",
+   "palabra": "águila"
+  },
+  {
+   "id": "colores.rojo",
+   "dib": "rojo",
+   "cat": "colores",
+   "grado": "facil",
+   "palabra": "rojo",
+   "color": "#D62828",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.azul",
+   "dib": "azul",
+   "cat": "colores",
+   "grado": "facil",
+   "palabra": "azul",
+   "color": "#1F4FB4",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.amarillo",
+   "dib": "amarillo",
+   "cat": "colores",
+   "grado": "facil",
+   "palabra": "amarillo",
+   "color": "#FFD60A",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.negro",
+   "dib": "negro",
+   "cat": "colores",
+   "grado": "facil",
+   "palabra": "negro",
+   "color": "#1B1B1B",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.blanco",
+   "dib": "blanco",
+   "cat": "colores",
+   "grado": "facil",
+   "palabra": "blanco",
+   "color": "#FFFFFF",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.rosa",
+   "dib": "rosa",
+   "cat": "colores",
+   "grado": "facil",
+   "palabra": "rosa",
+   "color": "#F7A1C4",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.verde",
+   "dib": "verde",
+   "cat": "colores",
+   "grado": "intermedio",
+   "palabra": "verde",
+   "color": "#2E9E44",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.naranja",
+   "dib": "naranja",
+   "cat": "colores",
+   "grado": "intermedio",
+   "palabra": "naranja",
+   "color": "#F77F00",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.violeta",
+   "dib": "violeta",
+   "cat": "colores",
+   "grado": "intermedio",
+   "palabra": "violeta",
+   "color": "#7B3FA0",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.marron",
+   "dib": "marron",
+   "cat": "colores",
+   "grado": "intermedio",
+   "palabra": "marrón",
+   "color": "#7A4A24",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.gris",
+   "dib": "gris",
+   "cat": "colores",
+   "grado": "intermedio",
+   "palabra": "gris",
+   "color": "#8C8C8C",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.celeste",
+   "dib": "celeste",
+   "cat": "colores",
+   "grado": "intermedio",
+   "palabra": "celeste",
+   "color": "#7CC6F2",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.lila",
+   "dib": "lila",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "lila",
+   "color": "#C3A6E0",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.bordo",
+   "dib": "bordo",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "bordó",
+   "color": "#7D1128",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.turquesa",
+   "dib": "turquesa",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "turquesa",
+   "color": "#1FB5A8",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.beige",
+   "dib": "beige",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "beige",
+   "color": "#E8D8B8",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.fucsia",
+   "dib": "fucsia",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "fucsia",
+   "color": "#E0218A",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.dorado",
+   "dib": "dorado",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "dorado",
+   "color": "#C9A227",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  },
+  {
+   "id": "colores.plateado",
+   "dib": "plateado",
+   "cat": "colores",
+   "grado": "dificil",
+   "palabra": "plateado",
+   "color": "#BFC5CC",
+   "origen_color": "DEV-IA, a validar por PSP-SR"
+  }
+ ],
+ "parecidos": {
+  "profesiones": [
+   [
+    "profesiones.medica",
+    "profesiones.enfermero",
+    "profesiones.dentista"
+   ],
+   [
+    "profesiones.carpintera",
+    "profesiones.albanila"
+   ]
+  ],
+  "comidas": [
+   [
+    "comidas.tarta",
+    "comidas.torta"
+   ],
+   [
+    "comidas.mandarina",
+    "comidas.naranja"
+   ],
+   [
+    "comidas.empanada",
+    "comidas.medialuna"
+   ]
+  ],
+  "deportes": [
+   [
+    "deportes.tenis",
+    "deportes.padel",
+    "deportes.badminton"
+   ],
+   [
+    "deportes.hockey",
+    "deportes.golf"
+   ],
+   [
+    "deportes.rugby",
+    "deportes.futbol"
+   ],
+   [
+    "deportes.atletismo",
+    "deportes.maraton",
+    "deportes.triatlon"
+   ],
+   [
+    "deportes.softbol",
+    "deportes.beisbol"
+   ]
+  ],
+  "animales": [
+   [
+    "animales.yaguarete",
+    "animales.tigre"
+   ],
+   [
+    "animales.guanaco",
+    "animales.llama"
+   ],
+   [
+    "animales.nandu",
+    "animales.avestruz"
+   ],
+   [
+    "animales.condor",
+    "animales.aguila"
+   ],
+   [
+    "animales.oso",
+    "animales.mono"
+   ]
+  ],
+  "colores": [
+   [
+    "colores.celeste",
+    "colores.azul"
+   ],
+   [
+    "colores.lila",
+    "colores.violeta"
+   ],
+   [
+    "colores.bordo",
+    "colores.rojo"
+   ],
+   [
+    "colores.turquesa",
+    "colores.verde"
+   ],
+   [
+    "colores.beige",
+    "colores.blanco"
+   ],
+   [
+    "colores.fucsia",
+    "colores.rosa"
+   ],
+   [
+    "colores.dorado",
+    "colores.amarillo"
+   ],
+   [
+    "colores.plateado",
+    "colores.gris"
+   ]
+  ]
+ },
+ "vecinos_ortograficos": {
+  "comidas": [
+   [
+    "comidas.torta",
+    "comidas.tarta"
+   ],
+   [
+    "comidas.pan",
+    "comidas.flan"
+   ],
+   [
+    "comidas.papa",
+    "comidas.pera"
+   ]
+  ],
+  "animales": [
+   [
+    "animales.gato",
+    "animales.pato"
+   ],
+   [
+    "animales.pavo",
+    "animales.pato"
+   ],
+   [
+    "animales.lobo",
+    "animales.loro"
+   ]
+  ]
+ },
+ "fuera_del_banco": {
+  "parecidos": [],
+  "vecinos": [
+   "pasa–pasta: no se suman (RT-MEM-001-R T5)"
+  ],
+  "excluidos": {},
+  "formas": {}
+ },
+ "colores_prohibidos_juntos": [
+  [
+   "colores.rojo",
+   "colores.verde"
+  ],
+  [
+   "colores.verde",
+   "colores.marron"
+  ],
+  [
+   "colores.azul",
+   "colores.violeta"
+  ],
+  [
+   "colores.rojo",
+   "colores.marron"
+  ]
+ ],
+ "_colores_prohibidos_nota": "Los tres primeros son de la FEC-017 §5.9; rojo–marrón lo confirmó PSP-SR (RT-MEM-001-R T6). Umbral aceptado: ΔE CIE76 de 16 o más en las tres simulaciones para todo par que pueda quedar junto en Fácil o Intermedio (scripts/memotest_daltonismo.py).",
+ "colores_excepcion_cantidad": "Colores: 6 por grado en Fácil e Intermedio y 16 en Difícil, excepción declarada a «10 por grado»; Intermedio se completa con colores de Fácil respetando los pares prohibidos (RT-MEM-001-R T5).",
+ "textos": {
+  "_fuente": "FEC-017 v0.2 §2, §4, §5.1, §5.3, §5.11, §5.13 y §7.1 (textos de PSP-SR, tal cual). Los rótulos de botones que la FEC no trae se toman de los ya validados en FEC-015 (RT-CEX-001-R v1.0) y se marcan en RT-MEM-001.",
+  "para_que_sirve": "Es un memotest. Hay cinco: profesiones, comidas, deportes, animales y colores. Se dan vuelta dos cartas y se busca la pareja. Las parejas pueden ser dos dibujos iguales, un dibujo y su palabra, o dos palabras iguales. Sirve para practicar palabras de cada grupo y para leerlas.",
+  "texto_profesional": "Memotest por categorías semánticas con tres modos de pareja (imagen-imagen, imagen-palabra, palabra-palabra) y tres grados que varían la semejanza entre estímulos, la abstracción, la estructura de las palabras y los apoyos. Practica vocabulario categorial, asociación imagen-palabra y reconocimiento de palabras escritas. No evalúa ni entrena la memoria con transferencia a otras tareas. Nivel C.",
+  "texto_7_1": "Este memotest no es una evaluación de la memoria ni del vocabulario y no tiene baremos. El registro describe cómo se resolvieron estos tableros y con qué apoyos; no describe a la persona. Reconocer palabras en este juego no reemplaza la enseñanza explícita de la lectura. Si observa dificultades persistentes, considere una evaluación con instrumentos estandarizados y, según el caso, la interconsulta con fonoaudiología u oftalmología.",
+  "ajustes_lectura": "Elegí cómo te resulta más cómodo leer",
+  "estrategia": "Doy vuelta una. Doy vuelta otra. Si no son pareja, me fijo dónde estaban.",
+  "modos": {
+   "ii": "Dibujo y dibujo",
+   "ip": "Dibujo y palabra",
+   "pp": "Palabra y palabra"
+  },
+  "consigna": "Buscá las parejas.",
+  "consigna_mirar": "Mirá las cartas. Cuando quieras, tocá «Ya miré».",
+  "consigna_mirar_neutra": "Cuando quieras, tocá «Ya miré».",
+  "ya_mire": "Ya miré",
+  "seguir": "Seguir",
+  "mirar_todas": "Mirar todas",
+  "pareja": {
+   "ii": "Te acordaste de dónde estaba.",
+   "pp": "Miraste todas las letras.",
+   "ip": "Encontraste el dibujo de esa palabra."
+  },
+  "no_pareja": "Esas no van juntas. Fijate dónde quedaron.",
+  "pista1": "¿Te acordás dónde viste la otra?",
+  "pista1_pp_dificil": "Mirá bien todas las letras.",
+  "pista2": "Mirá la fila que se ilumina.",
+  "demostracion": "Estaba acá, la vi antes",
+  "cierre": {
+   "_fuente": "RT-MEM-001-R Anexo A, O1: una frase completa por categoría (no se arma con la categoría).",
+   "profesiones": "¡Encontraste todas las parejas! Todas son profesiones.",
+   "comidas": "¡Encontraste todas las parejas! Todas son comidas.",
+   "deportes": "¡Encontraste todas las parejas! Todos son deportes.",
+   "animales": "¡Encontraste todas las parejas! Todos son animales.",
+   "colores": "¡Encontraste todas las parejas! Todos son colores."
+  },
+  "habilidad_familia": {
+   "_fuente": "RT-MEM-001-R Anexo A, O5 (M04-1). Los códigos quedan solo en la vista profesional.",
+   "ii": "Reconocer dibujos y acordarse de dónde están.",
+   "ip": "Unir cada dibujo con su palabra.",
+   "pp": "Reconocer palabras escritas."
+  },
+  "idea": {
+   "profesiones": "Piensen en personas que trabajan cerca de casa. ¿Qué hacen? ¿Qué usan para trabajar?",
+   "comidas": "En la próxima comida, nombren todo lo que hay en la mesa.",
+   "deportes": "Uno muestra un deporte con el cuerpo, despacio y sin pelota. El otro adivina cuál es.",
+   "animales": "Uno imita cómo se mueve un animal. El otro adivina cuál es.",
+   "colores": "Busquen en la casa tres cosas del mismo color.",
+   "todas": "Armen un memotest de verdad con pares de medias: den vuelta las medias y busquen las parejas."
+  },
+  "rotulos_fec015": {
+   "_fuente": "Rótulos validados por PSP-SR en FEC-015 (RT-CEX-001-R v1.0); a confirmar para esta aventura (RT-MEM-001, T9).",
+   "rotulo": "Contenido de prueba",
+   "letra_grupo": "Forma de la letra",
+   "letra_mayuscula": "Letra mayúscula imprenta",
+   "letra_minuscula": "Letra minúscula imprenta",
+   "escuchar": "Escuchar",
+   "volver": "Volver",
+   "empezar": "Empezar",
+   "ayuda": "Pedir una pista",
+   "ofrecer_ayuda": "¿Querés una pista?",
+   "otra_vez": "Jugar otra vez",
+   "idea_titulo": "Para jugar fuera de la pantalla",
+   "idea_nota": "Opcional. Sin registro, sin fotos y sin evaluar a nadie. Con cosas que ya hay en casa.",
+   "cierre_piso": "Probaste de muchas formas. Otro día seguimos."
+  },
+  "contar": {
+   "_fuente": "RT-MEM-001-R T12 (M07-1, opcional). En 3–5, con el adulto y la consigna en audio (M07-3).",
+   "titulo": "Contar",
+   "que_ayudo": "¿Qué te ayudó?",
+   "ayudas": {
+    "mirar": "Mirar bien antes de empezar",
+    "acordarme": "Acordarme de dónde estaban",
+    "nombre": "Decir el nombre en voz baja",
+    "letras": "Leer todas las letras",
+    "pista": "Pedir una pista"
+   },
+   "como_resulto": "¿Cómo te resultó?",
+   "resultados": {
+    "facil": "Fácil",
+    "mas_o_menos": "Más o menos",
+    "dificil": "Difícil"
+   },
+   "adulto": "Pedile que te cuente cómo hizo para acordarse."
+  },
+  "cierre_suave": {
+   "_fuente": "RT-MEM-001-R T12 (T08, M11).",
+   "texto": "Por hoy jugamos un montón. ¡Hasta la próxima!",
+   "terminar": "Terminar",
+   "tablero_a_medias": "Terminemos este tablero y después descansamos."
+  },
+  "lector_pantalla": {
+   "_fuente": "RT-MEM-001-R T13.",
+   "ajuste": "Uso con lector de pantalla"
+  },
+  "rotulos_pendientes": {
+   "_fuente": "Rótulos que la FEC-017 no traía; validados por PSP-SR (RT-MEM-001-R T9).",
+   "album": "Mi álbum",
+   "elegir_memotest": "Elegí un memotest.",
+   "elegir_modo": "¿Cómo querés jugar?",
+   "carta": "Carta",
+   "carta_tapada": "Carta tapada",
+   "figurita_nueva": "Una figurita nueva para tu álbum.",
+   "persona_adulta": "Persona adulta"
+  }
+ }
+}

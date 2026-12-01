@@ -1,0 +1,1292 @@
+{
+ "_nota": "Registro por lámina (FEC-017 REQ-CLI-MEM-00e). Bocetos de relleno para el entorno de prueba. La imagen de referencia de la supervisora no se recibió ni se usó.",
+ "laminas": [
+  {
+   "elemento": "profesiones.chef",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.medica",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.bombera",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.maestro",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.policia",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.dentista",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.panadero",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.pintora",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.granjero",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.piloto",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.veterinaria",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.repartidor",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.carpintera",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.enfermero",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.peluquero",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.jardinera",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.mecanica",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.cocinero",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.plomera",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.cantante",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.astronauta",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.electricista",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.arquitecta",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.fotografo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.periodista",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.programadora",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.bibliotecario",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.albanila",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.cientifica",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "profesiones.fonoaudiologo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.pan",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.sopa",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.torta",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.flan",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.queso",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.huevo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.papa",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.pera",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.uva",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.leche",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.banana",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.tomate",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.pizza",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.fideos",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.arroz",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.manzana",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.choclo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.zapallo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.galletita",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.naranja",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.empanada",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.milanesa",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.medialuna",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.alfajor",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.locro",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.noquis",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.frutilla",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.mandarina",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.tarta",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "comidas.humita",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.futbol",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.tenis",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.basquet",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.voley",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.golf",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.remo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.surf",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.judo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.esqui",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.patin",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.natacion",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.ciclismo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.hockey",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.rugby",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.karate",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.padel",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.handball",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.gimnasia",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.danza",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.escalada",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.atletismo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.maraton",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.triatlon",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.ajedrez",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.goalball",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.canotaje",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.softbol",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.beisbol",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.badminton",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "deportes.bochas",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "género, 5 tonos de piel, discapacidad",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.gato",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.perro",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.vaca",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.pato",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.oso",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.pez",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.loro",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.rana",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.foca",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.mono",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.caballo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.conejo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.gallina",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.oveja",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.chancho",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.tortuga",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.leon",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.jirafa",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.elefante",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.caracol",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.pavo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.lobo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.yaguarete",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.carpincho",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.nandu",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.condor",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.guanaco",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.pinguino",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.hornero",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.tigre",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.llama",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.tucan",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.avestruz",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "animales.aguila",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.rojo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.azul",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.amarillo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.negro",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.blanco",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.rosa",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.verde",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.naranja",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.violeta",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.marron",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.gris",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.celeste",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.lila",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.bordo",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.turquesa",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.beige",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.fucsia",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.dorado",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  },
+  {
+   "elemento": "colores.plateado",
+   "autoria": "DEV-IA, boceto vectorial escrito en código (app/herramientas/memotest/memotest.html, bloque «dibujos»)",
+   "fecha": "2026-12-01",
+   "herramienta_ia_generativa": "ninguna",
+   "cesion_de_derechos": "código propio del portal",
+   "variantes": "única",
+   "revision_de_parecido": "pendiente (persona distinta de quien la produjo)"
+  }
+ ]
+}
