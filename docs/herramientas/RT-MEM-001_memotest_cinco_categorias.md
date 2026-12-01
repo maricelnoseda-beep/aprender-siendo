@@ -1,0 +1,133 @@
+```
+TIPO: Revisión técnica
+DE: DEV-IA
+PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
+ID: RT-MEM-001 v1.0
+FECHA: 2026-12-01
+REFIERE A: FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
+```
+
+# RT-MEM-001 · Memotest de las cinco categorías (nombre de trabajo)
+
+**Estado.** Prototipo v0.1.0-prueba armado en el entorno de prueba, con datos sintéticos y el banco de la FEC-017 v0.2 sin validar. Este documento no es un registro de aprobación (Contexto §4). Nada sale del entorno de prueba sin las dos aprobaciones sobre la misma versión.
+
+---
+
+## Parte A · Para la supervisora (sin lenguaje técnico)
+
+**Qué hay para probar.** Un archivo que se abre con doble clic: `descargas/AprenderSiendo_Memotest_cinco_categorias_prueba.html`. Tiene los cinco memotest (profesiones, comidas, deportes, animales y colores), las tres formas de jugar (dibujo y dibujo, dibujo y palabra, palabra y palabra), los tres grados, la letra MAYÚSCULA o minúscula, el álbum de figuritas y, para la persona adulta, el registro de la sesión.
+
+**Qué cambia para quien juega.**
+- Elige un memotest y una forma de jugar. No ve grados, Estaciones, puntajes, giros ni tiempo.
+- En Fácil e Intermedio mira todas las cartas y las tapa cuando toca «Ya miré». En Difícil puede pedir «Mirar todas».
+- Si dos cartas no son pareja, quedan a la vista hasta que toca «Seguir» u otra carta. Nunca se tapan solas.
+- La pista se ofrece solo cuando se olvidó de una carta que ya había visto. Se ofrece con un botón; nunca se impone.
+- Nada suena solo: cada texto y cada carta tienen su parlante.
+- Al terminar ve todas las parejas con su nombre y suma una figurita al álbum, con cualquier resultado.
+
+**Qué riesgos se controlan.** Ningún texto promete mejorar la memoria. Las palabras de colores se escriben siempre en azul oscuro de la marca, nunca en otro color. Los tableros de colores de Fácil e Intermedio no juntan los colores que se confunden con daltonismo. En profesiones hay tantas formas femeninas como masculinas y al menos una profesión que rompe el estereotipo. Los dibujos son propios y no usan la imagen de referencia.
+
+**Lo que necesito que decidas** (además de P2 a P7 de la FEC):
+1. Si dejamos afuera «equitación». La ficha excluye los deportes con animales, pero la lista de Difícil la incluye. Por ahora queda afuera.
+2. Si «cartera» queda afuera como forma femenina de «cartero» (también es un bolso). Por ahora el juego usa solo «cartero».
+3. Los dibujos de hoy son bocetos hechos por mí en código, para probar el juego. Las láminas finales las tiene que hacer una persona que ilustre, con cesión de derechos (falta contrato).
+
+---
+
+## Parte B · Revisión técnica para PSP-SR
+
+### B.1 Viabilidad
+
+[Seguro] Viable sin modelo de lenguaje. Todo (armado de tableros, errores, pistas, ajuste de grado y registro) es código determinista (T11, DEV-IA §1 y §4). Costo de operación en IA: cero.
+
+### B.2 Arquitectura
+
+- **Herramienta aislada** como las anteriores (ADR-009): `app/herramientas/memotest/` con `memotest.html` (motor, dibujos e interfaz), `banco.json`, `modulo.json` y `laminas.json`. Corre como archivo suelto o dentro de un marco aislado (iframe sin acceso a la app ni a sus datos) que devuelve por mensaje solo el registro mínimo por tablero.
+- **Banco generado**: `scripts/memotest_generar.py` pasa a datos las listas y textos de la FEC-017 tal cual. CI (integración continua: las pruebas que corren solas con cada cambio) verifica que el banco versionado sea exactamente el que genera el script.
+- **Un solo componente para 5 × 3 × 3.** Categoría, modo y grado son parámetros del mismo motor (`Motor.armarTablero`). El modo define qué cara tiene cada carta (`ii`: dibujo y dibujo; `ip`: dibujo y palabra; `pp`: palabra y palabra). El grado define pares, mirar antes, semejanza y grilla desde `modulo.json` (5.2). Reutiliza la mecánica de «Los tres cerditos» (tapado con «Ya miré», D4) y el audio y la letra de FEC-015 (D7, D8).
+- **Integración al portal**: igual que Chef en Acción, después del registro de aprobación (no se toca el núcleo ahora).
+
+### B.3 Cómo se arma y se valida cada tablero (CI)
+
+`Motor.validarTablero` se corre en CI sobre **8.000 tableros** (3 rutas × modos y grados publicados × 5 categorías × 2 letras × 40 semillas). Hoy: 0 fallas.
+
+| Regla | Cómo se comprueba |
+| --- | --- |
+| Una sola categoría (REQ-05) | Todos los elementos del tablero tienen la categoría del tablero |
+| Una imagen válida por palabra en `ip` (REQ-05) | Ningún elemento ni palabra se repite |
+| Cada palabra dos veces en `pp` (REQ-05) | Conteo por texto de carta |
+| Un solo tipo de letra (REQ-05, 12) | Cada palabra es exactamente su forma en la letra del tablero; la letra se fija al armar el tablero |
+| Género en profesiones (REQ-14) | Igual cantidad de formas femeninas y masculinas; epicenas aparte y dibujadas alternando; al menos una contraestereotipada; dibujo del mismo género que la palabra; las dos formas en el banco |
+| Deportes (REQ-14, 5.7) | Mujeres y varones alternados; en Intermedio y Difícil, al menos un deporte adaptado |
+| Colores (REQ-15) | Ningún par prohibido en Fácil e Intermedio; simulación de daltonismo en `scripts/memotest_daltonismo.py` |
+| Tinta de las palabras de color (REQ-16) | La palabra se pinta siempre con #102F54 (regla de estilo fija y prueba de punta a punta que mide el color en pantalla) |
+| Fácil sin parecidos; Difícil con parecidos (REQ-01, 5.2) | Fácil rechaza dos elementos del mismo grupo de parecidos; Difícil exige al menos un grupo completo |
+| Sin repetir el tablero anterior (5.2) | Firma del tablero (elementos y posiciones) distinta de la anterior |
+
+### B.4 «Seguir» sin tapado automático y errores de memoria
+
+- No existe ningún temporizador que tape cartas. Dos cartas que no son pareja quedan a la vista hasta «Seguir» o hasta tocar otra carta (REQ-06). La prueba de punta a punta espera 2,5 s sin tocar nada y verifica que siguen a la vista (caso 4).
+- Cada carta guarda si ya se vio **durante el juego**. Mirar al inicio («Ya miré») y «Mirar todas» no cuentan como haberla visto (pregunta T7).
+- **Error** (5.15): al dar vuelta la segunda carta sin formar pareja, hay error si (a) la pareja de la primera carta ya se había visto, o (b) la segunda carta ya se conocía. Dar vuelta cartas nuevas no es error (REQ-09, caso 5). El tipo es `ortografico` (solo `pp` Difícil con vecinos), `semejanza` (solo Difícil con elementos parecidos) o `memoria`.
+- **Pistas** (5.3): cada error suma a una racha que se corta al encontrar una pareja. Racha 1 → se ofrece nivel 1; 2 → nivel 2 (se iluminan las filas de la pareja); 3 → nivel 3 (el juego muestra la pareja; con «Seguir» se tapa y la persona la da vuelta). «Mirar todas» en Difícil registra nivel 2.
+- **Ajuste de grado** (5.15, P6): por tablero, dentro de cada modo y categoría; ventana 5, mínimo 3; sube con 4 de 5 logrados sin apoyo y con pocos errores; baja con 3 demostraciones seguidas; un paso por sesión; el tiempo no cuenta; piso en Fácil.
+
+### B.5 Banco de láminas (sección 0)
+
+- **Hoy (entorno de prueba):** 138 láminas de relleno, una por elemento, dibujadas de cero en código por DEV-IA: vectoriales planas, contorno tinta, una sombra plana, sin degradados ni fondo. Profesiones y deportes se dibujan con variantes de género, 5 tonos de piel y discapacidad (silla de ruedas, audífono, prótesis, bastón). Sin IA generativa, sin imágenes de terceros, sin marcas ni escudos. [Seguro] La imagen de referencia **no llegó** a este proyecto y no se usó.
+- **Registro por lámina (00e):** `laminas.json` con autoría, fecha, herramienta (ninguna), cesión y revisión de parecido (pendiente).
+- **Viable para el paquete de revisión:** las 138 actuales sirven para probar la mecánica. [Probable] No alcanzan la calidad de la pauta 0.3: para el paquete de revisión hacen falta láminas de quien ilustre. Cálculo: 138 elementos, más las variantes de género de profesiones (22 con dos formas) y deportes (29), ≈ 190 láminas. [Suposición] 100 a 160 horas de ilustración, más la revisión de parecido por otra persona.
+- **Prueba en escala de grises (0.3):** requiere una persona adulta ajena al proyecto; queda pendiente.
+
+### B.6 Trazabilidad
+
+| Requisito | Estado | Dónde |
+| --- | --- | --- |
+| 00a | Cumple en prueba | Láminas en código; CI busca recursos externos e imágenes incrustadas (cero) |
+| 00b | No aplica hoy | Sin IA generativa; queda la revisión de parecido humana |
+| 00c, 00d | Cumple | Remeras lisas, sin escudos ni envases; pictogramas propios; CI busca el nombre del banco de pictogramas (cero) |
+| 00e | Parcial | `laminas.json`; falta revisión de parecido y contrato de cesión |
+| 01 | Cumple | `modulo.json` › `variables_de_grado`; prueba en CI |
+| 02, 25 | Cumple | Catálogo con los cinco abiertos; disponibilidad por ruta de 5.10 |
+| 03, 07 | Cumple | Prueba de punta a punta: sin Estación, grado, giros, errores ni puntaje en pantallas de quien juega |
+| 04 | Cumple | Texto profesional y declaración B en la ficha; CI rechaza «mejora la memoria» |
+| 05 | Cumple | B.3 |
+| 06, 08, 09, 10 | Cumple | B.4; casos 4 a 7 |
+| 11 | Cumple | Parlante de 44 × 44 px en cada texto y carta; nada suena solo |
+| 12 | Cumple | Letra fija por tablero; el cambio rige desde el siguiente (caso 3); tildes y ñ en mayúscula |
+| 13 | Cumple | Caso 12 |
+| 14, 15, 16 | Cumple | B.3; casos 8 a 10 |
+| 17 | Cumple | Figurita por tablero terminado; álbum sin contadores |
+| 18, 19 | Cumple con observación | Sin rótulos de comida; equitación fuera (T3) |
+| 20, 21 | Cumple en prueba | Registro de la sesión: lo que ve la familia y lo que ve el profesional, con la leyenda 7.1 |
+| 22 | Cumple | CI busca las palabras prohibidas |
+| 23 | Cumple | B.4 |
+| 24 | Cumple | Ficha completa en `modulo.json` |
+
+Pruebas: `tests/memotest.test.js` (37.735 verificaciones) y `tests/memotest.e2e.js` (100 tableros jugados con clics en las tres rutas; 725 verificaciones).
+
+### B.7 Costo y plazo
+
+- Prototipo y pruebas: hechos (1 jornada).
+- Ajustes después de tu respuesta: 1 a 2 jornadas.
+- Integración al portal después del registro de aprobación: 2 a 3 jornadas.
+- Láminas finales: fuera de DEV-IA (B.5).
+- Costo de IA en operación: ninguno.
+
+### B.8 Preguntas para PSP-SR
+
+- **T1. Formas alternas.** La FEC nombra una forma por profesión. Completé la otra: médico, bombero, maestra, pintor, granjera, veterinario, panadera, carpintero, enfermera, peluquera, jardinero, mecánico, cocinera, plomero, arquitecto, fotógrafa, programador, bibliotecaria, albañil, científico, fonoaudióloga. ¿Las validás?
+- **T2. «cartera».** Tiene otro significado frecuente (bolso). La dejé afuera; «cartero» se muestra solo en masculino. ¿Se queda así o se cambia la profesión?
+- **T3. Equitación.** 5.7 y REQ-19 excluyen deportes con animales, pero la tabla de Difícil la propone. Quedó afuera; Difícil de deportes tiene 9 elementos.
+- **T4. Contraestereotipadas en Difícil.** Ninguna profesión de la lista de Difícil está marcada. Hoy cada tablero de Difícil incluye el grupo médica–enfermero–dentista para tener «enfermero». ¿Marcás otras de Difícil?
+- **T5. Faltan elementos.** Colores tiene 6, 6 y 16 (8 pares) y deportes Difícil 9; la FEC pide 10 por grado. Además, Intermedio de colores con 6 pares no se puede armar solo con su lista sin juntar verde y marrón: el prototipo completa con colores de Fácil. ¿Ampliás la lista o aceptás el relleno? Quedaron afuera repartidora, avestruz, águila, pasa, pasta, pavo y lobo («si se suma»).
+- **T6. Daltonismo.** Los tonos de los colores los propuse yo. La simulación da rojo–marrón casi iguales con protanopía (diferencia 3,8; lo prohibí de forma provisoria, rige lo más restrictivo). Los demás pares quedan por encima de 16. ¿Qué umbral se acepta? Detalle: `python3 scripts/memotest_daltonismo.py`.
+- **T7. Definición de error.** ¿Aceptás B.4: cuenta también dar vuelta una carta ya conocida que no era; mirar al inicio no cuenta como haber visto; semejanza y ortográfico suman a la racha de pistas; la racha se corta al encontrar pareja?
+- **T8. Nivel 2.** ¿Se iluminan las filas de las dos cartas de la pareja olvidada (como está) o solo la fila de la carta que falta?
+- **T9. Rótulos que la FEC no trae.** Tomé de FEC-015 ya validados: Escuchar, Volver, Empezar, Pedir una pista, Jugar otra vez, Para jugar fuera de la pantalla. Provisorios míos: «Mi álbum», «Elegí un memotest.», «¿Cómo querés jugar?», «Carta», «Carta tapada», «Una figurita nueva para tu álbum.» y «Persona adulta». ¿Los validás o los reemplazás?
+- **T10. Disposición.** Entendí «grilla ordenada» como grilla regular con las cartas mezcladas en cada tablero (si no se mezclan, las parejas quedan juntas). ¿Correcto? En 6–8, Difícil de 6 pares usa 3 × 4.
+- **T11. Discapacidad y deporte adaptado.** En profesiones, una persona por tablero se dibuja con silla de ruedas, audífono, prótesis o bastón, al azar. En deportes de Intermedio (la lista no tiene adaptados) se dibuja a una persona con prótesis en un deporte del tablero. ¿Te sirve así?
+- **T12. Contar y cierre por tiempo.** M07-1 y T08 necesitan textos que la FEC no trae. No están en el prototipo.
+- **T13. Lector de pantalla.** Una carta de palabra boca arriba se anuncia con su palabra (como leerla). ¿Lo tomamos como acceso o como audio de la palabra (REQ-13)?
+
+*DEV-IA · Portal Especializado en Psicopedagogía Moderna · Bajo supervisión clínica de la Lic. Maricel Guadalupe Noseda, Mat. 101, Provincia del Neuquén. Este documento no es un registro de aprobación.*

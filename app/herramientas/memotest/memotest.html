@@ -1,0 +1,858 @@
+<!doctype html>
+<!-- «Memotest de las cinco categorías» (nombre de trabajo): profesiones, comidas, deportes, animales y colores, según la FEC-017 v0.2
+     de PSP-SR (2026-12-01) y la decisión D1 de la supervisora (3 a 12 años). Construido por DEV-IA como herramienta del portal
+     (ADR-009). Corre aislado (iframe sin acceso a la app ni a sus datos) y también como archivo suelto para probar con doble clic.
+     CONTENIDO DE PRUEBA NO VALIDADO: banco, textos y parámetros salen de la FEC-017 (propuesta de PSP-SR, nivel C) y los aprueba la
+     supervisora. Láminas de relleno: dibujos vectoriales planos hechos en código por DEV-IA, sin IA generativa, sin imágenes de
+     terceros y sin usar la imagen de referencia (REQ-CLI-MEM-00a a 00e). Ningún modelo de lenguaje interviene: el armado de los
+     tableros, los errores, las pistas y el ajuste de grado son reglas en código (T11). -->
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memotest de las cinco categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>__BRAND_FONT__
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--as-papel,#fcfaf7);color:var(--as-tinta,#102f54);font-family:var(--as-fuente,"Nunito",system-ui,sans-serif);
+  font-size:18px;line-height:1.45;padding:12px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--as-foco,#b95325);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{color:var(--as-tinta,#102f54);line-height:1.2;margin:0}
+h1{font-size:1.6rem;font-weight:800}
+h2{font-size:1.15rem;font-weight:800}
+h3{font-size:1.02rem;font-weight:800;margin:16px 0 6px}
+p{margin:.4em 0}
+.small{font-size:.95rem;color:var(--as-secundario,#526776)}
+/* Letra MAYÚSCULA o minúscula imprenta (pedido de la supervisora): se aplica a todo lo que ve quien juega. */
+body.mayus .nino,body.mayus .nino button,body.mayus .nino .letra{text-transform:uppercase}
+body.mayus .nino .letra-ficha,body.mayus .nino .palabra,body.mayus .nino .letra-fija{text-transform:none}
+body.mayus .nino .adulto-txt{text-transform:none}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.marca{width:44px;height:44px;border-radius:12px;background:var(--as-marca) center/contain no-repeat;flex:none}
+.hd .nm{font-weight:800;font-size:1.2rem;margin-right:auto}
+.rotulo{display:inline-block;font-size:.85rem;font-weight:700;color:var(--as-aviso,#805024);background:var(--as-arena,#fff1d7);border-radius:999px;padding:4px 12px}
+.letras{display:inline-flex;border:2px solid var(--as-tinta,#102f54);border-radius:999px;overflow:hidden}
+.letras button{min-height:44px;min-width:56px;border:0;background:var(--as-superficie,#fff);font-weight:800;padding:4px 12px;text-transform:none!important}
+.letras button[aria-pressed="true"]{background:var(--as-tinta,#102f54);color:#fff}
+.panel{background:var(--as-superficie,#fff);border:1px solid var(--as-borde,#dae3e1);border-radius:var(--as-radio,22px);box-shadow:var(--as-sombra,0 2px 10px rgb(16 47 84 / 6%));padding:18px}
+.btn{min-height:48px;border-radius:999px;border:2px solid var(--as-tinta,#102f54);background:var(--as-tinta,#102f54);color:var(--as-superficie,#fff);
+  font-weight:800;font-size:1.05rem;padding:8px 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--as-superficie,#fff);color:var(--as-tinta,#102f54)}
+.btn.suave{background:var(--as-menta,#e0f2eb);color:var(--as-tinta,#102f54);border-color:var(--as-borde-verde,#75b8a8)}
+.btn.icono{min-width:48px;padding:8px 12px}
+.btn.chico{min-height:44px;font-size:.95rem;padding:6px 16px}
+.btn.ofrecida,.opcion.ofrecida{box-shadow:0 0 0 4px var(--as-sol,#ffb82e)}
+.btn[disabled]{opacity:.55;cursor:default}
+.parlante{min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--as-tinta,#102f54);background:var(--as-superficie,#fff);display:inline-grid;place-items:center;flex:none;padding:0}
+.parlante svg{width:26px;height:26px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.opciones{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,200px)),1fr))}
+.opcion{border:2px solid var(--as-borde-verde,#75b8a8);border-radius:var(--as-radio-control,14px);background:var(--as-superficie,#fff);
+  text-align:left;padding:10px 14px;min-height:52px;display:flex;flex-direction:column;gap:2px}
+.opcion:hover{background:var(--as-suave,#f4f6f4)}
+.opcion[aria-pressed="true"]{background:var(--as-menta,#e0f2eb);border-color:var(--as-verde,#196b6a);box-shadow:inset 0 0 0 2px var(--as-verde,#196b6a)}
+.opcion[disabled]{opacity:.45;cursor:default}
+.opcion .t{font-weight:800}
+.opcion .d{font-size:.9rem;color:var(--as-texto,#354e60)}
+.grupo{margin:14px 0}
+.grupo>h2{margin-bottom:8px}
+.casillas label{display:flex;align-items:center;gap:8px;min-height:44px}
+.casillas input{width:22px;height:22px}
+.consigna{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.consigna p{flex:1 1 200px;margin:0;font-weight:800;font-size:1.25rem}
+.juego{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.juego{grid-template-columns:minmax(0,1fr) 260px;align-items:start}}
+.lado{display:flex;flex-direction:column;gap:12px}
+.msj-caja{display:flex;gap:8px;align-items:flex-start}
+.msj{flex:1;min-height:3.2em;font-weight:700;padding:10px 12px;border-radius:var(--as-radio-control,14px);background:var(--as-suave,#f4f6f4)}
+.msj:empty{background:transparent}
+.msj-caja .parlante[hidden]{display:none}
+.cierre{text-align:center}
+.cierre .acciones{justify-content:center}
+.idea{margin:16px auto;max-width:760px;text-align:left;background:var(--as-suave,#f4f6f4);border-radius:var(--as-radio,22px);padding:14px 16px}
+.idea p{font-weight:700}
+.dialogo{position:fixed;inset:0;background:rgb(16 47 84 / 45%);display:grid;place-items:center;padding:16px;z-index:10;overflow:auto}
+.dialogo .panel{max-width:980px;width:100%}
+table.reg{border-collapse:collapse;width:100%;font-size:.9rem}
+table.reg th,table.reg td{border-bottom:1px solid var(--as-borde,#dae3e1);padding:6px;text-align:left;vertical-align:top}
+.tabla-scroll{overflow-x:auto}
+.leyenda{font-size:.92rem;padding:8px 12px;border-left:4px solid var(--as-borde-verde,#75b8a8);background:var(--as-suave,#f4f6f4);margin:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--as-borde-verde,#75b8a8);background:#fff;padding:4px 8px}
+/* Catálogo de memotest */
+.cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.cat{border:2px solid var(--as-borde-verde,#75b8a8);border-radius:var(--as-radio,22px);background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px}
+.cat:hover{background:var(--as-suave,#f4f6f4)}
+.cat .t{font-weight:800;font-size:1.15rem}
+.cat svg{width:96px;height:96px}
+.modo-fig{display:flex;gap:6px;justify-content:center}
+.modo-fig span{width:44px;height:44px;border:2px solid var(--as-tinta,#102f54);border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:#fff}
+.modo-fig svg{width:36px;height:36px}
+/* Tablero (FEC-017 §4 y 0.3): sin decoración ni animación de fondo; giro de 300 ms o menos, sin destellos, se quita con «reducir movimiento». */
+.tablero{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(var(--carta-min,64px),var(--carta-max,150px)));justify-content:center}
+@media (max-width:560px){.tablero{gap:8px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
+.tablero.cuatro{--carta-max:112px;gap:6px 10px}
+body.grande .tablero.cuatro{--carta-max:170px}
+.celda{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:var(--carta-min,64px)}
+.carta{width:100%;aspect-ratio:1;min-height:var(--carta-min,64px);border-radius:var(--as-radio-control,14px);border:3px solid var(--as-tinta,#102f54);
+  background:var(--as-tinta,#102f54);display:grid;place-items:center;padding:6%;transition:transform .25s ease,background-color .25s ease}
+.carta.arriba{background:#fff;transform:rotateY(0)}
+.carta.tapada{transform:rotateY(0)}
+.carta.girando{transform:scaleX(.08)}
+.carta{position:relative}
+.carta.tapada{background-color:#102f54;background-image:var(--as-dorso,none)}
+.carta svg{width:100%;height:100%}
+.carta .dorso{display:block;width:58%;height:58%;border-radius:50%;background:#fff var(--as-marca,none) center/76% no-repeat;border:3px solid var(--as-sol,#ffb82e)}
+/* Encontrada: borde doble y tilde, no solo color (FEC-017 0.3). */
+.carta.hallada{border-style:double;border-width:7px;border-color:var(--as-verde,#196b6a);background:#fff}
+.carta.hallada::after{content:"✓";position:absolute;top:2px;right:6px;font-weight:900;font-size:1.2rem;color:var(--as-verde,#196b6a);background:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--as-verde,#196b6a)}
+.carta.fila-pista{box-shadow:0 0 0 5px var(--as-sol,#ffb82e)}
+.carta.demo{box-shadow:0 0 0 6px var(--as-coral,#f58060)}
+/* Palabra: siempre en la tinta del portal (REQ-CLI-MEM-16, sin interferencia de color). */
+.palabra{color:#102F54!important;font-weight:800;font-size:clamp(.85rem,2.6vw,1.35rem);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:none}
+.palabra.larga{font-size:clamp(.72rem,2vw,1.05rem)}
+.celda .parlante{min-width:44px;min-height:44px;width:44px;height:44px}
+.celda .parlante svg{width:22px;height:22px}
+.celda .parlante.oculto{visibility:hidden}
+.botonera{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+/* Cierre y álbum */
+.parejas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.parejas .pj{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--as-borde,#dae3e1);border-radius:var(--as-radio-control,14px);padding:6px;background:#fff;width:118px}
+.parejas .pj svg{width:72px;height:72px}
+.parejas .pj .fila{display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
+.parejas .pj .fila .palabra{font-size:1rem;overflow-wrap:normal}
+.parejas .pj .parlante svg{width:22px;height:22px}
+.album{display:grid;gap:14px}
+.album .pag{border:2px solid var(--as-borde,#dae3e1);border-radius:var(--as-radio,22px);padding:12px;background:#fff}
+.album .figs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.figurita{width:74px;height:74px;border-radius:12px;border:3px solid var(--as-sol,#ffb82e);background:var(--as-arena,#fff1d7);padding:4px}
+.figurita svg{width:100%;height:100%}
+.figurita.grande{width:120px;height:120px;margin:8px auto}
+.estrategia-ej{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.estrategia-ej .carta{width:84px;min-height:84px;cursor:default}
+/* Accesibilidad elegida por la persona adulta */
+body.grande{--carta-min:110px;--carta-max:190px}
+body.ruta35{--carta-min:96px}
+body.contraste .carta{border-width:4px}
+body.contraste .carta.arriba,body.contraste .carta.hallada{background:#fff}
+body.contraste .small{color:#102f54}
+body.sin-mov *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="wrap">
+  <header class="hd" id="hd"></header>
+  <main id="app" aria-live="off"></main>
+  <p class="sr" id="anuncio" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="datos-banco">__BANCO__</script>
+<script type="application/json" id="datos-modulo">__MODULO__</script>
+<script type="application/json" id="datos-inicio">__INICIO__</script>
+<script id="motor">
+"use strict";
+/* ---------- Motor: lógica pura y determinista (la prueba tests/memotest.test.js la corre sin navegador) ----------
+   Armado y validación de tableros, giros, errores de memoria, escala de apoyos 0–3, ajuste de grado por tablero (M10) y registro.
+   Todo en código, sin modelo de lenguaje (T11). Reutiliza la idea del memotest de «Los tres cerditos» (tapado con «Ya miré», D4). */
+const Motor = (() => {
+  const GR = ["facil", "intermedio", "dificil"];
+  const hash = (t) => { let h = 2166136261; for (const ch of String(t)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  const mezclar = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const letraDe = (t, letra) => (letra === "mayuscula" ? String(t).toLocaleUpperCase("es-AR") : String(t));
+  const modosDe = (mod, ruta) => Object.keys((mod.rutas[ruta] || {}).modos || {});
+  const gradosDe = (mod, ruta, modo) => ((mod.rutas[ruta] || {}).modos || {})[modo] || [];
+  const paresDe = (mod, ruta, grado) => mod.grados[grado].pares[ruta];
+  const grillaDe = (mod, grado, n) => mod.grados[grado].grilla[String(n)] || [Math.ceil((2 * n) / 4), 4];
+  const porId = (banco) => banco._idx || (Object.defineProperty(banco, "_idx", { value: Object.fromEntries(banco.elementos.map((e) => [e.id, e])) }), banco._idx);
+  const grupoDe = (banco, cat, a, b) => (banco.parecidos[cat] || []).some((g) => g.includes(a) && g.includes(b));
+  const vecinos = (banco, cat, a, b) => (banco.vecinos_ortograficos[cat] || []).some((p) => p.includes(a) && p.includes(b));
+  const prohibido = (banco, a, b) => banco.colores_prohibidos_juntos.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  const formasDe = (e) => (e.genero === "variable" ? ["f", "m"].filter((g) => !(e.forma_excluida && e.forma_excluida[e.formas[g]])) : []);
+  const PIELES = ["#F6D7B8", "#E2AA7E", "#C68642", "#8D5524", "#5C3A21"];
+  const PELOS = ["#3B2A1E", "#7A4A24", "#1B1B1B", "#C99528", "#8C8C8C"];
+
+  /* Elegir los elementos del tablero según el grado (FEC-017 §5.2 y 5.5 a 5.9). */
+  function elegir(banco, cat, modo, grado, n, r) {
+    const idx = porId(banco), base = banco.elementos.filter((e) => e.cat === cat && !e.excluido);
+    const del = (g) => mezclar(base.filter((e) => e.grado === g), r);
+    if (cat === "colores" && grado !== "dificil") {       // REQ-CLI-MEM-15: nunca juntos los pares que se confunden con daltonismo
+      const pool = del(grado), extra = grado === "intermedio" ? del("facil") : [], out = [], relleno = [];
+      for (const e of [...pool, ...extra]) {
+        if (out.length >= n) break;
+        if (out.some((o) => prohibido(banco, o.id, e.id))) continue;
+        out.push(e); if (!pool.includes(e)) relleno.push(e.id);
+      }
+      return { els: out, relleno };
+    }
+    if (grado !== "dificil") return { els: del(grado).slice(0, n), relleno: [] };
+    /* Difícil: pares parecidos (y en palabra-palabra, vecinos ortográficos) en el mismo tablero. */
+    const grupos = [...(modo === "pp" ? mezclar(banco.vecinos_ortograficos[cat] || [], r) : []), ...mezclar(banco.parecidos[cat] || [], r)];
+    const tope = cat === "colores" ? n : Math.max(2, n - 2), out = [];
+    for (const g of grupos) {
+      const nuevos = g.filter((id) => !out.some((o) => o.id === id) && idx[id] && !idx[id].excluido);
+      if (out.length + nuevos.length <= tope) out.push(...nuevos.map((id) => idx[id]));
+    }
+    for (const e of del("dificil")) { if (out.length >= n) break; if (!out.some((o) => o.id === e.id)) out.push(e); }
+    return { els: out.slice(0, n), relleno: out.filter((e) => e.grado !== "dificil").map((e) => e.id) };
+  }
+
+  /* Forma de la palabra e ilustración (5.5 y 5.7): igualdad de formas femeninas y masculinas, al menos una contraestereotipada,
+     imagen coherente con la palabra; epicenas y deportes alternan mujeres y varones. */
+  function asignar(banco, cat, grado, els, r) {
+    const pieles = mezclar(PIELES, r), pelos = mezclar(PELOS, r), out = [];
+    let alterna = r() < 0.5 ? "f" : "m";
+    const otro = () => { const g = alterna; alterna = alterna === "f" ? "m" : "f"; return g; };
+    if (cat === "profesiones") {
+      const vars = els.filter((e) => e.genero === "variable");
+      const forma = {};
+      const conContra = mezclar(vars.filter((e) => (e.contraestereotipo || []).some((f) => formasDe(e).some((g) => e.formas[g] === f))), r);
+      if (conContra.length) { const e = conContra[0], f = e.contraestereotipo.find((x) => formasDe(e).some((g) => e.formas[g] === x)); forma[e.id] = e.formas.f === f ? "f" : "m"; }
+      for (const e of vars) if (!forma[e.id] && formasDe(e).length === 1) forma[e.id] = formasDe(e)[0];
+      for (const e of mezclar(vars, r)) {
+        if (forma[e.id]) continue;
+        const nf = Object.values(forma).filter((g) => g === "f").length, nm = Object.values(forma).filter((g) => g === "m").length;
+        forma[e.id] = nf <= nm ? "f" : "m";
+      }
+      const disc = mezclar(els, r)[0];   // 5.5 regla 5: una persona con discapacidad ejerciendo la profesión (propuesta de variante por tablero)
+      const DISC = ["silla", "audifono", "protesis", "baston"];
+      els.forEach((e, k) => {
+        const g = e.genero === "variable" ? forma[e.id] : otro();
+        out.push({ el: e.id, palabra: e.genero === "variable" ? e.formas[g] : e.palabra, genero_palabra: e.genero === "variable" ? g : "epiceno",
+          ilus: { genero: g, piel: pieles[k % 5], pelo: pelos[k % 5], disc: e === disc ? DISC[Math.floor(r() * DISC.length)] : null } });
+      });
+      return out;
+    }
+    if (cat === "deportes") {
+      let adaptado = els.some((e) => e.adaptado) || grado === "facil";
+      const candidatos = els.filter((e) => !["natacion", "surf", "remo", "canotaje", "esqui"].includes(e.dib));
+      const marca = adaptado ? null : candidatos[Math.floor(r() * candidatos.length)];   // 5.7: un deporte adaptado en Intermedio y Difícil
+      els.forEach((e, k) => out.push({ el: e.id, palabra: e.palabra, ilus: { genero: otro(), piel: pieles[k % 5], pelo: pelos[k % 5], disc: e === marca ? "protesis" : null } }));
+      return out;
+    }
+    els.forEach((e) => out.push({ el: e.id, palabra: e.palabra, ilus: {} }));
+    return out;
+  }
+
+  function firma(t) { return t.cartas.map((c) => t.pares[c.par].el + ":" + c.cara).join(","); }
+
+  /* Armar un tablero válido. Si una combinación no cumple las reglas, se arma otra (determinista por semilla). */
+  function armarTablero(banco, mod, { cat, modo, grado, ruta, letra, semilla = 1, anterior = null }) {
+    const n = paresDe(mod, ruta, grado);
+    if (!n) throw new Error("grado no disponible en la ruta");
+    const r = rng(semilla);
+    let ultimoError = [];
+    for (let intento = 0; intento < 600; intento++) {
+      const { els, relleno } = elegir(banco, cat, modo, grado, n, r);
+      if (els.length < n) { ultimoError = ["faltan elementos en el banco"]; continue; }
+      const pares = asignar(banco, cat, grado, els, r).map((p, k) => ({ ...p, id: k, texto: letraDe(p.palabra, letra) }));
+      const caras = modo === "ii" ? ["img", "img"] : modo === "ip" ? ["img", "pal"] : ["pal", "pal"];
+      const cartas = mezclar(pares.flatMap((p) => caras.map((c) => ({ par: p.id, cara: c }))), r);
+      const [filas, cols] = grillaDe(mod, grado, n);
+      const t = { cat, modo, grado, ruta, letra, pares, cartas, filas, cols, relleno, semilla };
+      ultimoError = validarTablero(banco, mod, t);
+      if (!ultimoError.length && firma(t) !== anterior) return t;
+    }
+    throw new Error("No se pudo armar un tablero válido: " + ultimoError.join("; "));
+  }
+
+  /* Validación del tablero (la corre CI sobre miles de tableros): REQ-CLI-MEM-01, 05, 14, 15 y reglas de 5.2. */
+  function validarTablero(banco, mod, t) {
+    const idx = porId(banco), err = [], n = paresDe(mod, t.ruta, t.grado);
+    const els = t.pares.map((p) => idx[p.el]);
+    if (t.pares.length !== n) err.push("cantidad de pares");
+    if (els.some((e) => !e || e.cat !== t.cat)) err.push("REQ-05: más de una categoría");
+    if (els.some((e) => e && e.excluido)) err.push("elemento excluido");
+    if (new Set(t.pares.map((p) => p.el)).size !== n) err.push("REQ-05: elemento repetido");
+    if (new Set(t.pares.map((p) => p.texto)).size !== n) err.push("REQ-05: palabra repetida (una sola imagen válida por palabra)");
+    if (t.cartas.length !== 2 * n || t.pares.some((p) => t.cartas.filter((c) => c.par === p.id).length !== 2)) err.push("REQ-05: cada pareja dos veces");
+    if (t.modo === "pp") { const cuenta = {}; t.cartas.forEach((c) => { const x = t.pares[c.par].texto; cuenta[x] = (cuenta[x] || 0) + 1; }); if (Object.values(cuenta).some((v) => v !== 2)) err.push("REQ-05: en palabra-palabra cada palabra dos veces"); }
+    if (t.pares.some((p) => p.texto !== letraDe(p.palabra, t.letra))) err.push("REQ-05: tipo de letra mezclado");
+    if (t.grado === "facil") for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) if (grupoDe(banco, t.cat, els[i].id, els[j].id)) err.push("Fácil con elementos parecidos");
+    if (t.grado === "dificil" && (banco.parecidos[t.cat] || []).length && !(banco.parecidos[t.cat] || []).some((g) => g.filter((id) => t.pares.some((p) => p.el === id)).length >= 2))
+      err.push("REQ-01: Difícil sin elementos parecidos");
+    if (t.cat === "profesiones") {
+      const vars = t.pares.filter((p) => p.genero_palabra !== "epiceno");
+      const nf = vars.filter((p) => p.genero_palabra === "f").length, nm = vars.length - nf;
+      if (nf !== nm) err.push("REQ-14: formas femeninas y masculinas desparejas");
+      if (!t.pares.some((p) => (idx[p.el].contraestereotipo || []).includes(p.palabra))) err.push("REQ-14: sin profesión contraestereotipada");
+      if (t.pares.some((p) => p.genero_palabra !== "epiceno" && p.ilus.genero !== p.genero_palabra)) err.push("REQ-14: imagen y palabra de distinto género");
+      if (t.pares.some((p) => { const e = idx[p.el]; return e.genero === "variable" && !(e.formas.f && e.formas.m); })) err.push("REQ-14: falta una forma en el banco");
+      if (t.pares.some((p) => { const e = idx[p.el]; return e.forma_excluida && e.forma_excluida[p.palabra]; })) err.push("forma excluida por doble sentido");
+    }
+    if (t.cat === "deportes") {
+      const nf = t.pares.filter((p) => p.ilus.genero === "f").length;
+      if (Math.abs(2 * nf - n) > 1) err.push("REQ-14: mujeres y varones desparejos en deportes");
+      if (t.grado !== "facil" && !t.pares.some((p) => idx[p.el].adaptado || p.ilus.disc)) err.push("5.7: sin deporte adaptado");
+    }
+    if (t.cat === "colores" && t.grado !== "dificil")
+      for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) if (prohibido(banco, els[i].id, els[j].id)) err.push(`REQ-15: ${els[i].id} y ${els[j].id} juntos`);
+    return err;
+  }
+
+  /* ---------- Juego: giros, «Seguir» manual y errores de memoria ---------- */
+  function nuevoJuego(t, mod, banco) {
+    return { t, B: banco, estado: mod.grados[t.grado].mirar_antes ? "mirando" : "jugando", c: t.cartas.map((x) => ({ ...x, arriba: false, hallada: false, vista: false })),
+      abiertas: [], pendiente: false, giros: 0, errores: { memoria: 0, semejanza: 0, ortografico: 0 }, seguidos: 0, ofrecida: 0, objetivo: null,
+      apoyos: [], apoyo_max: 0, mirar_todas: 0, parlantes: 0, audio_palabra: false, demo: null, t0: 0 };
+  }
+  const pareja = (J, par, sin) => J.c.findIndex((x, k) => x.par === par && k !== sin);
+  /* «Ya miré» (REQ-CLI-MEM-08): las cartas se tapan solo cuando la persona lo toca. Mirar al inicio no marca cartas como vistas. */
+  function yaMire(J) { if (J.estado !== "mirando") return; J.estado = "jugando"; }
+  /* REQ-CLI-MEM-06: las cartas que no son pareja quedan a la vista hasta «Seguir» o hasta tocar otra carta. Nunca se tapan solas. */
+  function seguir(J) { for (const k of J.abiertas) if (!J.c[k].hallada) J.c[k].arriba = false; J.abiertas = []; J.pendiente = false; }
+  function girar(J, i) {
+    if (J.estado !== "jugando") return { tipo: "nada" };
+    const c = J.c[i];
+    if (!c || c.hallada || J.abiertas.includes(i)) return { tipo: "nada" };
+    if (J.pendiente) seguir(J);
+    const antes = c.vista;
+    c.arriba = true; c.vista = true; J.giros += 1; J.abiertas.push(i);
+    if (J.abiertas.length === 1) return { tipo: "primera" };
+    const a = J.c[J.abiertas[0]];
+    if (a.par === c.par) {
+      a.hallada = c.hallada = true; J.abiertas = []; J.seguidos = 0; J.ofrecida = 0; J.demo = null;
+      if (J.c.every((x) => x.hallada)) J.estado = "terminado";
+      return { tipo: "pareja", fin: J.estado === "terminado" };
+    }
+    J.pendiente = true;
+    /* Error de memoria (5.3, 5.15): la pareja de la primera carta ya se había visto, o la segunda carta ya se conocía y no era la pareja.
+       Dar vuelta una carta nueva sin pistas previas es explorar, no error (REQ-CLI-MEM-09). */
+    const vistaLaPareja = J.c[pareja(J, a.par, J.abiertas[0])].vista && pareja(J, a.par, J.abiertas[0]) !== i;
+    if (!vistaLaPareja && !antes) return { tipo: "no-pareja", error: null, ofrecer: 0 };
+    const ea = J.t.pares[a.par].el, eb = J.t.pares[c.par].el, B = J.B;
+    let tipo = "memoria";
+    if (J.t.grado === "dificil" && B) {
+      if (J.t.modo === "pp" && vecinos(B, J.t.cat, ea, eb)) tipo = "ortografico";
+      else if (grupoDe(B, J.t.cat, ea, eb)) tipo = "semejanza";
+    }
+    J.errores[tipo] += 1; J.seguidos += 1; J.ofrecida = Math.min(3, J.seguidos); J.objetivo = a.par;
+    return { tipo: "no-pareja", error: tipo, ofrecer: J.ofrecida };
+  }
+  /* Usar un apoyo ofrecido (escala 0–3). Devuelve qué mostrar; la interfaz nunca lo aplica sin que la persona lo pida. */
+  function usarApoyo(J, nivel) {
+    J.apoyos.push(nivel); J.apoyo_max = Math.max(J.apoyo_max, nivel); J.ofrecida = 0;
+    const cartas = J.c.map((x, k) => (x.par === J.objetivo ? k : -1)).filter((k) => k >= 0);
+    if (nivel === 1) return { nivel };
+    if (nivel === 2) { const filas = [...new Set(cartas.map((k) => Math.floor(k / J.t.cols)))]; return { nivel, filas }; }
+    if (J.pendiente) seguir(J);
+    J.demo = J.objetivo; return { nivel, cartas };
+  }
+  /* «Mirar todas» en Difícil: apoyo de nivel 2 (REQ-CLI-MEM-08). */
+  function mirarTodas(J) { if (J.estado !== "jugando" || J.t.grado !== "dificil") return false; if (J.pendiente) seguir(J); J.mirar_todas += 1; J.apoyos.push(2); J.apoyo_max = Math.max(J.apoyo_max, 2); J.estado = "mirando"; return true; }
+  /* Parlante: acceso. En 6–12, la palabra escuchada en `ip` o `pp` marca el tablero `resuelto_con_audio` (REQ-CLI-MEM-13). */
+  function parlante(J, cara) { J.parlantes += 1; if (cara === "pal" && J.t.ruta !== "3-5" && J.t.modo !== "ii") J.audio_palabra = true; }
+
+  const totalErrores = (J) => J.errores.memoria + J.errores.semejanza + J.errores.ortografico;
+  function registro(J, mod, ms) {
+    const m = mod.modos.find((x) => x.modo === J.t.modo);
+    const conAudio = J.audio_palabra;
+    return { categoria: J.t.cat, modo: J.t.modo, estacion: m.estacion, habilidad: m.habilidad_referencia, grado: J.t.grado,
+      palabras: J.t.pares.map((p) => p.palabra), tipo_letra: J.t.letra, pares: J.t.pares.length, giros: J.giros, errores: { ...J.errores },
+      apoyos: J.apoyos.slice(), apoyo_max: J.apoyo_max, mirar_todas: J.mirar_todas, parlantes: J.parlantes, resuelto_con_audio: conAudio,
+      imputado_a: conAudio ? "asociacion-visual-auditiva" : m.habilidad_referencia, terminado: J.estado === "terminado", ms,
+      logrado: J.estado === "terminado" && J.apoyo_max === 0 && totalErrores(J) <= mod.m10.errores_max_logrado[J.t.grado] };
+  }
+  /* M10 por tablero (5.15, REQ-CLI-MEM-23): dentro de cada modo y categoría; el tiempo no cuenta; como máximo un paso por sesión. */
+  function ajustar(hist, grado, disponibles, m10, yaMovio) {
+    const ult = hist.slice(-m10.ventana);
+    const i = disponibles.indexOf(grado);
+    const demos = hist.slice(-m10.bajar_si_demostracion_seguidas);
+    const piso = grado === "facil" && demos.length === m10.piso_demostracion_seguidas && demos.every((h) => h.apoyo_max === 3);
+    if (yaMovio || ult.length < m10.minimo) return { grado, cambio: null, piso };
+    if (ult.filter((h) => h.logrado).length >= m10.subir_si_logrados && i < disponibles.length - 1) return { grado: disponibles[i + 1], cambio: "sube", piso: false };
+    if (demos.length === m10.bajar_si_demostracion_seguidas && demos.every((h) => h.apoyo_max === 3) && i > 0) return { grado: disponibles[i - 1], cambio: "baja", piso: false };
+    return { grado, cambio: null, piso };
+  }
+  return { GR, hash, rng, mezclar, letraDe, modosDe, gradosDe, paresDe, grillaDe, armarTablero, validarTablero, firma, nuevoJuego, yaMire, seguir,
+    girar, usarApoyo, mirarTodas, parlante, registro, ajustar, totalErrores, grupoDe, vecinos, prohibido };
+})();
+if (typeof module !== "undefined") module.exports = { Motor };
+</script>
+<script id="dibujos">
+"use strict";
+/* ---------- Láminas de relleno (FEC-017 §0.3): vectoriales planas, colores vivos, contorno tinta #102F54 de grosor uniforme,
+   una sola sombra plana, sin degradados ni texturas, sin fondo dentro de la carta. Dibujadas de cero en código por DEV-IA:
+   sin IA generativa, sin imágenes de terceros y sin usar la imagen de referencia (REQ-CLI-MEM-00a). Sin marcas, escudos,
+   camisetas de clubes ni envases (00c). Son bocetos para probar la mecánica: las láminas finales las hace quien ilustre (00e). ---------- */
+const Dibujo = (() => {
+  const INK = "#102F54", T = `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`, t1 = `stroke="${INK}" stroke-width="1.6" stroke-linecap="round" fill="none"`;
+  const sombra = (cx = 50, rx = 30, cy = 93) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="3.5" fill="${INK}" opacity=".13"/>`;
+  const linea = (d, c, w = 6) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const svg = (inner, et = "") => `<svg viewBox="0 0 100 100" ${et ? `role="img" aria-label="${String(et).replace(/"/g, "&quot;")}"` : 'aria-hidden="true"'} focusable="false">${inner}</svg>`;
+  const ojo = (x, y, r = 2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
+  const ojoP = (x, y) => `<circle cx="${x}" cy="${y}" r="2.3" fill="#FFFFFF"/><circle cx="${x}" cy="${y + 0.3}" r="1.4" fill="${INK}"/>`;
+
+  /* Persona: base común de profesiones y deportes. o = {genero, piel, pelo, disc}. La forma de la palabra manda el género (5.5 regla 3). */
+  function persona(o, { ropa = "#196B6A", pantalon = "#3B4B5C", guarda = false, sombrero = "", mano = "", detras = "", brazoArriba = false, cara = "", sinPiernas = false }) {
+    const piel = o.piel || "#E2AA7E", pelo = o.pelo || "#3B2A1E", f = o.genero === "f", silla = o.disc === "silla";
+    let s = sombra(46, 26) + detras;
+    if (f) s += `<path d="M29 26 C27 9 57 9 55 26 L58 46 C50 49 34 49 26 46Z" fill="${pelo}" ${T}/>`;
+    if (!sinPiernas) {
+      if (silla) s += `<path d="M22 40 V68 H56" fill="none" stroke="#3B4B5C" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="78" r="15" fill="none" ${T} stroke-width="3.4"/><circle cx="36" cy="78" r="11" fill="none" stroke="#8C8C8C" stroke-width="2"/><circle cx="36" cy="78" r="2.6" fill="${INK}"/><circle cx="60" cy="90" r="3.4" fill="#FFFFFF" ${T}/>` + linea("M40 66 H55 V86", pantalon, 7) + `<ellipse cx="59" cy="87" rx="5" ry="2.6" fill="${INK}"/>`;
+      else {
+        s += `<rect x="31" y="63" width="9" height="25" rx="3" fill="${pantalon}" ${T}/>`;
+        s += o.disc === "protesis" ? `<rect x="44" y="63" width="9" height="12" rx="3" fill="${pantalon}" ${T}/><rect x="46.6" y="75" width="3.6" height="13" fill="#BFC5CC" ${T}/>`
+                                   : `<rect x="44" y="63" width="9" height="25" rx="3" fill="${pantalon}" ${T}/>`;
+        s += `<ellipse cx="35" cy="90" rx="6" ry="3" fill="${INK}"/><ellipse cx="50" cy="90" rx="6" ry="3" fill="${INK}"/>`;
+      }
+    }
+    s += `<path d="M27 44 C27 36 57 36 57 44 V67 H27Z" fill="${guarda ? "#FFFFFF" : ropa}" ${T}/>`;
+    if (guarda) s += `<path d="M37 38 L42 50 L47 38Z" fill="${ropa}" ${T}/><path d="M42 50 V66" ${t1}/>`;
+    s += linea("M30 44 L22 61", guarda ? "#FFFFFF" : ropa) + `<circle cx="22" cy="62" r="3.6" fill="${piel}" ${T}/>`;
+    s += brazoArriba ? linea("M54 44 L64 26", guarda ? "#FFFFFF" : ropa) + `<circle cx="64.5" cy="25" r="3.6" fill="${piel}" ${T}/>`
+                     : linea("M54 44 L63 54", guarda ? "#FFFFFF" : ropa) + `<circle cx="64" cy="55" r="3.6" fill="${piel}" ${T}/>`;
+    if (o.disc === "baston") s += linea("M21 63 L15 92", "#FFFFFF", 2.4) + `<path d="M16 87 L15 92" stroke="#D62828" stroke-width="2.4"/>`;
+    s += `<rect x="38" y="33" width="8" height="6" fill="${piel}" ${T}/><circle cx="42" cy="26" r="11" fill="${piel}" ${T}/>`;
+    s += f ? `<path d="M31 25 C30 13 54 13 53 25 C47 19 37 19 31 25Z" fill="${pelo}" ${T}/>` : `<path d="M31 24 C29 11 55 11 53 24 C51 18 35 17 31 24Z" fill="${pelo}" ${T}/>`;
+    s += cara || ojoP(38, 27) + ojoP(46, 27) + `<path d="M38.5 31 Q42 34 45.5 31" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" fill="#FFFFFF"/>`;
+    if (o.disc === "audifono") s += `<path d="M31.5 23 C28 24 28 30 31 31" fill="#F58060" ${T}/>`;
+    return s + sombrero + mano;
+  }
+  const GORRA = (c) => `<path d="M30 19 C30 9 54 9 54 19Z" fill="${c}" ${T}/><path d="M50 18 H61 V21 H50Z" fill="${c}" ${T}/>`;
+  const CASCO = (c) => `<path d="M29 21 C29 7 55 7 55 21Z" fill="${c}" ${T}/><path d="M25 21 H59 V24 H25Z" fill="${c}" ${T}/>`;
+  const TOQUE = `<path d="M32 17 C25 6 35 1 39 6 C41 0 50 1 50 6 C57 3 61 14 52 17Z" fill="#FFFFFF" ${T}/><rect x="33" y="14" width="18" height="5" fill="#FFFFFF" ${T}/>`;
+  const ANTEOJOS = `<circle cx="38" cy="27" r="3.4" fill="none" ${T}/><circle cx="46" cy="27" r="3.4" fill="none" ${T}/><path d="M41.4 27 H42.6" ${t1}/>`;
+  const PROF = {
+    chef: { ropa: "#FFFFFF", sombrero: TOQUE, mano: `<ellipse cx="76" cy="50" rx="11" ry="5" fill="#3B4B5C" ${T}/>` + linea("M66 52 L60 56", "#7A4A24", 3) + `<ellipse cx="76" cy="47" rx="5" ry="2.5" fill="#FFD60A" ${T}/>` },
+    medica: { guarda: true, ropa: "#7CC6F2", mano: `<path d="M36 40 C34 54 50 54 48 40" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="42" cy="54" r="3" fill="#BFC5CC" ${T}/>` },
+    bombera: { ropa: "#C9A227", pantalon: "#C9A227", sombrero: CASCO("#D62828"), mano: `<path d="M27 56 H57" stroke="#FFFFFF" stroke-width="3"/>` + linea("M64 56 C76 60 80 48 92 50", "#D62828", 5) + `<rect x="88" y="45" width="8" height="9" rx="2" fill="#BFC5CC" ${T}/>` },
+    maestro: { ropa: "#BD89C4", detras: `<rect x="58" y="14" width="38" height="30" rx="3" fill="#196B6A" ${T}/><path d="M64 24 H88 M64 32 H82" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>`, brazoArriba: true },
+    policia: { ropa: "#1F4FB4", pantalon: "#102F54", sombrero: GORRA("#1F4FB4"), mano: `<path d="M49 46 l3 4 l-3 4 l-3 -4Z" fill="#FFD60A" ${T}/>` },
+    dentista: { guarda: true, ropa: "#8EC3E6", mano: `<path d="M64 40 C64 33 71 33 73 37 C75 33 83 33 83 40 C83 48 79 50 79 58 C77 62 75 56 73 52 C71 56 69 62 67 58 C67 50 64 48 64 40Z" fill="#FFFFFF" ${T}/>` },
+    cartero: { ropa: "#F77F00", sombrero: GORRA("#F77F00"), mano: `<path d="M30 40 L52 60" stroke="#7A4A24" stroke-width="3"/><rect x="46" y="56" width="16" height="12" rx="2" fill="#7A4A24" ${T}/><rect x="64" y="38" width="24" height="16" fill="#FFFFFF" ${T}/><path d="M64 38 L76 47 L88 38" ${t1}/>` },
+    pintora: { ropa: "#7CC6F2", sombrero: `<ellipse cx="44" cy="15" rx="12" ry="4" fill="#D62828" ${T}/>`, mano: `<path d="M64 46 C62 34 88 32 92 42 C94 50 84 48 82 54 C80 60 66 58 64 46Z" fill="#E8D8B8" ${T}/><circle cx="71" cy="42" r="3" fill="#D62828"/><circle cx="79" cy="40" r="3" fill="#1F4FB4"/><circle cx="85" cy="45" r="3" fill="#FFD60A"/>` },
+    granjero: { ropa: "#D62828", pantalon: "#1F4FB4", sombrero: `<ellipse cx="42" cy="17" rx="17" ry="4" fill="#E8C468" ${T}/><path d="M33 17 C33 7 51 7 51 17Z" fill="#E8C468" ${T}/>`, mano: `<path d="M62 50 H92 L87 66 H67Z" fill="#C99528" ${T}/><path d="M70 50 L72 38 M78 50 L80 36 M86 50 L86 40" stroke="#F77F00" stroke-width="4" stroke-linecap="round"/>` },
+    piloto: { ropa: "#102F54", pantalon: "#102F54", sombrero: GORRA("#102F54") + `<circle cx="42" cy="14" r="2" fill="#FFD60A"/>`, mano: `<path d="M27 50 H57" stroke="#FFD60A" stroke-width="2"/><path d="M62 30 H96 M80 22 L84 30 L80 38 M64 26 L66 30 L64 34" stroke="${INK}" stroke-width="4" stroke-linecap="round" fill="none"/>` },
+    veterinaria: { ropa: "#2E9E44", pantalon: "#2E9E44", mano: `<ellipse cx="80" cy="74" rx="12" ry="8" fill="#C68642" ${T}/><circle cx="74" cy="62" r="8" fill="#C68642" ${T}/><path d="M67 58 C64 64 66 68 69 66" fill="#7A4A24" ${T}/>` + ojo(74, 61, 1.3) },
+    panadero: { ropa: "#FFFFFF", sombrero: `<rect x="32" y="9" width="20" height="9" rx="3" fill="#FFFFFF" ${T}/>`, mano: `<path d="M60 56 C62 44 88 36 94 42 C96 50 72 62 64 62Z" fill="#E3A866" ${T}/><path d="M72 48 L76 52 M80 44 L84 48" ${t1}/>` },
+    carpintera: { ropa: "#F77F00", pantalon: "#1F4FB4", sombrero: CASCO("#FFD60A"), mano: `<path d="M64 48 H92 L92 54 L68 60Z" fill="#BFC5CC" ${T}/><rect x="58" y="46" width="9" height="11" rx="2" fill="#7A4A24" ${T}/><rect x="62" y="74" width="32" height="8" fill="#E3A866" ${T}/>` },
+    enfermero: { guarda: true, ropa: "#2E9E44", mano: `<rect x="64" y="38" width="20" height="26" rx="2" fill="#E8D8B8" ${T}/><path d="M68 46 H80 M68 52 H80 M68 58 H76" ${t1}/>` },
+    peluquero: { ropa: "#3B4B5C", mano: `<circle cx="66" cy="58" r="4" fill="none" ${T}/><circle cx="74" cy="60" r="4" fill="none" ${T}/><path d="M68 54 L88 38 M72 56 L90 46" ${T}/><rect x="78" y="62" width="16" height="5" fill="#F58060" ${T}/><path d="M80 67 V71 M84 67 V71 M88 67 V71 M92 67 V71" ${t1}/>` },
+    jardinera: { ropa: "#FFD60A", pantalon: "#2E9E44", sombrero: `<ellipse cx="42" cy="16" rx="15" ry="4" fill="#2E9E44" ${T}/><path d="M34 16 C34 8 50 8 50 16Z" fill="#2E9E44" ${T}/>`, mano: `<path d="M62 50 H82 V68 H62Z" fill="#1F4FB4" ${T}/><path d="M82 54 L94 46" ${T}/><path d="M80 86 V76" stroke="#2E9E44" stroke-width="3"/><circle cx="80" cy="74" r="4" fill="#E0218A" ${T}/>` },
+    mecanica: { ropa: "#1F4FB4", pantalon: "#1F4FB4", mano: linea("M62 58 L84 40", "#BFC5CC", 5) + `<path d="M82 34 C80 40 88 44 92 38 L88 36 L86 40 L84 38 L86 34Z" fill="#BFC5CC" ${T}/><circle cx="80" cy="78" r="10" fill="#3B4B5C" ${T}/><circle cx="80" cy="78" r="4" fill="#BFC5CC" ${T}/>` },
+    cocinero: { ropa: "#FFFFFF", sombrero: TOQUE, mano: `<rect x="62" y="50" width="26" height="20" rx="3" fill="#BFC5CC" ${T}/><path d="M58 54 H62 M88 54 H92" ${T}/><path d="M68 46 C68 40 72 42 72 36 M78 46 C78 40 82 42 82 36" ${t1}/>`, cara: ojoP(38, 27) + ojoP(46, 27) + `<path d="M38 31 Q42 35 46 31" stroke="${INK}" stroke-width="1.6" fill="#FFFFFF"/>` },
+    plomera: { ropa: "#D62828", pantalon: "#1F4FB4", sombrero: GORRA("#D62828"), mano: linea("M62 72 H76 V44 H94", "#BFC5CC", 6) },
+    cantante: { ropa: "#E0218A", mano: `<rect x="62" y="36" width="9" height="13" rx="4.5" fill="#3B4B5C" ${T}/><path d="M66.5 49 V56" ${T}/><path d="M80 30 V20 L88 18 V28" ${T} fill="none"/><circle cx="78" cy="31" r="2.5" fill="${INK}"/><circle cx="86" cy="29" r="2.5" fill="${INK}"/>` },
+    astronauta: { ropa: "#FFFFFF", pantalon: "#FFFFFF", mano: `<circle cx="80" cy="36" r="9" fill="#F58060" ${T}/><ellipse cx="80" cy="36" rx="15" ry="4" fill="none" ${T}/>`, sombrero: `<circle cx="42" cy="26" r="15" fill="#7CC6F2" fill-opacity=".35" ${T}/>` },
+    electricista: { ropa: "#F77F00", pantalon: "#3B4B5C", sombrero: CASCO("#FFFFFF"), mano: `<circle cx="78" cy="36" r="9" fill="#FFD60A" ${T}/><rect x="74" y="44" width="8" height="7" fill="#BFC5CC" ${T}/><path d="M78 51 C78 60 66 56 64 56" ${t1}/>` },
+    arquitecta: { ropa: "#3B4B5C", mano: `<rect x="60" y="30" width="36" height="28" fill="#7CC6F2" ${T}/><path d="M68 52 V42 L78 35 L88 42 V52Z M76 52 V46 H80 V52" fill="none" stroke="#FFFFFF" stroke-width="2"/>` },
+    fotografo: { ropa: "#196B6A", mano: `<rect x="60" y="42" width="28" height="20" rx="3" fill="#3B4B5C" ${T}/><circle cx="74" cy="52" r="6" fill="#BFC5CC" ${T}/><rect x="64" y="37" width="8" height="5" fill="#3B4B5C" ${T}/>` },
+    periodista: { ropa: "#BD89C4", mano: `<rect x="62" y="36" width="9" height="12" rx="4.5" fill="#3B4B5C" ${T}/><rect x="61" y="47" width="11" height="6" fill="#F58060" ${T}/><path d="M66.5 53 V58" ${T}/><rect x="76" y="44" width="16" height="20" rx="2" fill="#FFFFFF" ${T}/><path d="M79 50 H89 M79 55 H89" ${t1}/>` },
+    programadora: { ropa: "#F58060", mano: `<path d="M58 62 H96 L92 67 H62Z" fill="#BFC5CC" ${T}/><rect x="62" y="42" width="30" height="20" rx="2" fill="#3B4B5C" ${T}/><path d="M70 48 L67 52 L70 56 M84 48 L87 52 L84 56" stroke="#7CC6F2" stroke-width="2" fill="none"/>` },
+    bibliotecario: { ropa: "#2E9E44", cara: ANTEOJOS + `<path d="M38.5 32 Q42 34 45.5 32" ${t1}/>`, mano: `<rect x="60" y="60" width="32" height="8" fill="#D62828" ${T}/><rect x="62" y="52" width="28" height="8" fill="#1F4FB4" ${T}/><rect x="60" y="44" width="30" height="8" fill="#FFD60A" ${T}/>` },
+    albanila: { ropa: "#F77F00", pantalon: "#3B4B5C", sombrero: CASCO("#FFD60A"), detras: [0, 1, 2, 3].map((k) => `<rect x="${k % 2 ? 66 : 60}" y="${88 - 9 * (k + 1)}" width="16" height="8" fill="#C1440E" ${T}/><rect x="${k % 2 ? 82 : 76}" y="${88 - 9 * (k + 1)}" width="16" height="8" fill="#C1440E" ${T}/>`).join("") },
+    cientifica: { guarda: true, ropa: "#BD89C4", cara: ANTEOJOS + `<path d="M38.5 32 Q42 34 45.5 32" ${t1}/>`, mano: `<path d="M72 34 V44 L62 62 H86 L76 44 V34Z" fill="#E7F3FB" ${T}/><path d="M65.5 56 H82.5 L86 62 H62Z" fill="#2E9E44" ${T}/>` },
+    fonoaudiologo: { ropa: "#1F4FB4", mano: `<path d="M60 22 H94 V44 H74 L68 52 V44 H60Z" fill="#FFFFFF" ${T}/><path d="M66 33 Q70 27 74 33 T82 33 T90 33" ${t1}/>` },
+  };
+  /* Deportes: persona haciendo el deporte con su elemento (5.7). Sin camisetas, escudos ni colores de clubes reales: remeras lisas. */
+  const PELOTA = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${T}/>`;
+  const RAQUETA = (c, sol = false) => linea("M64 56 L72 46", "#3B4B5C", 3) + `<ellipse cx="78" cy="38" rx="9" ry="11" transform="rotate(35 78 38)" fill="${sol ? c : "#FFFFFF"}" ${T}/>` + (sol ? `<circle cx="76" cy="36" r="1.4" fill="${INK}"/><circle cx="80" cy="40" r="1.4" fill="${INK}"/><circle cx="80" cy="34" r="1.4" fill="${INK}"/>` : `<path d="M72 34 L84 42 M74 40 L82 32 M76 44 L84 36" stroke="${c}" stroke-width="1.4"/>`);
+  const AGUA = `<path d="M4 72 Q14 66 24 72 T44 72 T64 72 T84 72 T104 72 V100 H4Z" fill="#7CC6F2" ${T}/>`;
+  const KAYAK = `<path d="M8 76 Q50 90 94 76 Q50 70 8 76Z" fill="#F77F00" ${T}/>` + linea("M18 52 L84 70", "#3B4B5C", 2.6) + `<path d="M12 50 l8 -4 l2 6Z M82 72 l8 0 l-4 6Z" fill="#FFD60A" ${T}/>`;
+  const DEP = {
+    futbol: { ropa: "#F77F00", mano: PELOTA(68, 84, 8, "#FFFFFF") + `<path d="M68 80 l3.2 2.3 l-1.2 3.8 h-4 l-1.2 -3.8Z" fill="${INK}"/>` },
+    tenis: { ropa: "#FFFFFF", mano: RAQUETA("#2E9E44") + PELOTA(90, 22, 4, "#D4E157") },
+    basquet: { ropa: "#D62828", brazoArriba: true, detras: `<rect x="70" y="6" width="26" height="18" fill="#FFFFFF" ${T}/><path d="M76 24 H90 L87 34 H79Z" fill="none" stroke="#F77F00" stroke-width="2.4"/>`, mano: PELOTA(66, 16, 7, "#F77F00") + `<path d="M59 16 H73 M66 9 V23" ${t1}/>` },
+    voley: { ropa: "#1F4FB4", brazoArriba: true, detras: `<path d="M70 30 H98 M70 38 H98 M70 46 H98 M76 30 V60 M84 30 V60 M92 30 V60" stroke="#8C8C8C" stroke-width="1.6"/><path d="M74 30 V92" stroke="${INK}" stroke-width="3"/>`, mano: PELOTA(66, 14, 7, "#FFD60A") + `<path d="M60 11 Q66 15 72 11 M61 18 Q66 14 71 19" ${t1}/>` },
+    golf: { ropa: "#2E9E44", mano: linea("M64 56 L76 86", "#BFC5CC", 2.6) + `<path d="M74 86 H84" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` + PELOTA(88, 87, 3, "#FFFFFF") + `<path d="M92 88 V64" ${T}/><path d="M92 64 L84 68 L92 72Z" fill="#D62828" ${T}/>` },
+    remo: { ropa: "#FFD60A", sinPiernas: true, detras: "", mano: linea("M60 54 L92 82", "#7A4A24", 3) + `<path d="M86 76 L96 86 L92 90 L82 80Z" fill="#7A4A24" ${T}/>` + `<path d="M6 66 H76 L70 76 H14Z" fill="#C1440E" ${T}/>` + AGUA.replace(/72/g, "80") },
+    surf: { ropa: "#E0218A", detras: `<path d="M80 10 C92 30 92 70 80 92 C68 70 68 30 80 10Z" fill="#FFD60A" ${T}/><path d="M80 14 V88" stroke="#F77F00" stroke-width="2"/>`, mano: `<path d="M4 94 Q20 82 36 94" fill="none" stroke="#7CC6F2" stroke-width="4"/>` },
+    judo: { ropa: "#1F4FB4", pantalon: "#1F4FB4", mano: `<path d="M27 56 H57" stroke="#FFFFFF" stroke-width="3.4"/><path d="M38 38 L42 48 L46 38" fill="none" stroke="#FFFFFF" stroke-width="2"/><rect x="58" y="86" width="40" height="6" fill="#2E9E44" ${T}/>` },
+    esqui: { ropa: "#D62828", pantalon: "#3B4B5C", sombrero: `<path d="M31 20 C31 8 53 8 53 20Z" fill="#1F4FB4" ${T}/><circle cx="42" cy="8" r="3" fill="#FFFFFF" ${T}/>`, detras: `<path d="M56 60 L80 24 L100 60Z" fill="#FFFFFF" ${T}/>`, mano: `<path d="M18 92 H64" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` + linea("M64 56 L70 90", "#BFC5CC", 2) },
+    patin: { ropa: "#BD89C4", mano: `<rect x="28" y="88" width="14" height="4" fill="#E0218A" ${T}/><rect x="42" y="88" width="14" height="4" fill="#E0218A" ${T}/><circle cx="31" cy="95" r="2.4" fill="#FFD60A" ${T}/><circle cx="39" cy="95" r="2.4" fill="#FFD60A" ${T}/><circle cx="46" cy="95" r="2.4" fill="#FFD60A" ${T}/><circle cx="54" cy="95" r="2.4" fill="#FFD60A" ${T}/>` },
+    natacion: { ropa: "#F77F00", sinPiernas: true, brazoArriba: true, cara: `<path d="M34 26 H50" stroke="${INK}" stroke-width="2"/><circle cx="38" cy="26" r="3" fill="#7CC6F2" ${T}/><circle cx="46" cy="26" r="3" fill="#7CC6F2" ${T}/>`, mano: AGUA.replace(/72/g, "52") },
+    ciclismo: { ropa: "#FFD60A", sombrero: `<path d="M30 20 C30 8 54 8 54 20Z" fill="#D62828" ${T}/>`, mano: `<circle cx="22" cy="80" r="12" fill="none" ${T}/><circle cx="74" cy="80" r="12" fill="none" ${T}/><path d="M22 80 L40 64 L66 64 L74 80 M40 64 L48 80 L66 64 M48 80 L22 80 M62 58 L66 64" fill="none" stroke="#1F4FB4" stroke-width="3"/>` },
+    hockey: { ropa: "#196B6A", mano: linea("M64 56 L74 86 Q76 92 84 88", "#F77F00", 3) + PELOTA(90, 88, 3.5, "#FFFFFF") },
+    rugby: { ropa: "#196B6A", mano: `<ellipse cx="74" cy="52" rx="11" ry="7" transform="rotate(-25 74 52)" fill="#A8714A" ${T}/><path d="M70 50 L78 54" ${t1}/>` },
+    karate: { ropa: "#FFFFFF", pantalon: "#FFFFFF", brazoArriba: true, mano: `<path d="M27 56 H57" stroke="${INK}" stroke-width="3.4"/><path d="M56 56 L62 64" stroke="${INK}" stroke-width="3"/>` },
+    padel: { ropa: "#F58060", mano: RAQUETA("#1F4FB4", true) + PELOTA(90, 22, 4, "#D4E157") + `<rect x="58" y="70" width="40" height="22" fill="none" stroke="#7CC6F2" stroke-width="2"/>` },
+    handball: { ropa: "#7B3FA0", brazoArriba: true, detras: `<path d="M64 92 V50 H98" fill="none" stroke="#D62828" stroke-width="3"/><path d="M70 50 V92 M78 50 V92 M86 50 V92 M94 50 V92 M64 60 H98 M64 70 H98 M64 80 H98" stroke="#BFC5CC" stroke-width="1.2"/>`, mano: PELOTA(66, 16, 6, "#FFFFFF") + `<path d="M61 14 Q66 18 71 14" ${t1}/>` },
+    gimnasia: { ropa: "#E0218A", brazoArriba: true, mano: `<path d="M65 24 C80 10 90 30 76 38 C64 46 80 60 94 52" fill="none" stroke="#FFD60A" stroke-width="3.4"/>` },
+    danza: { ropa: "#196B6A", brazoArriba: true, mano: `<path d="M78 46 V36 L88 34 V44" ${T} fill="none"/><circle cx="76" cy="47" r="2.5" fill="${INK}"/><circle cx="86" cy="45" r="2.5" fill="${INK}"/><path d="M72 66 V58" ${T}/><circle cx="70" cy="67" r="2.5" fill="${INK}"/>` },
+    escalada: { ropa: "#F77F00", brazoArriba: true, sombrero: `<path d="M30 20 C30 8 54 8 54 20Z" fill="#FFD60A" ${T}/>`, detras: `<rect x="60" y="4" width="38" height="92" fill="#E8D8B8" ${T}/><circle cx="70" cy="16" r="3" fill="#D62828" ${T}/><circle cx="86" cy="30" r="3" fill="#1F4FB4" ${T}/><circle cx="74" cy="50" r="3" fill="#2E9E44" ${T}/><circle cx="90" cy="66" r="3" fill="#E0218A" ${T}/><path d="M66 4 V96" stroke="#D62828" stroke-width="1.6"/>` },
+    atletismo: { ropa: "#FFD60A", mano: `<rect x="35" y="47" width="14" height="10" fill="#FFFFFF" ${T}/><path d="M0 94 H100 M0 86 H100" stroke="#C1440E" stroke-width="2"/><path d="M76 30 V86" ${T}/><path d="M60 50 H96" stroke="#FFFFFF" stroke-width="3"/><path d="M60 50 H96" stroke="${INK}" stroke-width="1" stroke-dasharray="3 3"/>` },
+    ajedrez: { ropa: "#196B6A", mano: `<path d="M56 70 H98 V76 H56Z" fill="#7A4A24" ${T}/>` + [0, 1, 2, 3].map((k) => `<rect x="${60 + 9 * k}" y="62" width="9" height="8" fill="${k % 2 ? INK : "#FFFFFF"}" stroke="${INK}" stroke-width="1"/>`).join("") + `<path d="M66 62 V54 C62 54 62 48 66 46 C70 48 70 54 66 54" fill="#FFFFFF" ${T}/><path d="M86 62 V52 C82 50 84 44 88 44 L90 52 V62Z" fill="${INK}" ${T}/>` },
+    "basquet-en-silla-de-ruedas": { ropa: "#D62828", brazoArriba: true, silla: true, detras: `<rect x="70" y="6" width="26" height="18" fill="#FFFFFF" ${T}/><path d="M76 24 H90 L87 34 H79Z" fill="none" stroke="#F77F00" stroke-width="2.4"/>`, mano: PELOTA(66, 16, 7, "#F77F00") + `<path d="M59 16 H73 M66 9 V23" ${t1}/>` },
+    goalball: { ropa: "#196B6A", cara: `<rect x="32" y="23" width="20" height="7" rx="3" fill="${INK}"/><path d="M38.5 32 Q42 35 45.5 32" ${t1}/>`, mano: PELOTA(76, 80, 10, "#1F4FB4") + `<circle cx="72" cy="76" r="2" fill="${INK}"/><circle cx="80" cy="78" r="2" fill="${INK}"/><circle cx="75" cy="85" r="2" fill="${INK}"/>` },
+    canotaje: { ropa: "#FFD60A", sinPiernas: true, mano: KAYAK + AGUA.replace(/72/g, "84") },
+    paracanotaje: { ropa: "#E0218A", sinPiernas: true, mano: KAYAK + AGUA.replace(/72/g, "84") + `<g transform="translate(66 6) scale(.32)"><circle cx="40" cy="60" r="26" fill="#FFFFFF" ${T}/><path d="M30 10 V40 H70 V70" fill="none" ${T}/></g>` },
+    softbol: { ropa: "#1F4FB4", mano: linea("M64 56 L88 26", "#E3A866", 4) + PELOTA(88, 60, 5, "#FFD60A") + `<path d="M84 58 Q88 61 92 58" ${t1}/>` },
+    triatlon: { ropa: "#F77F00", mano: `<rect x="35" y="47" width="14" height="10" fill="#FFFFFF" ${T}/><path d="M72 14 C66 24 66 30 72 30 C78 30 78 24 72 14Z" fill="#7CC6F2" ${T}/><circle cx="68" cy="48" r="5" fill="none" ${T}/><circle cx="84" cy="48" r="5" fill="none" ${T}/><path d="M68 48 L74 40 H82 L84 48 M74 40 L76 48" fill="none" stroke="#1F4FB4" stroke-width="2"/><path d="M64 76 H86 C90 76 92 80 90 82 H64Z" fill="#D62828" ${T}/>` },
+    badminton: { ropa: "#2E9E44", mano: linea("M64 56 L74 42", "#3B4B5C", 2) + `<ellipse cx="80" cy="34" rx="7" ry="9" transform="rotate(35 80 34)" fill="#FFFFFF" ${T}/><path d="M90 14 L86 22 L94 22Z" fill="#FFFFFF" ${T}/><circle cx="90" cy="24" r="2.5" fill="#F58060" ${T}/>` },
+  };
+  /* Animales (5.8): anatomía real reconocible, caricatura suave, sin presas ni dientes amenazantes. Cada silueta distinta. */
+  const A = {
+    gato: `<path d="M30 90 C24 60 36 46 50 46 C64 46 74 60 70 90Z" fill="#F2A65A" ${T}/><path d="M70 84 C88 84 92 66 84 60" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M70 84 C88 84 92 66 84 60" fill="none" stroke="#F2A65A" stroke-width="4" stroke-linecap="round"/><path d="M32 30 L30 8 L44 20 L56 20 L70 8 L68 30 C68 46 32 46 32 30Z" fill="#F2A65A" ${T}/>${ojo(42, 30)}${ojo(58, 30)}<path d="M48 36 H52 L50 38Z" fill="#F58060"/><path d="M36 37 H24 M36 40 H26 M64 37 H76 M64 40 H74" ${t1}/>`,
+    perro: `<ellipse cx="54" cy="70" rx="28" ry="16" fill="#C68642" ${T}/><rect x="34" y="78" width="8" height="14" fill="#C68642" ${T}/><rect x="66" y="78" width="8" height="14" fill="#C68642" ${T}/><path d="M80 62 L92 50" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="44" r="16" fill="#C68642" ${T}/><path d="M20 36 C12 44 14 56 22 52Z M46 34 C52 42 52 52 46 50Z" fill="#7A4A24" ${T}/><ellipse cx="26" cy="52" rx="6" ry="5" fill="#E8D8B8" ${T}/>${ojo(30, 42)}${ojo(40, 42)}<circle cx="24" cy="50" r="2.4" fill="${INK}"/>`,
+    vaca: `<rect x="22" y="44" width="58" height="32" rx="14" fill="#FFFFFF" ${T}/><path d="M40 48 C46 50 48 60 40 62 C34 60 34 50 40 48Z M64 58 C70 56 74 66 66 70 C60 68 60 60 64 58Z" fill="${INK}"/><rect x="28" y="72" width="8" height="18" fill="#FFFFFF" ${T}/><rect x="66" y="72" width="8" height="18" fill="#FFFFFF" ${T}/><path d="M80 50 C88 56 88 66 86 70" ${t1}/><path d="M10 26 L14 18 M30 26 L26 18" ${T}/><rect x="8" y="24" width="24" height="26" rx="10" fill="#FFFFFF" ${T}/><ellipse cx="20" cy="48" rx="11" ry="7" fill="#F7A1C4" ${T}/>${ojo(15, 34)}${ojo(25, 34)}<circle cx="16" cy="48" r="1.6" fill="${INK}"/><circle cx="24" cy="48" r="1.6" fill="${INK}"/>`,
+    pato: `<path d="M24 60 C24 46 40 44 52 52 C62 44 86 50 84 66 C82 82 30 86 24 60Z" fill="#FFD60A" ${T}/><path d="M52 62 C60 58 72 60 74 66 C66 70 56 68 52 62Z" fill="#F2C200" ${T}/><circle cx="30" cy="34" r="14" fill="#FFD60A" ${T}/><path d="M14 36 L4 40 L14 44Z" fill="#F77F00" ${T}/>${ojo(26, 31)}<path d="M40 84 L36 92 H46Z M58 84 L56 92 H66Z" fill="#F77F00" ${T}/>`,
+    oso: `<ellipse cx="50" cy="68" rx="28" ry="24" fill="#7A4A24" ${T}/><ellipse cx="50" cy="72" rx="14" ry="12" fill="#C68642" ${T}/><circle cx="32" cy="18" r="7" fill="#7A4A24" ${T}/><circle cx="68" cy="18" r="7" fill="#7A4A24" ${T}/><circle cx="50" cy="34" r="20" fill="#7A4A24" ${T}/><ellipse cx="50" cy="42" rx="8" ry="6" fill="#C68642" ${T}/><circle cx="50" cy="40" r="2.4" fill="${INK}"/>${ojo(42, 30)}${ojo(58, 30)}`,
+    pez: `<path d="M14 50 C30 26 66 26 76 50 C66 74 30 74 14 50Z" fill="#F77F00" ${T}/><path d="M76 50 L94 34 V66Z" fill="#F77F00" ${T}/><path d="M40 34 C46 26 56 28 58 34" fill="#FFD60A" ${T}/><path d="M50 38 C54 44 54 56 50 62" ${t1}/>${ojo(28, 46, 3)}`,
+    loro: `<path d="M56 86 L66 100 M62 84 L76 98" stroke="#1F4FB4" stroke-width="6" stroke-linecap="round"/><ellipse cx="54" cy="58" rx="18" ry="26" fill="#2E9E44" ${T}/><path d="M60 52 C70 58 70 74 60 82 C56 72 56 62 60 52Z" fill="#1F4FB4" ${T}/><circle cx="46" cy="28" r="15" fill="#D62828" ${T}/><path d="M32 26 C24 28 26 40 34 40 C34 34 34 30 32 26Z" fill="#FFD60A" ${T}/>${ojo(46, 24, 2.4)}<path d="M40 90 H60" stroke="#7A4A24" stroke-width="4"/>`,
+    rana: `<ellipse cx="50" cy="64" rx="34" ry="22" fill="#2E9E44" ${T}/><circle cx="34" cy="40" r="10" fill="#2E9E44" ${T}/><circle cx="66" cy="40" r="10" fill="#2E9E44" ${T}/><circle cx="34" cy="40" r="5" fill="#FFFFFF" ${T}/><circle cx="66" cy="40" r="5" fill="#FFFFFF" ${T}/>${ojo(34, 40, 2.4)}${ojo(66, 40, 2.4)}<path d="M34 66 Q50 76 66 66" ${t1}/><path d="M16 80 C6 84 10 92 26 88 M84 80 C94 84 90 92 74 88" fill="#2E9E44" ${T}/>`,
+    foca: `<path d="M10 82 C14 60 34 46 50 40 C52 24 74 20 78 36 C82 50 70 56 66 70 C62 84 40 90 10 82Z" fill="#8C8C8C" ${T}/><path d="M20 86 L6 94 L16 76" fill="#8C8C8C" ${T}/><path d="M46 70 C40 80 52 86 56 80Z" fill="#6E6E6E" ${T}/>${ojo(66, 32, 2.4)}<circle cx="78" cy="38" r="2" fill="${INK}"/><path d="M74 42 H90 M74 44 L88 48" ${t1}/>`,
+    mono: `<path d="M70 84 C92 84 92 56 80 58 C74 60 80 70 84 66" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M70 84 C92 84 92 56 80 58" fill="none" stroke="#7A4A24" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="50" cy="70" rx="20" ry="22" fill="#7A4A24" ${T}/><ellipse cx="50" cy="74" rx="11" ry="13" fill="#E8C49A" ${T}/><circle cx="26" cy="34" r="9" fill="#E8C49A" ${T}/><circle cx="74" cy="34" r="9" fill="#E8C49A" ${T}/><circle cx="50" cy="34" r="20" fill="#7A4A24" ${T}/><path d="M36 36 C36 24 64 24 64 36 C64 48 36 48 36 36Z" fill="#E8C49A" ${T}/>${ojo(44, 32)}${ojo(56, 32)}<path d="M44 42 Q50 46 56 42" ${t1}/>`,
+    caballo: `<ellipse cx="46" cy="58" rx="28" ry="15" fill="#A8714A" ${T}/><rect x="24" y="66" width="7" height="24" fill="#A8714A" ${T}/><rect x="60" y="66" width="7" height="24" fill="#A8714A" ${T}/><path d="M18 52 C8 58 8 76 12 82" fill="none" stroke="#3B2A1E" stroke-width="5" stroke-linecap="round"/><path d="M64 50 L76 24 C80 18 92 22 94 32 L96 40 C94 44 86 42 84 38 L74 56Z" fill="#A8714A" ${T}/><path d="M64 50 L74 24 L80 20 L70 48Z" fill="#3B2A1E"/>${ojo(84, 28)}<path d="M80 18 L82 10 L86 18" fill="#A8714A" ${T}/>`,
+    conejo: `<ellipse cx="54" cy="72" rx="24" ry="18" fill="#D9D9D9" ${T}/><circle cx="80" cy="72" r="6" fill="#FFFFFF" ${T}/><ellipse cx="36" cy="10" rx="5" ry="16" transform="rotate(-10 36 26)" fill="#D9D9D9" ${T}/><ellipse cx="48" cy="10" rx="5" ry="16" transform="rotate(10 48 26)" fill="#D9D9D9" ${T}/><circle cx="40" cy="46" r="15" fill="#D9D9D9" ${T}/>${ojo(35, 44)}${ojo(46, 44)}<path d="M39 50 L41 52 L43 50" ${t1}/><ellipse cx="44" cy="88" rx="8" ry="4" fill="#D9D9D9" ${T}/>`,
+    gallina: `<path d="M22 56 C22 34 52 36 58 52 C70 40 86 46 82 62 C78 84 26 88 22 56Z" fill="#FFFFFF" ${T}/><path d="M72 46 L86 34 L84 52Z" fill="#FFFFFF" ${T}/><path d="M30 22 C30 16 36 16 36 20 C38 14 44 16 42 22Z" fill="#D62828" ${T}/><circle cx="36" cy="34" r="11" fill="#FFFFFF" ${T}/><path d="M26 34 L18 37 L26 40Z" fill="#FFB82E" ${T}/><path d="M28 42 C26 48 32 48 31 43Z" fill="#D62828" ${T}/>${ojo(34, 32)}<path d="M44 82 V92 M56 82 V92" stroke="#FFB82E" stroke-width="3"/>`,
+    oveja: `${[[34, 56], [50, 50], [66, 56], [40, 70], [58, 72], [74, 66], [28, 66]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="#FFFFFF" ${T}/>`).join("")}<path d="M34 74 V92 M62 76 V92" stroke="${INK}" stroke-width="5"/><ellipse cx="20" cy="50" rx="10" ry="13" fill="#3B3B3B" ${T}/><circle cx="17" cy="48" r="2" fill="#FFFFFF"/><circle cx="24" cy="48" r="2" fill="#FFFFFF"/>`,
+    chancho: `<ellipse cx="52" cy="62" rx="32" ry="22" fill="#F7A1C4" ${T}/><rect x="30" y="76" width="8" height="14" fill="#F7A1C4" ${T}/><rect x="64" y="76" width="8" height="14" fill="#F7A1C4" ${T}/><path d="M84 56 C92 52 90 64 96 58" ${T} fill="none"/><path d="M22 40 L26 30 L34 40Z" fill="#F7A1C4" ${T}/><ellipse cx="20" cy="58" rx="9" ry="7" fill="#F48FB1" ${T}/><circle cx="17" cy="58" r="1.6" fill="${INK}"/><circle cx="23" cy="58" r="1.6" fill="${INK}"/>${ojo(30, 48)}`,
+    tortuga: `<path d="M18 72 C18 42 82 42 82 72Z" fill="#2E9E44" ${T}/><path d="M34 52 L42 62 L58 62 L66 52 M42 62 L38 72 M58 62 L62 72 M50 46 V62" ${t1}/><path d="M14 72 H86" stroke="#9CCC65" stroke-width="5"/><circle cx="90" cy="62" r="8" fill="#9CCC65" ${T}/>${ojo(92, 60)}<ellipse cx="28" cy="80" rx="6" ry="5" fill="#9CCC65" ${T}/><ellipse cx="72" cy="80" rx="6" ry="5" fill="#9CCC65" ${T}/>`,
+    leon: `<ellipse cx="62" cy="68" rx="26" ry="16" fill="#E8B04A" ${T}/><rect x="44" y="76" width="8" height="14" fill="#E8B04A" ${T}/><rect x="74" y="76" width="8" height="14" fill="#E8B04A" ${T}/><path d="M88 64 C96 60 94 48 98 46" ${T} fill="none"/><circle cx="32" cy="44" r="24" fill="#A0521D" ${T}/><circle cx="32" cy="44" r="15" fill="#E8B04A" ${T}/>${ojo(27, 41)}${ojo(37, 41)}<path d="M30 48 H34 L32 50Z" fill="${INK}"/><path d="M28 53 Q32 56 36 53" ${t1}/>`,
+    jirafa: `<ellipse cx="62" cy="66" rx="22" ry="12" fill="#FFC44D" ${T}/><rect x="46" y="72" width="6" height="22" fill="#FFC44D" ${T}/><rect x="72" y="72" width="6" height="22" fill="#FFC44D" ${T}/><path d="M44 62 L32 20 L42 18 L54 60Z" fill="#FFC44D" ${T}/><ellipse cx="34" cy="16" rx="12" ry="8" fill="#FFC44D" ${T}/><path d="M32 8 V2 M40 8 V2" ${T}/>${ojo(32, 14)}${[[60, 62], [72, 66], [52, 68], [42, 40], [38, 28], [66, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#A0521D"/>`).join("")}`,
+    elefante: `<ellipse cx="58" cy="62" rx="30" ry="22" fill="#9AA5B1" ${T}/><rect x="38" y="74" width="10" height="18" fill="#9AA5B1" ${T}/><rect x="70" y="74" width="10" height="18" fill="#9AA5B1" ${T}/><path d="M24 50 C18 60 16 74 22 88" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M24 50 C18 60 16 74 22 88" fill="none" stroke="#9AA5B1" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="44" r="16" fill="#9AA5B1" ${T}/><path d="M38 32 C56 26 60 54 40 56Z" fill="#B6C0CA" ${T}/>${ojo(26, 40)}`,
+    caracol: `<path d="M8 86 C30 82 70 82 90 86 C92 74 84 76 80 78" fill="#E8C49A" ${T}/><circle cx="50" cy="56" r="26" fill="#C99528" ${T}/><path d="M50 56 C50 50 58 50 58 56 C58 64 44 66 42 56 C40 44 58 40 64 52 C70 66 52 76 40 70" fill="none" stroke="${INK}" stroke-width="2"/><path d="M84 76 L80 60 M90 78 L92 62" ${T}/><circle cx="80" cy="60" r="2.4" fill="${INK}"/><circle cx="92" cy="62" r="2.4" fill="${INK}"/>`,
+    yaguarete: `<ellipse cx="56" cy="62" rx="30" ry="15" fill="#F2B84B" ${T}/><rect x="34" y="70" width="8" height="20" fill="#F2B84B" ${T}/><rect x="70" y="70" width="8" height="20" fill="#F2B84B" ${T}/><path d="M86 58 C96 62 94 78 98 80" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M86 58 C96 62 94 78 98 80" fill="none" stroke="#F2B84B" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="48" r="15" fill="#F2B84B" ${T}/><circle cx="14" cy="36" r="4" fill="#F2B84B" ${T}/><circle cx="32" cy="34" r="4" fill="#F2B84B" ${T}/>${ojo(20, 46)}${ojo(29, 46)}<path d="M22 53 H27 L24.5 55Z" fill="${INK}"/>${[[44, 56], [58, 54], [70, 60], [50, 66], [64, 68], [78, 56]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.2" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="1.3" fill="${INK}"/>`).join("")}`,
+    carpincho: `<path d="M20 60 C20 40 74 38 82 54 C86 64 82 80 70 82 H30 C22 80 20 70 20 60Z" fill="#A0703E" ${T}/><path d="M70 42 C80 36 94 42 94 54 C94 62 86 64 78 62Z" fill="#A0703E" ${T}/><circle cx="74" cy="38" r="3.4" fill="#A0703E" ${T}/>${ojo(84, 48, 2.2)}<path d="M90 56 H94" ${t1}/><rect x="30" y="78" width="8" height="12" fill="#A0703E" ${T}/><rect x="62" y="78" width="8" height="12" fill="#A0703E" ${T}/>`,
+    nandu: `<ellipse cx="56" cy="52" rx="24" ry="18" fill="#9E9384" ${T}/><path d="M40 46 C34 30 34 16 40 10" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M40 46 C34 30 34 16 40 10" fill="none" stroke="#9E9384" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="10" r="6" fill="#9E9384" ${T}/><path d="M47 9 L54 11 L47 13Z" fill="#E8C49A" ${T}/>${ojo(42, 8, 1.6)}<path d="M50 68 L46 94 M62 68 L66 94" stroke="#E8C49A" stroke-width="3.4"/><path d="M42 94 H50 M62 94 H70" stroke="${INK}" stroke-width="2.4"/>`,
+    condor: `<path d="M50 44 L4 30 C8 44 20 52 38 56Z M50 44 L96 30 C92 44 80 52 62 56Z" fill="#2B2B2B" ${T}/><path d="M24 40 L40 48 M76 40 L60 48" stroke="#FFFFFF" stroke-width="2"/><ellipse cx="50" cy="62" rx="14" ry="22" fill="#2B2B2B" ${T}/><path d="M38 44 C42 50 58 50 62 44 C58 40 42 40 38 44Z" fill="#FFFFFF" ${T}/><circle cx="50" cy="34" r="8" fill="#C7A9A0" ${T}/><path d="M50 36 L50 44 L54 40Z" fill="#E8C49A" ${T}/>${ojo(47, 32, 1.4)}${ojo(53, 32, 1.4)}`,
+    guanaco: `<ellipse cx="54" cy="62" rx="26" ry="13" fill="#C68642" ${T}/><path d="M34 68 C42 74 66 74 74 68" fill="#F3E3C8" stroke="none"/><rect x="34" y="68" width="6" height="24" fill="#C68642" ${T}/><rect x="68" y="68" width="6" height="24" fill="#C68642" ${T}/><path d="M32 58 L26 22 L36 20 L42 56Z" fill="#C68642" ${T}/><path d="M18 22 C18 14 34 12 38 20 L38 26 C32 30 20 30 18 22Z" fill="#8D8D8D" ${T}/><path d="M30 14 L32 6 L36 14" fill="#C68642" ${T}/>${ojo(30, 20)}<path d="M80 56 C86 54 86 62 82 64" fill="#C68642" ${T}/>`,
+    pinguino: `<ellipse cx="50" cy="58" rx="22" ry="32" fill="#1B1B1B" ${T}/><ellipse cx="50" cy="64" rx="14" ry="24" fill="#FFFFFF" ${T}/><circle cx="50" cy="30" r="14" fill="#1B1B1B" ${T}/><circle cx="45" cy="30" r="4" fill="#FFFFFF"/><circle cx="55" cy="30" r="4" fill="#FFFFFF"/>${ojo(45, 30, 2)}${ojo(55, 30, 2)}<path d="M46 36 L54 36 L50 42Z" fill="#F77F00" ${T}/><path d="M28 50 L18 72 L30 66Z M72 50 L82 72 L70 66Z" fill="#1B1B1B" ${T}/><ellipse cx="42" cy="91" rx="7" ry="3" fill="#F77F00" ${T}/><ellipse cx="58" cy="91" rx="7" ry="3" fill="#F77F00" ${T}/>`,
+    hornero: `<path d="M44 92 C40 64 56 50 74 52 C90 54 96 70 94 92Z" fill="#C1440E" ${T}/><ellipse cx="76" cy="76" rx="7" ry="9" fill="${INK}"/><path d="M8 50 C10 36 28 32 36 42 L50 56 L36 58 C26 62 10 60 8 50Z" fill="#B07A4A" ${T}/><circle cx="18" cy="40" r="9" fill="#B07A4A" ${T}/><path d="M10 40 L2 42 L10 44Z" fill="#7A4A24" ${T}/>${ojo(16, 38, 1.6)}<path d="M20 62 V74 M28 62 V74" stroke="${INK}" stroke-width="2"/><path d="M12 74 H40" stroke="#7A4A24" stroke-width="4"/>`,
+    tigre: `<ellipse cx="56" cy="62" rx="30" ry="15" fill="#F77F00" ${T}/><rect x="34" y="70" width="8" height="20" fill="#F77F00" ${T}/><rect x="70" y="70" width="8" height="20" fill="#F77F00" ${T}/><path d="M86 58 C96 62 94 78 98 80" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M86 58 C96 62 94 78 98 80" fill="none" stroke="#F77F00" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="48" r="15" fill="#F77F00" ${T}/><circle cx="14" cy="36" r="4" fill="#F77F00" ${T}/><circle cx="32" cy="34" r="4" fill="#F77F00" ${T}/>${ojo(20, 46)}${ojo(29, 46)}<path d="M22 53 H27 L24.5 55Z" fill="${INK}"/><path d="M42 48 L46 60 M52 47 L55 62 M62 47 L64 62 M72 48 L72 62 M80 52 L78 64 M16 40 L20 44 M33 40 L29 44" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+    llama: `<path d="M30 70 C30 54 76 52 80 66 C82 76 76 80 70 80 H38 C32 80 30 76 30 70Z" fill="#F3E3C8" ${T}/><rect x="36" y="76" width="7" height="16" fill="#F3E3C8" ${T}/><rect x="66" y="76" width="7" height="16" fill="#F3E3C8" ${T}/><path d="M34 64 L28 22 L40 20 L44 60Z" fill="#F3E3C8" ${T}/><path d="M20 24 C20 14 38 12 40 22 L40 28 C34 32 22 32 20 24Z" fill="#F3E3C8" ${T}/><path d="M26 16 C24 8 26 4 28 4 C30 8 30 12 30 16 M34 16 C34 8 36 4 38 4 C40 8 38 12 37 16" fill="#F3E3C8" ${T}/>${ojo(30, 22)}<path d="M30 40 H42 M31 48 H43" stroke="#E0218A" stroke-width="3"/>`,
+    tucan: `<path d="M40 92 L46 80 M54 92 L56 80" stroke="#3B4B5C" stroke-width="3"/><ellipse cx="50" cy="58" rx="18" ry="26" fill="#1B1B1B" ${T}/><ellipse cx="44" cy="46" rx="10" ry="12" fill="#FFFFFF" ${T}/><circle cx="46" cy="32" r="12" fill="#1B1B1B" ${T}/><circle cx="42" cy="30" r="4" fill="#7CC6F2"/>${ojo(42, 30, 1.8)}<path d="M52 26 C70 18 94 24 96 34 C86 40 64 40 54 38Z" fill="#F77F00" ${T}/><path d="M92 30 C94 34 92 36 90 36" fill="#1B1B1B"/>`,
+  };
+  /* Comidas (5.6): sin rótulos de comida buena o mala, sin envases comerciales. */
+  const C = {
+    pan: `<path d="M10 64 C10 38 90 38 90 64 C90 76 10 76 10 64Z" fill="#E3A866" ${T}/><path d="M30 50 L36 58 M48 47 L54 56 M66 49 L72 58" ${t1}/>`,
+    sopa: `<path d="M10 52 H90 C88 78 72 88 50 88 C28 88 12 78 10 52Z" fill="#FFFFFF" ${T}/><ellipse cx="50" cy="52" rx="40" ry="8" fill="#F2B84B" ${T}/><circle cx="38" cy="52" r="3" fill="#F77F00"/><circle cx="58" cy="51" r="3" fill="#2E9E44"/><path d="M36 38 C32 30 40 28 36 20 M52 36 C48 28 56 26 52 18 M68 38 C64 30 72 28 68 20" ${t1}/>`,
+    torta: `<rect x="16" y="46" width="68" height="40" rx="6" fill="#F7A1C4" ${T}/><path d="M16 62 H84" stroke="#FFFFFF" stroke-width="5"/><path d="M16 50 C22 58 28 58 34 50 C40 58 46 58 52 50 C58 58 64 58 70 50 C76 58 82 58 84 50 V46 H16Z" fill="#FFFFFF" ${T}/><rect x="47" y="26" width="6" height="20" fill="#7CC6F2" ${T}/><path d="M50 14 C46 20 46 24 50 26 C54 24 54 20 50 14Z" fill="#FFB82E" ${T}/>`,
+    flan: `<path d="M24 82 L32 40 H68 L76 82Z" fill="#FFD27A" ${T}/><path d="M32 40 H68 L66 50 C58 54 42 54 34 50Z" fill="#A0521D" ${T}/><ellipse cx="50" cy="84" rx="34" ry="6" fill="#FFFFFF" ${T}/>`,
+    queso: `<path d="M10 70 L80 40 L90 60 V80 H10Z" fill="#FFD60A" ${T}/><path d="M10 70 H90" ${t1}/><circle cx="30" cy="76" r="3" fill="#E0B400"/><circle cx="60" cy="58" r="4" fill="#E0B400"/><circle cx="72" cy="74" r="3" fill="#E0B400"/>`,
+    huevo: `<ellipse cx="50" cy="54" rx="24" ry="32" fill="#FFF6E5" ${T}/>`,
+    papa: `<path d="M18 54 C14 34 46 30 62 36 C82 40 90 58 80 72 C70 84 26 84 18 54Z" fill="#D9A86C" ${T}/><circle cx="38" cy="50" r="2" fill="${INK}"/><circle cx="62" cy="64" r="2" fill="${INK}"/><circle cx="50" cy="44" r="1.6" fill="${INK}"/>`,
+    pera: `<path d="M50 20 C40 20 40 42 32 54 C20 72 30 92 50 92 C70 92 80 72 68 54 C60 42 60 20 50 20Z" fill="#B5D334" ${T}/><path d="M50 20 V10" ${T}/><path d="M52 14 C60 6 68 10 66 16 C60 18 56 18 52 14Z" fill="#2E9E44" ${T}/>`,
+    uva: [[50, 32], [38, 44], [62, 44], [44, 58], [56, 58], [50, 72], [32, 30], [68, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#7B3FA0" ${T}/>`).join("") + `<path d="M50 22 V8" stroke="#7A4A24" stroke-width="3"/>`,
+    leche: `<path d="M30 16 H70 L64 90 H36Z" fill="#E7F3FB" ${T}/><path d="M32 30 H68 L64 90 H36Z" fill="#FFFFFF" ${T}/>`,
+    banana: `<path d="M14 30 C22 80 72 88 90 60 C72 70 34 64 24 26Z" fill="#FFD60A" ${T}/><path d="M14 30 L20 22 L26 26" fill="#7A4A24" ${T}/>`,
+    tomate: `<circle cx="50" cy="56" r="32" fill="#D62828" ${T}/><path d="M50 26 L42 18 L48 28 L36 28 L50 32 L64 28 L52 28 L58 18Z" fill="#2E9E44" ${T}/>`,
+    pizza: `<circle cx="50" cy="50" r="38" fill="#E3A866" ${T}/><circle cx="50" cy="50" r="31" fill="#F2C94C" ${T}/>${[[38, 36], [62, 40], [44, 62], [64, 62], [50, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#D62828" ${T}/>`).join("")}<path d="M50 12 V88 M12 50 H88" ${t1}/>`,
+    fideos: `<ellipse cx="50" cy="66" rx="40" ry="18" fill="#FFFFFF" ${T}/><path d="M22 62 C30 40 40 70 50 46 C60 70 70 40 78 62 C70 78 30 78 22 62Z" fill="#FFD27A" ${T}/><path d="M30 60 C36 50 44 68 50 54 C56 68 64 50 70 60" ${t1}/><circle cx="50" cy="50" r="6" fill="#D62828" ${T}/>`,
+    arroz: `<path d="M10 52 H90 C88 78 72 88 50 88 C28 88 12 78 10 52Z" fill="#7CC6F2" ${T}/><path d="M14 52 C20 28 80 28 86 52Z" fill="#FFFFFF" ${T}/>${[[30, 44], [40, 38], [50, 42], [60, 36], [70, 44], [46, 48], [58, 47]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#E8D8B8" stroke="${INK}" stroke-width=".8"/>`).join("")}`,
+    manzana: `<path d="M50 30 C30 18 12 36 18 60 C24 84 42 90 50 82 C58 90 76 84 82 60 C88 36 70 18 50 30Z" fill="#D62828" ${T}/><path d="M50 30 C50 20 54 14 58 10" ${T} fill="none"/><path d="M54 18 C64 10 72 14 70 20 C62 24 56 22 54 18Z" fill="#2E9E44" ${T}/>`,
+    choclo: `<path d="M38 12 C26 40 30 76 50 92 C70 76 74 40 62 12Z" fill="#FFD60A" ${T}/><path d="M42 26 H58 M40 40 H60 M40 54 H60 M44 68 H56 M50 14 V86" stroke="#C99528" stroke-width="2"/><path d="M50 92 C28 74 20 52 26 30 C32 52 40 70 50 92Z M50 92 C72 74 80 52 74 30 C68 52 60 70 50 92Z" fill="#7CC26A" ${T}/>`,
+    zapallo: `<ellipse cx="50" cy="60" rx="40" ry="28" fill="#F77F00" ${T}/><path d="M50 32 V88 M30 36 C24 52 24 72 30 84 M70 36 C76 52 76 72 70 84" stroke="${INK}" stroke-width="2" fill="none"/><rect x="46" y="20" width="8" height="13" fill="#2E9E44" ${T}/>`,
+    galletita: `<circle cx="50" cy="52" r="34" fill="#D9A86C" ${T}/>${[[38, 40], [60, 38], [50, 56], [36, 64], [64, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#5C3A21"/>`).join("")}`,
+    naranja: `<circle cx="50" cy="56" r="32" fill="#F77F00" ${T}/>${[[40, 48], [58, 44], [52, 66], [66, 60], [36, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#C1440E"/>`).join("")}<path d="M50 24 C56 14 66 14 68 20 C62 26 56 26 50 24Z" fill="#2E9E44" ${T}/>`,
+    empanada: `<path d="M10 70 C10 34 90 34 90 70Z" fill="#E3A866" ${T}/><path d="M10 70 Q18 62 26 70 Q34 62 42 70 Q50 62 58 70 Q66 62 74 70 Q82 62 90 70" fill="none" stroke="${INK}" stroke-width="2.4"/>`,
+    milanesa: `<ellipse cx="46" cy="58" rx="38" ry="24" fill="#C98B3A" ${T}/>${[[30, 50], [44, 46], [58, 52], [38, 64], [56, 66], [66, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#8D5524"/>`).join("")}<path d="M70 40 A14 14 0 0 1 94 52 Z" fill="#FFEE58" ${T}/>`,
+    medialuna: `<path d="M12 64 C14 30 86 30 88 64 C80 50 66 46 50 46 C34 46 20 50 12 64Z" fill="#E3A866" ${T}/><path d="M30 42 L34 52 M50 38 V48 M70 42 L66 52" ${t1}/>`,
+    alfajor: `<ellipse cx="50" cy="64" rx="36" ry="12" fill="#5C3A21" ${T}/><rect x="14" y="48" width="72" height="16" fill="#5C3A21" stroke="none"/><path d="M14 48 V64 M86 48 V64" ${T}/><rect x="16" y="52" width="68" height="6" fill="#C98B3A"/><ellipse cx="50" cy="48" rx="36" ry="12" fill="#6D4428" ${T}/>`,
+    locro: `<path d="M10 50 H90 C88 78 72 88 50 88 C28 88 12 78 10 50Z" fill="#7A4A24" ${T}/><ellipse cx="50" cy="50" rx="40" ry="9" fill="#F2B84B" ${T}/>${[[34, 50], [48, 48], [62, 52], [72, 49], [42, 53]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="3" fill="${["#FFFFFF", "#F77F00", "#FFD60A", "#FFFFFF", "#C1440E"][k]}" ${T}/>`).join("")}`,
+    noquis: `<ellipse cx="50" cy="62" rx="42" ry="20" fill="#FFFFFF" ${T}/>${[[30, 58], [44, 54], [58, 56], [70, 62], [38, 68], [54, 68]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#F3D9A4" ${T}/><path d="M${x - 3} ${y - 2} V${y + 2} M${x} ${y - 3} V${y + 3} M${x + 3} ${y - 2} V${y + 2}" stroke="${INK}" stroke-width="1"/>`).join("")}`,
+    frutilla: `<path d="M50 90 C20 70 18 40 30 30 H70 C82 40 80 70 50 90Z" fill="#E53935" ${T}/><path d="M30 30 L40 18 L50 28 L60 18 L70 30Z" fill="#2E9E44" ${T}/>${[[42, 48], [58, 52], [50, 68], [36, 60], [64, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#FFE29A"/>`).join("")}`,
+    mandarina: `<ellipse cx="50" cy="60" rx="30" ry="24" fill="#FF9F1C" ${T}/><path d="M50 36 V84 M34 42 C28 54 28 70 34 78 M66 42 C72 54 72 70 66 78" stroke="#C1440E" stroke-width="1.4" fill="none"/><path d="M50 36 C42 26 32 28 30 34 C38 38 44 38 50 36Z" fill="#2E9E44" ${T}/>`,
+    tarta: `<ellipse cx="50" cy="62" rx="42" ry="18" fill="#E3A866" ${T}/><ellipse cx="50" cy="58" rx="34" ry="13" fill="#D62828" ${T}/><path d="M24 52 L68 68 M34 47 L78 62 M30 66 L66 48 M44 70 L78 54 M20 58 L54 46" stroke="#E3A866" stroke-width="4"/>`,
+    humita: `<path d="M20 40 C30 30 70 30 80 40 L74 80 C64 88 36 88 26 80Z" fill="#C5D86D" ${T}/><path d="M50 30 V86 M36 32 L32 84 M64 32 L68 84" stroke="#8FA43A" stroke-width="2"/><path d="M20 58 H80" stroke="#7A4A24" stroke-width="4"/><path d="M40 30 C44 20 56 20 60 30" fill="#F3D9A4" ${T}/>`,
+  };
+  /* Colores (5.9): misma mancha para todos; la única diferencia es el color. */
+  const mancha = (hex) => sombra(50, 26) + `<path d="M50 10 C70 34 82 50 82 64 C82 82 68 92 50 92 C32 92 18 82 18 64 C18 50 30 34 50 10Z" fill="${hex}" ${T}/>`;
+
+  function lamina(banco, par, et = "") {
+    const e = (banco._idx || {})[par.el] || banco.elementos.find((x) => x.id === par.el);
+    if (!e) return svg("", et);
+    if (e.cat === "colores") return svg(mancha(e.color), et);
+    if (e.cat === "animales") return svg(sombra(50, 34) + (A[e.dib] || ""), et);
+    if (e.cat === "comidas") return svg(sombra(50, 34) + (C[e.dib] || ""), et);
+    const def = (e.cat === "profesiones" ? PROF : DEP)[e.dib] || {};
+    const o = { ...par.ilus }; if (def.silla) o.disc = "silla";
+    return svg(persona(o, def), et);
+  }
+  const dorso = `<span class="dorso" aria-hidden="true"></span>`;
+  const parlante = svg(`<path d="M14 38 H32 L54 18 V82 L32 62 H14Z" fill="#fff" ${T}/><path d="M66 34 C74 42 74 58 66 66 M74 24 C88 38 88 62 74 76" fill="none" ${T}/>`, "");
+  const tiene = (e) => (e.cat === "colores" ? !!e.color : !!(({ profesiones: PROF, deportes: DEP, animales: A, comidas: C })[e.cat] || {})[e.dib]);
+  return { lamina, dorso, parlante, svg, tiene, INK };
+})();
+if (typeof module !== "undefined") module.exports = { Dibujo };
+</script>
+<script id="interfaz">
+"use strict";
+/* ---------- Interfaz. Quien juega no ve Estación, grado, código de modo, giros, errores, puntaje ni tiempo (REQ-CLI-MEM-03 y 07). ---------- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const BANCO = JSON.parse($("#datos-banco").textContent), MODULO = JSON.parse($("#datos-modulo").textContent);
+let INICIO = {}; try { INICIO = JSON.parse($("#datos-inicio").textContent) || {}; } catch (e) { INICIO = {}; }
+const T = BANCO.textos, R = T.rotulos_fec015, P = T.rotulos_pendientes, D = Dibujo;
+const EN_MARCO = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const HAY_VOZ = typeof speechSynthesis !== "undefined";
+const CATS = BANCO.categorias, RUTAS = [["3-5", "3 a 5 años"], ["6-8", "6 a 8 años"], ["9-12", "9 a 12 años"], ["13-18", "13 a 18 años"]];
+const GRADOS = [["facil", "Fácil"], ["intermedio", "Intermedio"], ["dificil", "Difícil"]];
+const NOMBRE_EST = { E1: "E1 Explorar", E2: "E2 Reconocer", E3: "E3 Integrar", E4: "E4 Transferir" };
+const S = {
+  ruta: MODULO.rutas[INICIO.ruta] ? INICIO.ruta : "6-8", letra: null, letraPendiente: null, juntos: false, grande: false, contraste: false, sinMov: false,
+  gradoDe: { ...(INICIO.grados || {}) }, grado: {}, fijo: false, hist: {}, movio: {}, registros: [], album: {}, anterior: {}, estrategia: new Set(),
+  cat: null, modo: null, J: null, t0: 0, t0Sesion: 0, semilla: (Date.now() % 100000) + 1, filas: [], mostrarDemo: false, piso: false
+};
+S.letra = INICIO.letra || MODULO.letra.por_defecto[S.ruta] || "mayuscula";
+const clave = () => S.cat + "/" + S.modo;
+const modoInfo = (m = S.modo) => MODULO.modos.find((x) => x.modo === m);
+const catNombre = (c = S.cat) => (CATS.find((x) => x.id === c) || {}).nombre || c;
+function aplicarCuerpo() {
+  document.body.classList.toggle("mayus", S.letra === "mayuscula");
+  document.body.classList.toggle("grande", S.grande); document.body.classList.toggle("contraste", S.contraste);
+  document.body.classList.toggle("sin-mov", S.sinMov); document.body.classList.toggle("ruta35", S.ruta === "3-5");
+}
+aplicarCuerpo();
+
+/* ---------- Audio: solo al tocar el parlante (REQ-CLI-MEM-11). Escuchar es acceso, salvo la palabra en `ip` y `pp` en 6–12 (REQ-13). ---------- */
+let VOZ = null;
+function elegirVoz() { try { const v = speechSynthesis.getVoices(); VOZ = v.find((x) => /^es[-_]AR/i.test(x.lang)) || v.find((x) => /^es[-_](419|US|MX)/i.test(x.lang)) || v.find((x) => /^es/i.test(x.lang)) || null; } catch (e) { } }
+if (HAY_VOZ) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
+const DICHOS = [];   // solo para la prueba: qué se pidió escuchar (nunca sale del dispositivo)
+function decir(t) {
+  DICHOS.push(t);
+  if (!t || !HAY_VOZ) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = VOZ ? VOZ.lang : "es-AR"; if (VOZ) u.voice = VOZ; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { }
+}
+function anunciar(t) { const a = $("#anuncio"); a.textContent = ""; setTimeout(() => { a.textContent = t; }, 30); }
+const escuchar = (t, extra = "") => `<button class="parlante" type="button" data-decir="${esc(t)}" aria-label="${esc(R.escuchar)}" ${extra}>${D.parlante}</button>`;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-decir]"); if (!b) return;
+  decir(b.dataset.decir);
+  if (b.dataset.cara && S.J && S.J.estado !== "terminado") Motor.parlante(S.J, b.dataset.cara);
+});
+function msj(t) {
+  const m = $("#msj"); if (m) m.textContent = t || "";
+  const p = $("#msj-oir"); if (p) { p.dataset.decir = t || ""; p.hidden = !t; }
+  if (t) anunciar(t);
+}
+
+/* ---------- Encabezado: letra MAYÚSCULA o minúscula (rige desde el tablero siguiente, REQ-CLI-MEM-12) y pantalla completa ---------- */
+function encabezado() {
+  const completa = !EN_MARCO && (document.fullscreenEnabled || document.webkitFullscreenEnabled)
+    ? `<button class="btn sec chico" id="completa">${document.fullscreenElement ? "Salir de pantalla completa" : "Pantalla completa"}</button>` : "";
+  const elegida = S.letraPendiente || S.letra;
+  $("#hd").innerHTML = (EN_MARCO ? '<span style="margin-right:auto"></span>' : `<span class="marca" aria-hidden="true"></span><span class="nm">${esc(MODULO.nombre)}</span>`)
+    + `<span class="rotulo">${esc(R.rotulo)}</span><span class="letras" role="group" aria-label="${esc(R.letra_grupo)}"><button type="button" id="l-may" aria-pressed="${elegida === "mayuscula"}" aria-label="${esc(R.letra_mayuscula)}">ABC</button><button type="button" id="l-min" aria-pressed="${elegida === "minuscula"}" aria-label="${esc(R.letra_minuscula)}">abc</button></span>${completa}`;
+  $("#l-may").onclick = () => cambiarLetra("mayuscula");
+  $("#l-min").onclick = () => cambiarLetra("minuscula");
+  const c = $("#completa");
+  if (c) c.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement); };
+}
+document.addEventListener("fullscreenchange", encabezado);
+function cambiarLetra(l) {
+  if ((S.letraPendiente || S.letra) === l) return;
+  if (S.J && S.J.estado !== "terminado") { S.letraPendiente = l === S.letra ? null : l; encabezado(); return; }
+  S.letra = l; S.letraPendiente = null; aplicarCuerpo(); encabezado();
+}
+function aplicarLetraPendiente() { if (!S.letraPendiente) return; S.letra = S.letraPendiente; S.letraPendiente = null; aplicarCuerpo(); encabezado(); }
+
+/* ---------- Pantalla de la persona adulta ---------- */
+function pantallaAdulto() {
+  S.J = null;
+  const F = MODULO.ficha;
+  $("#app").innerHTML = `<section class="panel">
+    <h1>${esc(MODULO.nombre)}</h1>
+    <p class="small">Para la persona adulta. ${esc(T.para_que_sirve)}</p>
+    <p class="small">${esc(R.rotulo)}: banco y textos de la ${esc(MODULO.fec)}, a validar por PSP-SR y la supervisora. Nombre de trabajo. Láminas de relleno hechas en código.</p>
+    <p class="guia">${D.parlante} Nada suena solo: cada texto y cada carta tienen su parlante y se escuchan solo al tocarlo.</p>
+    <div class="grupo"><h2>Edad (cómo se presenta)</h2><div class="opciones" style="--min:150px">${RUTAS.map(([r, n]) => { const ok = !!MODULO.rutas[r];
+      return `<button class="opcion" data-ruta="${r}" aria-pressed="${r === S.ruta}" ${ok ? "" : "disabled"}><span class="t">${n}</span><span class="d">${ok ? `Sesión de ${MODULO.rutas[r].sesion_min.join(" a ")} min` : "No disponible"}</span></button>`; }).join("")}</div>
+      <p class="small">${esc(MODULO.rutas_excluidas["13-18"])} ${S.ruta === "3-5" ? "En 3 a 5 años una persona adulta acompaña siempre." : ""}</p></div>
+    <div class="grupo"><h2>${esc(T.ajustes_lectura)}</h2><div class="opciones" style="--min:180px">
+      <button class="opcion" data-letra="mayuscula" aria-pressed="${S.letra === "mayuscula"}"><span class="t">MAYÚSCULA IMPRENTA</span><span class="d">ABC</span></button>
+      <button class="opcion" data-letra="minuscula" aria-pressed="${S.letra === "minuscula"}"><span class="t">minúscula imprenta</span><span class="d">abc</span></button></div>
+      <p class="small">Es un apoyo de acceso: no cuenta como ayuda. Si hay un tablero en curso, el cambio rige desde el siguiente.</p>
+      <div class="casillas"><label><input type="checkbox" id="a-grande" ${S.grande ? "checked" : ""}> Cartas más grandes</label>
+      <label><input type="checkbox" id="a-contraste" ${S.contraste ? "checked" : ""}> Más contraste</label>
+      <label><input type="checkbox" id="a-mov" ${S.sinMov ? "checked" : ""}> Reducir movimiento (las cartas cambian sin girar)</label></div></div>
+    <div class="grupo"><h2>Formas de jugar y grado de partida</h2>
+      <div class="tabla-scroll"><table class="reg"><thead><tr><th>Forma de jugar</th><th>Estación</th><th>Habilidad</th><th>Grado de partida</th></tr></thead><tbody>
+      ${MODULO.modos.map((m) => { const gs = Motor.gradosDe(MODULO, S.ruta, m.modo); return `<tr><td>${esc(T.modos[m.modo])}</td><td>${esc(NOMBRE_EST[m.estacion])}${m.estacion_estado ? ` <span class="small">(${esc(m.estacion_estado)})</span>` : ""}</td><td>${esc(m.habilidad_referencia)}</td><td>${gs.length
+        ? `<select data-grado-de="${m.modo}" aria-label="Grado de partida de ${esc(T.modos[m.modo])}">${GRADOS.filter(([g]) => gs.includes(g)).map(([g, n]) => `<option value="${g}" ${(S.gradoDe[m.modo] || gs[0]) === g ? "selected" : ""}>${n}</option>`).join("")}</select>`
+        : `<span class="small">No se ofrece en esta edad</span>`}</td></tr>`; }).join("")}</tbody></table></div>
+      <p class="small">Los cinco memotest están abiertos desde el inicio, sin orden ni desbloqueos. El grado se ajusta por tablero, dentro de cada forma de jugar y de cada memotest; nunca cambia de forma de jugar sola.</p>
+      <div class="casillas"><label><input type="checkbox" id="a-fijo" ${S.fijo ? "checked" : ""}> Mantener los grados elegidos (no se ajustan solos)</label>
+      <label><input type="checkbox" id="a-juntos" ${S.juntos ? "checked" : ""}> Jugamos juntos: se turnan en el mismo dispositivo, sin ganador; no se registra el desempeño (propuesta P5)</label></div></div>
+    <div class="grupo"><h2>Ayudas</h2><p class="small">${esc(MODULO.apoyos_escala.cuando)}</p>
+      <ul class="small">${[1, 2, 3].map((n) => `<li>Nivel ${n}: ${esc(MODULO.apoyos_escala.niveles[n])}</li>`).join("")}</ul></div>
+    <div class="grupo"><h2>Límites</h2><p class="small">${esc(F.limitaciones.ceguera)} ${esc(F.limitaciones.daltonismo)}</p><p class="small">${esc(F.texto_transferencia_B)} ${esc(F.rotulo_evidencia)} (nivel ${esc(F.nivel_evidencia)}).</p></div>
+    <p class="leyenda">${esc(T.texto_7_1)}</p>
+    <div class="acciones"><button class="btn" id="a-seguir">Ir a los memotest</button>${S.registros.length || S.t0Sesion ? `<button class="btn sec" id="a-registro">Registro de la sesión</button>` : ""}</div></section>`;
+  $$("[data-ruta]").forEach((b) => b.onclick = () => { if (b.disabled) return; leerAjustes(); S.ruta = b.dataset.ruta; S.letra = MODULO.letra.por_defecto[S.ruta] || S.letra; S.gradoDe = {}; aplicarCuerpo(); encabezado(); pantallaAdulto(); $(`[data-ruta="${S.ruta}"]`).focus(); });
+  $$("[data-letra]").forEach((b) => b.onclick = () => { S.letra = b.dataset.letra; S.letraPendiente = null; aplicarCuerpo(); encabezado(); $$("[data-letra]").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+  const r = $("#a-registro"); if (r) r.onclick = verRegistro;
+  $("#a-seguir").onclick = () => { leerAjustes(); S.grado = {}; catalogo(); };
+}
+function leerAjustes() {
+  const v = (id) => { const x = $(id); return x ? x.checked : false; };
+  S.grande = v("#a-grande"); S.contraste = v("#a-contraste"); S.sinMov = v("#a-mov"); S.fijo = v("#a-fijo"); S.juntos = v("#a-juntos");
+  $$("[data-grado-de]").forEach((s) => { S.gradoDe[s.dataset.gradoDe] = s.value; });
+  aplicarCuerpo();
+  if (EN_MARCO) parent.postMessage({ type: "memotest-config", grados: S.gradoDe, letra: S.letra }, "*");
+}
+
+/* ---------- Catálogo de quien juega: cinco memotest abiertos, sin orden ni desbloqueos (REQ-CLI-MEM-02) ---------- */
+const ejemplo = (cat) => { const e = BANCO.elementos.find((x) => x.cat === cat && x.grado === "facil" && !x.excluido);
+  return { el: e.id, palabra: e.palabra, ilus: { genero: "f", piel: "#C68642", pelo: "#3B2A1E" } }; };
+function catalogo() {
+  S.J = null; aplicarLetraPendiente(); if (!S.t0Sesion) S.t0Sesion = Date.now();
+  $("#app").innerHTML = `<section class="panel nino"><div class="consigna"><p>${esc(P.elegir_memotest)}</p>${escuchar(P.elegir_memotest)}</div>
+    <div class="cats">${CATS.map((c) => `<button class="cat" data-cat="${c.id}">${D.lamina(BANCO, ejemplo(c.id))}<span class="t">${esc(c.nombre)}</span></button>`).join("")}</div>
+    <div class="acciones"><button class="btn sec" id="c-album">${esc(P.album)}</button><button class="btn sec" id="c-adulto"><span class="adulto-txt">${esc(P.persona_adulta)}</span></button></div></section>`;
+  $$("[data-cat]").forEach((b) => b.onclick = () => elegirModo(b.dataset.cat));
+  $("#c-album").onclick = album;
+  $("#c-adulto").onclick = pantallaAdulto;
+}
+function elegirModo(cat) {
+  S.cat = cat;
+  const modos = Motor.modosDe(MODULO, S.ruta);
+  const fig = (m) => { const p = ejemplo(cat), img = `<span>${D.lamina(BANCO, p)}</span>`, pal = `<span class="palabra">${esc(Motor.letraDe(p.palabra, S.letra))}</span>`;
+    return `<span class="modo-fig" aria-hidden="true">${m === "ii" ? img + img : m === "ip" ? img + pal : pal + pal}</span>`; };
+  $("#app").innerHTML = `<section class="panel nino"><div class="consigna"><p>${esc(catNombre(cat))}. ${esc(P.elegir_modo)}</p>${escuchar(catNombre(cat) + ". " + P.elegir_modo)}</div>
+    <div class="opciones" style="--min:220px">${modos.map((m) => `<button class="opcion" data-modo="${m}">${fig(m)}<span class="t" style="text-align:center">${esc(T.modos[m])}</span></button>`).join("")}</div>
+    <div class="acciones"><button class="btn sec" id="m-volver">${esc(R.volver)}</button></div></section>`;
+  $$("[data-modo]").forEach((b) => b.onclick = () => entrar(b.dataset.modo));
+  $("#m-volver").onclick = catalogo;
+}
+function entrar(modo) {
+  S.modo = modo;
+  if (!S.estrategia.has(modo)) return estrategia();
+  nuevoTablero();
+}
+/* Descubrir la estrategia (R10): un ejemplo resuelto con 2 pares, la primera vez y después a pedido. */
+function estrategia() {
+  const els = BANCO.elementos.filter((x) => x.cat === S.cat && x.grado === "facil" && !x.excluido).slice(1, 3);
+  const pares = els.map((e) => ({ el: e.id, palabra: e.genero === "variable" ? e.formas.f : e.palabra, ilus: { genero: "f", piel: "#E2AA7E", pelo: "#7A4A24" } }));
+  const cara = (p, c) => `<span class="carta arriba hallada" style="position:relative">${c === "img" ? D.lamina(BANCO, p) : `<span class="palabra">${esc(Motor.letraDe(p.palabra, S.letra))}</span>`}</span>`;
+  const caras = S.modo === "ii" ? ["img", "img"] : S.modo === "ip" ? ["img", "pal"] : ["pal", "pal"];
+  $("#app").innerHTML = `<section class="panel cierre nino"><h1>${esc(T.modos[S.modo])}</h1>
+    <div class="estrategia-ej" aria-hidden="true">${pares.map((p) => caras.map((c) => cara(p, c)).join("")).join("")}</div>
+    <div class="consigna" style="justify-content:center"><p style="flex:0 1 auto">${esc(T.estrategia)}</p>${escuchar(T.estrategia)}</div>
+    <div class="acciones"><button class="btn" id="e-empezar">${esc(R.empezar)}</button><button class="btn sec" id="e-volver">${esc(R.volver)}</button></div></section>`;
+  $("#e-empezar").onclick = () => { S.estrategia.add(S.modo); nuevoTablero(); };
+  $("#e-volver").onclick = () => elegirModo(S.cat);
+}
+
+/* ---------- Tablero ---------- */
+function gradoActual() {
+  const gs = Motor.gradosDe(MODULO, S.ruta, S.modo), k = clave();
+  if (!gs.includes(S.grado[k])) S.grado[k] = gs.includes(S.gradoDe[S.modo]) ? S.gradoDe[S.modo] : gs[0];
+  return S.grado[k];
+}
+function nuevoTablero() {
+  aplicarLetraPendiente();
+  const grado = gradoActual(), k = clave() + "/" + grado;
+  S.semilla += 7919;
+  const t = Motor.armarTablero(BANCO, MODULO, { cat: S.cat, modo: S.modo, grado, ruta: S.ruta, letra: S.letra, semilla: S.semilla, anterior: S.anterior[k] || null });
+  S.anterior[k] = Motor.firma(t);   // no se repite el mismo tablero dos veces seguidas (5.2)
+  S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.t0 = Date.now(); S.filas = []; S.mostrarDemo = false; S.piso = false;
+  tablero();
+  msj("");
+}
+function htmlCarta(k) {
+  const J = S.J, c = J.c[k], p = J.t.pares[c.par];
+  const demo = S.mostrarDemo && J.demo === c.par;
+  const arriba = c.arriba || c.hallada || J.estado === "mirando" || demo;
+  const fila = Math.floor(k / J.t.cols), clases = ["carta", arriba ? "arriba" : "tapada", c.hallada ? "hallada" : "", S.filas.includes(fila) && !c.hallada ? "fila-pista" : "", J.demo === c.par && !c.hallada ? "demo" : ""].join(" ");
+  const cont = !arriba ? D.dorso : c.cara === "img" ? D.lamina(BANCO, p) : `<span class="palabra${p.texto.length > 9 ? " larga" : ""}">${esc(p.texto)}</span>`;
+  const et = !arriba ? `${P.carta} ${k + 1}. ${P.carta_tapada}` : `${P.carta} ${k + 1}. ${c.cara === "img" ? "Dibujo" : p.texto}`;
+  return `<div class="celda"><button class="${clases}" data-carta="${k}" aria-label="${esc(et)}" ${c.hallada ? 'aria-disabled="true"' : ""}>${cont}</button>`
+    + `<button class="parlante${arriba ? "" : " oculto"}" type="button" data-decir="${esc(p.palabra)}" data-cara="${c.cara}" aria-label="${esc(R.escuchar)}" ${arriba ? "" : 'tabindex="-1" aria-hidden="true"'}>${D.parlante}</button></div>`;
+}
+function tablero() {
+  const J = S.J, mirando = J.estado === "mirando";
+  const consigna = mirando ? (J.mirar_todas ? T.consigna_mirar_neutra : T.consigna_mirar) : T.consigna;
+  const botones = [];
+  if (mirando) botones.push(`<button class="btn" id="t-yamire">${esc(T.ya_mire)}</button>`);
+  if (S.mostrarDemo || J.pendiente || J.estado === "terminado") botones.push(`<button class="btn" id="t-seguir">${esc(T.seguir)}</button>`);
+  if (J.ofrecida && !mirando && J.estado !== "terminado") botones.push(`<button class="btn suave ofrecida" id="t-ayuda">${esc(R.ayuda)}</button>`);
+  if (J.t.grado === "dificil" && J.estado === "jugando" && !S.mostrarDemo) botones.push(`<button class="btn sec" id="t-todas">${esc(T.mirar_todas)}</button>`);
+  botones.push(`<button class="btn sec" id="t-volver">${esc(R.volver)}</button>`);
+  $("#app").innerHTML = `<section class="panel nino" data-modo="${J.t.modo}"><div class="consigna"><p id="consigna">${esc(consigna)}</p>${escuchar(consigna)}</div>
+    <div class="tablero${J.t.filas >= 4 ? " cuatro" : ""}" style="--cols:${J.t.cols}" role="group" aria-label="${esc(catNombre())}">${J.c.map((_, k) => htmlCarta(k)).join("")}</div>
+    <div class="msj-caja" style="margin-top:12px"><p class="msj" id="msj"></p><button class="parlante" id="msj-oir" type="button" data-decir="" aria-label="${esc(R.escuchar)}" hidden>${D.parlante}</button></div>
+    <div class="botonera">${botones.join("")}</div></section>`;
+  $$("[data-carta]").forEach((b) => b.onclick = () => tocarCarta(+b.dataset.carta));
+  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  on("#t-yamire", () => { Motor.yaMire(J); tablero(); msj(""); });
+  on("#t-seguir", () => { if (J.estado === "terminado") return cierre(); if (S.mostrarDemo) { S.mostrarDemo = false; } else Motor.seguir(J); tablero(); msj(""); });
+  on("#t-ayuda", () => usarAyuda());
+  on("#t-todas", () => { if (Motor.mirarTodas(J)) { tablero(); } });
+  on("#t-volver", () => { if (J.estado !== "terminado") registrar(false); elegirModo(S.cat); });
+}
+function tocarCarta(k) {
+  const J = S.J; if (J.estado !== "jugando" || S.mostrarDemo) return;
+  const r = Motor.girar(J, k);
+  if (r.tipo === "nada") return;
+  const b = $(`[data-carta="${k}"]`);
+  if (r.tipo === "pareja") S.filas = [];
+  tablero();
+  const nb = $(`[data-carta="${k}"]`); if (nb) { nb.classList.add("girando"); requestAnimationFrame(() => requestAnimationFrame(() => nb.classList.remove("girando"))); nb.focus(); }
+  if (r.tipo === "pareja") msj(T.pareja[J.t.modo]);
+  else if (r.tipo === "no-pareja") msj(T.no_pareja);
+  else msj("");
+  void b;
+}
+/* Pista ofrecida ante un error de memoria; se usa solo si la persona la pide (escala 0–3, 5.3). */
+function usarAyuda() {
+  const J = S.J, nivel = J.ofrecida; if (!nivel) return;
+  const a = Motor.usarApoyo(J, nivel);
+  if (nivel === 1) { tablero(); msj(J.t.modo === "pp" && J.t.grado === "dificil" ? T.pista1_pp_dificil : T.pista1); return; }
+  if (nivel === 2) { S.filas = a.filas; tablero(); msj(T.pista1); return; }
+  S.mostrarDemo = true; tablero(); msj(T.demostracion);   // demostración: se ve la pareja; con «Seguir» se tapa y la da vuelta la persona
+}
+
+/* ---------- Registro, ajuste por tablero y cierre ---------- */
+function registrar(terminado) {
+  const J = S.J; if (!J || J.registrado) return null; J.registrado = true;
+  const reg = Motor.registro(J, MODULO, Date.now() - S.t0); reg.terminado = terminado;
+  if (S.juntos) return reg;                                   // «Jugamos juntos»: no se registra desempeño (5.14)
+  S.registros.push(reg);
+  if (EN_MARCO) parent.postMessage({ type: "memotest-tablero", registro: reg }, "*");
+  if (!terminado) return reg;
+  const k = clave(); (S.hist[k] = S.hist[k] || []).push(reg);
+  if (!S.fijo) {
+    const aj = Motor.ajustar(S.hist[k], J.t.grado, Motor.gradosDe(MODULO, S.ruta, S.modo), MODULO.m10, !!S.movio[k]);
+    if (aj.cambio) { S.grado[k] = aj.grado; S.movio[k] = true; S.hist[k] = []; reg.ajuste = aj.cambio; }
+    if (aj.piso) { S.piso = true; reg.piso = true; if (EN_MARCO) parent.postMessage({ type: "memotest-piso" }, "*"); }
+  }
+  return reg;
+}
+function cierre() {
+  const J = S.J; registrar(true);
+  const fig = J.t.pares[Math.floor(Math.random() * J.t.pares.length)];
+  (S.album[S.cat] = S.album[S.cat] || []).push({ el: fig.el, palabra: fig.palabra, ilus: fig.ilus });   // figurita por jugar, con cualquier resultado (REQ-17)
+  const texto = T.cierre.replace("{categoria}", catNombre().toLowerCase());
+  $("#app").innerHTML = `<section class="panel cierre nino"><div class="consigna" style="justify-content:center"><p style="flex:0 1 auto">${esc(texto)}</p>${escuchar(texto)}</div>
+    <div class="parejas">${J.t.pares.map((p) => `<div class="pj">${D.lamina(BANCO, p)}<div class="fila"><span class="palabra">${esc(p.texto)}</span>${escuchar(p.palabra)}</div></div>`).join("")}</div>
+    <div class="figurita grande" aria-hidden="true">${D.lamina(BANCO, fig)}</div><div class="consigna" style="justify-content:center"><p style="flex:0 1 auto;font-size:1.05rem">${esc(P.figurita_nueva)}</p>${escuchar(P.figurita_nueva)}</div>
+    ${S.piso ? `<p class="guia">${esc(R.cierre_piso)}</p>` : ""}
+    <div class="idea"><h2>${esc(R.idea_titulo)}</h2><div class="consigna"><p style="font-size:1rem">${esc(T.idea[S.cat])}</p>${escuchar(T.idea[S.cat])}</div>
+      <div class="consigna"><p style="font-size:1rem">${esc(T.idea.todas)}</p>${escuchar(T.idea.todas)}</div><p class="small adulto-txt">${esc(R.idea_nota)}</p></div>
+    <div class="acciones"><button class="btn" id="f-otra">${esc(R.otra_vez)}</button><button class="btn sec" id="f-volver">${esc(R.volver)}</button></div></section>`;
+  $("#f-otra").onclick = () => (S.piso ? elegirModo(S.cat) : nuevoTablero());
+  $("#f-volver").onclick = catalogo;
+  S.J = null;
+}
+/* «Mi álbum»: una página por categoría; sin contadores ni «completá el álbum» (REQ-CLI-MEM-17). */
+function album() {
+  $("#app").innerHTML = `<section class="panel nino"><div class="consigna"><p>${esc(P.album)}</p>${escuchar(P.album)}</div>
+    <div class="album">${CATS.map((c) => `<div class="pag"><h2>${esc(c.nombre)}</h2><div class="figs">${(S.album[c.id] || []).map((f) => `<span class="figurita">${D.lamina(BANCO, f, f.palabra)}</span>`).join("")}</div></div>`).join("")}</div>
+    <div class="acciones"><button class="btn sec" id="al-volver">${esc(R.volver)}</button></div></section>`;
+  $("#al-volver").onclick = catalogo;
+}
+/* Registro: lo que ve la familia (tiempo y memotest jugados, REQ-20) y lo que ve el profesional (REQ-21). Solo datos de esta sesión. */
+function verRegistro() {
+  const min = S.t0Sesion ? Math.round((Date.now() - S.t0Sesion) / 60000) : 0;
+  const jugados = [...new Set(S.registros.map((r) => catNombre(r.categoria) + " · " + T.modos[r.modo]))];
+  const desempeno = (rs) => { const u = rs[rs.length - 1]; return !u ? "" : u.apoyo_max === 0 ? "resuelve sin apoyo" : u.apoyo_max < 3 ? "resuelve con apoyo" : "todavía con demostración"; };
+  const filas = {}; S.registros.filter((r) => r.terminado).forEach((r) => { const k = r.imputado_a + "|" + r.categoria; (filas[k] = filas[k] || []).push(r); });
+  const d = document.createElement("div"); d.className = "dialogo"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Registro de la sesión");
+  d.innerHTML = `<div class="panel"><h2>Lo que ve la familia</h2><p>Tiempo de uso: ${min} min. Memotest jugados: ${esc(jugados.join("; ") || "ninguno")}.</p>
+    <h2 style="margin-top:14px">Lo que ve el profesional vinculado</h2>
+    <div class="tabla-scroll"><table class="reg"><thead><tr><th>Habilidad</th><th>Memotest</th><th>En esta actividad</th><th>Tableros</th></tr></thead><tbody>
+    ${Object.entries(filas).map(([k, rs]) => { const [h, c] = k.split("|"); return `<tr><td>${esc(h)}</td><td>${esc(catNombre(c))}</td><td>${desempeno(rs)}</td><td>${rs.length}</td></tr>`; }).join("") || `<tr><td colspan="4">Sin tableros terminados.</td></tr>`}</tbody></table></div>
+    <p class="leyenda">${esc(T.texto_7_1)}</p>
+    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Memotest", "Forma", "Estación", "Grado", "Letra", "Pares", "Giros", "Errores (mem/sem/ort)", "Apoyos", "Máx.", "Mirar todas", "Parlantes", "Con audio", "Imputado a", "Terminado", "Ajuste", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
+    ${S.registros.map((r) => `<tr><td>${esc(catNombre(r.categoria))}</td><td>${esc(T.modos[r.modo])}</td><td>${esc(r.estacion)}</td><td>${esc(r.grado)}</td><td>${esc(r.tipo_letra)}</td><td>${r.pares}</td><td>${r.giros}</td><td>${r.errores.memoria}/${r.errores.semejanza}/${r.errores.ortografico}</td><td>${esc(r.apoyos.join(",") || "–")}</td><td>${r.apoyo_max}</td><td>${r.mirar_todas}</td><td>${r.parlantes}</td><td>${r.resuelto_con_audio ? "sí" : "no"}</td><td>${esc(r.imputado_a)}</td><td>${r.terminado ? "sí" : "no"}</td><td>${esc(r.ajuste || (r.piso ? "piso" : "–"))}</td><td>${Math.round(r.ms / 1000)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="acciones"><button class="btn" id="r-cerrar">Cerrar</button></div></div>`;
+  document.body.appendChild(d);
+  $("#r-cerrar").focus();
+  $("#r-cerrar").onclick = () => d.remove();
+}
+encabezado();
+pantallaAdulto();
+</script>
+</body></html>

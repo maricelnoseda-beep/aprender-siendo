@@ -33,6 +33,8 @@ jobs:
         run: node tests/exploradores.test.js && python3 app/build.py --exploradores
       - name: Chef en Acción (RT-CHF-001) · validador del banco y de las recetas, originalidad
         run: python3 scripts/chef_generar.py && python3 scripts/chef_armar.py && git diff --exit-code app/herramientas/chef/ && python3 app/build.py --chef
+      - name: Memotest de las cinco categorías (RT-MEM-001) · banco generado, 8000 tableros validados, mecánica y ficha
+        run: python3 scripts/memotest_generar.py && git diff --exit-code app/herramientas/memotest/ && node tests/memotest.test.js && python3 scripts/memotest_daltonismo.py && python3 app/build.py --memotest
       - name: Instalar navegador de prueba
         run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - name: Prueba de punta a punta
@@ -47,7 +49,9 @@ jobs:
         run: node tests/exploradores.e2e.js
       - name: Chef en Acción de punta a punta (archivo suelto, 16 variantes y validador)
         run: node tests/chef.e2e.js
+      - name: Memotest de punta a punta (archivo suelto)
+        run: node tests/memotest.e2e.js
       - name: Huella del artefacto (manifiesto con la huella de cada archivo y módulo)
         run: sha256sum app/dist/manifiesto.json
       - uses: actions/upload-artifact@v4
-        with: { name: aprender-siendo-dist, path: "app/dist/\napp/dist-un-archivo/\napp/dist-explorapalabras/\napp/dist-luci/\napp/dist-cerditos/\napp/dist-exploradores/\napp/dist-chef/" }
+        with: { name: aprender-siendo-dist, path: "app/dist/\napp/dist-un-archivo/\napp/dist-explorapalabras/\napp/dist-luci/\napp/dist-cerditos/\napp/dist-exploradores/\napp/dist-chef/\napp/dist-memotest/" }

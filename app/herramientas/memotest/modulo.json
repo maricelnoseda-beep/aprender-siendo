@@ -1,0 +1,77 @@
+{
+ "id": "memotest",
+ "nombre": "Memotest de las cinco categorías",
+ "nombre_estado": "nombre de trabajo (P2 de la FEC-017, pendiente de la supervisora)",
+ "tipo": "herramienta",
+ "version": "0.1.0-prueba",
+ "fecha": "2026-12-01",
+ "fec": "FEC-017 v0.2",
+ "revision_tecnica": "RT-MEM-001 v1.0",
+ "estado": "borrador: sin registro de aprobación · solo entorno de prueba con datos sintéticos",
+ "activo": true,
+ "_nota": "Ficha técnica. Estación, habilidades, grados, apoyos, textos y números salen de la FEC-017 v0.2 (contenido clínico de PSP-SR, nivel C). DEV-IA solo traduce a parámetros de código lo que la ficha dice. Lo marcado «propuesta» rige mientras la supervisora no decida P2 a P7.",
+ "ficha": {
+  "proposito": "Practicar vocabulario por categorías, asociación imagen-palabra y reconocimiento de palabras escritas con la mecánica del memotest.",
+  "edad": "3 a 12 años (rutas 3–5, 6–8 y 9–12). Ruta 13–18 excluida (D1, 2026-12-01)",
+  "nivel_evidencia": "C",
+  "rotulo_evidencia": "Basada en práctica clínica, con evidencia limitada",
+  "declaracion_transferencia": "B",
+  "texto_transferencia_B": "Se practica dentro de la app. No hay evidencia de que mejore por sí sola habilidades fuera de la app.",
+  "no_es": "No es una prueba de memoria visual ni de vocabulario; no tiene baremos; no reemplaza instrumentos estandarizados; no da un perfil de la persona; no ubica a nadie en una Estación; no enseña a leer por sí sola.",
+  "limitaciones": {
+   "ceguera": "Las cartas de imagen no son accesibles sin visión (FEC-017 §7). Un modo auditivo sería otra actividad, con FEC propia.",
+   "daltonismo": "Para personas con daltonismo, los tableros de colores pueden no ser accesibles en Difícil. El adulto puede elegir «Dibujo y palabra» con audio o las otras categorías (FEC-017 §5.9)."
+  },
+  "dosis_propuesta": "2 a 4 tableros por sesión, 2 o 3 veces por semana, dentro del tiempo de la ruta [Suposición, nivel C; FEC-017 §14]",
+  "fuentes": [
+   "Melby-Lervåg y Hulme (2013). Developmental Psychology, 49(2), 270–291. DOI 10.1037/a0028228 (A)",
+   "Sala y Gobet (2017). Current Directions in Psychological Science, 26(6), 515–520. DOI 10.1177/0963721417712760 (A)",
+   "Marulis y Neuman (2010). Review of Educational Research, 80(3), 300–335. DOI 10.3102/0034654310377087 (A)",
+   "Ehri (2014). Scientific Studies of Reading, 18(1), 5–21. DOI 10.1080/10888438.2013.819356 (marco teórico)",
+   "Hulme et al. (2007). Journal of Experimental Child Psychology, 96(2), 150–166 (B; DOI a verificar antes de producción)",
+   "Wood, Bruner y Ross (1976). Journal of Child Psychology and Psychiatry, 17(2), 89–100 (marco teórico)",
+   "Belland et al. (2017). Review of Educational Research, 87(2), 309–344 (A)",
+   "Mueller y Dweck (1998); Deci, Koestner y Ryan (1999), citadas en M18"
+  ],
+  "autor": "PSP-SR (FEC-017) · pedido de la Lic. M. G. Noseda, Mat. 101",
+  "revisor_clinico": "Lic. M. G. Noseda (pendiente)"
+ },
+ "modos": [
+  {"modo": "ii", "estacion": "E1", "habilidad_referencia": "reconocimiento-visual", "secundarias": ["memoria-visual", "vocabulario"], "transferencia": "B"},
+  {"modo": "ip", "estacion": "E2", "habilidad_referencia": "asociacion-imagen-palabra", "secundarias": ["reconocimiento-de-palabras", "memoria-visual"], "transferencia": "B"},
+  {"modo": "pp", "estacion": "E2", "estacion_estado": "provisorio (P3)", "habilidad_referencia": "reconocimiento-de-palabras", "secundarias": ["discriminacion-visual", "memoria-visual"], "transferencia": "B"}
+ ],
+ "rutas": {
+  "3-5": {"modos": {"ii": ["facil", "intermedio"], "ip": ["facil"]}, "con_adulto": true, "carta_min_px": 96, "sesion_min": [10, 15], "letra": "mayuscula"},
+  "6-8": {"modos": {"ii": ["facil", "intermedio", "dificil"], "ip": ["facil", "intermedio", "dificil"], "pp": ["facil", "intermedio"]}, "carta_min_px": 64, "sesion_min": [20, 20], "letra": "mayuscula"},
+  "9-12": {"modos": {"ii": ["facil", "intermedio", "dificil"], "ip": ["facil", "intermedio", "dificil"], "pp": ["facil", "intermedio", "dificil"]}, "carta_min_px": 64, "sesion_min": [25, 30], "letra": "minuscula"}
+ },
+ "rutas_excluidas": {"13-18": "Excluida por decisión de la supervisora (D1, 2026-12-01)."},
+ "grados": {
+  "_nota": "FEC-017 §5.2 (REQ-CLI-MEM-01): cada paso de grado declara al menos una variable distinta de la cantidad de pares.",
+  "facil":      {"pares": {"3-5": 3, "6-8": 4, "9-12": 4}, "mirar_antes": true,  "semejanza": "distintos",     "palabras": "1-2 silabas, directas, muy frecuentes", "grilla": {"3": [2, 3], "4": [2, 4]}, "apoyos": [1, 2, 3]},
+  "intermedio": {"pares": {"3-5": 4, "6-8": 6, "9-12": 6}, "mirar_antes": true,  "semejanza": "subcategoria",  "palabras": "2-3 silabas, pueden tener trabada", "grilla": {"4": [2, 4], "6": [3, 4]}, "apoyos": [1, 2, 3]},
+  "dificil":    {"pares": {"6-8": 6, "9-12": 8},           "mirar_antes": false, "semejanza": "parecidos",     "palabras": "3 o mas silabas, trabadas, ñ, tildes y vecinos ortograficos", "grilla": {"6": [3, 4], "8": [4, 4]}, "apoyos": [1, 2, 3], "mirar_todas_nivel": 2}
+ },
+ "variables_de_grado": ["semejanza", "palabras", "mirar_antes", "grilla"],
+ "apoyos_escala": {
+  "niveles": {"0": "Sin apoyo de aprendizaje. Los apoyos de acceso (parlante, letra, tamaño, contraste, reducir movimiento, teclado, sin tiempo) no suben el nivel",
+              "1": "Pista general: ¿Te acordás dónde viste la otra?",
+              "2": "Ayuda específica: se ilumina la fila donde está la pareja; en Difícil, «Mirar todas»",
+              "3": "Demostración: el juego da vuelta la pareja, la vuelve a tapar y la persona la da vuelta"},
+  "cuando": "Solo ante un error de memoria. Primer error → nivel 1; dos seguidos → nivel 2; tres seguidos → nivel 3. Se ofrecen; nunca se imponen."
+ },
+ "m10": {
+  "_nota": "FEC-017 §5.15 (propuesta; P6). Unidad = tablero. Umbrales [Suposición] a calibrar en el entorno de prueba con datos sintéticos.",
+  "errores_max_logrado": {"facil": 3, "intermedio": 4, "dificil": 5},
+  "ventana": 5, "minimo": 3, "subir_si_logrados": 4, "bajar_si_demostracion_seguidas": 3, "max_pasos_por_sesion": 1,
+  "piso_demostracion_seguidas": 3
+ },
+ "registro": {
+  "_nota": "FEC-017 §8. Por tablero, calculado en código, sin modelo de lenguaje. Solo datos sintéticos fuera de producción. Quien juega no lo ve; la familia ve solo tiempo de uso y memotest jugados.",
+  "campos": ["categoria", "modo", "estacion", "habilidad", "grado", "palabras", "tipo_letra", "pares", "giros", "errores", "apoyos", "apoyo_max", "mirar_todas", "parlantes", "resuelto_con_audio", "imputado_a", "terminado", "ms"]
+ },
+ "jugamos_juntos": {"estado": "propuesta (P5)", "registra": false, "ajusta_dificultad": false},
+ "letra": {"por_defecto": {"3-5": "mayuscula", "6-8": "mayuscula", "9-12": "minuscula"}},
+ "giro_ms": 300
+}
