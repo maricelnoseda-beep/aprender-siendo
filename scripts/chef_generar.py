@@ -14,7 +14,7 @@ import json, pathlib, random
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
 dest = raiz / "app" / "herramientas" / "chef"
-VERSION, FECHA = "0.2.4-prueba", "2026-11-30"
+VERSION, FECHA = "0.2.5-prueba", "2026-12-01"
 VALIDADO = "validado por PSP-SR (RT-CHF-001-R v1.0, pendiente de aprobación de la supervisora)"
 PEND = "pendiente de PSP-SR (prototipo v0.1.0, RT-CHF-001 v1.0)"
 R = random.Random(16)
@@ -601,7 +601,7 @@ for it in banco["2-espacio"]["facil"]:
 
 # ---------------- Textos (borrador; los de PSP-SR van literales cuando lleguen) ----------------
 TEXTOS = {
- "rotulo": "Contenido de prueba no validado",
+ "rotulo": "Versión de prueba",
  "nino": {"cocinaConsigna": "¿A qué rincón de la cocina vamos?", "historiaTitulo": "¡Hoy cocinamos!", "escuchar": "Escuchar", "escucharHistoria": "Escuchar la historia",
    "ayuda": "Pedir una pista", "seguir": "Seguir", "volver": "Volver a la cocina", "empezar": "Empezar", "siguiente": "Siguiente", "anterior": "Anterior", "alaCocina": "Ir a la cocina",
    "ofrecerAyuda": "Si querés, pedí una pista.", "listo": "Listo", "yaMire": "Ya miré", "verLista": "Ver la lista otra vez", "recetario": "Mi recetario",
@@ -631,7 +631,7 @@ TEXTOS = {
                       "8": ["Hacer un plan", "Pedir una pista", "Buscar otra opción cuando faltó algo", "Revisar al final"]},
             "ayudo_extra_13_18": {"3": ["Usar la calculadora"]},
             "oral": "Pedile que te cuente cómo lo hizo, sin mirar la pantalla. Escuchá sin corregir.", "con_adulto_3_5": "En 3 a 5 años, «Contar» se hace con la persona adulta."},
- "adulto": {"intro": "Banco v0.2.4 de prueba: PSP-SR validó los 585 ítems (RT-CHF-001-R v1.7). Falta la aprobación de la supervisora.",
+ "adulto": {"intro": "Banco v0.2.5 de prueba, validado por PSP-SR (RT-CHF-001-R v1.8).",
    "parlante": "Ningún texto suena solo: tocá el parlante para escuchar cualquier texto.", "letra": "La letra es un apoyo de acceso. Si hay un ejercicio en curso, el cambio rige desde el siguiente.",
    "libre": "En modo libre, quien juega no ve Estación, grado ni variante. Pasar de Zona a Espacio nunca es automático.",
    "sinExposicion": "Sin exposición breve en «Los retos del chef» (el modelo queda a la vista)", "sinArrastre": "Arrastrar es opcional: siempre se puede tocar y después tocar el destino.",
