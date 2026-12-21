@@ -156,24 +156,49 @@ async function jugarTablero(page, { conError = false } = {}) {
   const celular = async (w, h) => { if (pg !== page) await pg.context().close(); const ctx = await b.newContext({ isMobile: true, hasTouch: true, viewport: { width: w, height: h } }); pg = await ctx.newPage(); pg.on('pageerror', (e) => errs.push(e.message)); await pg.goto(archivo); await pg.evaluate(() => document.fonts.ready.then(() => true)); };
   const armar = (o) => pg.evaluate(({ ruta, cat, modo, grado, letra, quiere }) => {
     S.ruta = ruta; S.letra = letra; S.cat = cat; S.modo = modo; S.gradoDe = { [modo]: grado }; S.grado = {}; S.limiteMs = null; S.avisado = false;
-    for (let k = 0; k < 60; k++) { nuevoTablero(); if (!quiere || S.J.t.pares.some((p) => p.texto === quiere)) break; }
-    return { n: S.J.t.pares.length, lim: S.J.t.palabras_limitadas_por_pantalla, textos: S.J.t.pares.map((p) => p.texto), tipo: S.J.disp.tipo, cols: S.J.disp.cols, sf: !!S.J.t.sin_filtro };
+    const hay = disponible(cat, modo, grado, letra); S.J = null;
+    for (let k = 0; k < 60; k++) { nuevoTablero(); if (!document.querySelector('.tablero') || !quiere || S.J.t.pares.some((p) => p.texto === quiere)) break; }
+    if (!document.querySelector('.tablero')) return { nada: true, hay };   // E.1-1 / E.1-2: en esta pantalla esa combinación no se ofrece
+    return { hay, n: S.J.t.pares.length, lim: S.J.t.palabras_limitadas_por_pantalla, textos: S.J.t.pares.map((p) => p.texto), tipo: S.J.disp.tipo, cols: S.J.disp.cols,
+      relleno: (S.J.t.relleno_pantalla || []).length };
   }, o);
   const posiciones = () => pg.evaluate(() => [...document.querySelectorAll('[data-carta]')].map((b) => { let x = 0, y = 0; for (let e = b; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y, b.offsetWidth, b.offsetHeight].join(','); }).join('|'));
   const medida = () => pg.evaluate(() => { const tab = document.querySelector('.tablero'), ps = [...tab.querySelectorAll('.palabra')];
     return { alto: tab.offsetHeight, vh: innerHeight, ancho: document.documentElement.scrollWidth, vw: innerWidth,
       cortadas: ps.filter((e) => e.getBoundingClientRect().width > e.closest('.carta').clientWidth - 4 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).fontSize) * 1.6).map((e) => e.textContent + ' ' + Math.round(e.getBoundingClientRect().width) + '/' + e.closest('.carta').clientWidth + '/' + Math.round(e.getBoundingClientRect().height) + '/' + getComputedStyle(e).fontSize),
       chicas: ps.filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).length }; });
+  const noOfrecidos = [];
   for (const [w, h] of [[360, 740], [375, 667], [390, 844]]) {
     await celular(w, h);
-    for (const letra of ['mayuscula', 'minuscula']) for (const [cat, modo] of [['profesiones', 'pp'], ['profesiones', 'ip'], ['comidas', 'pp'], ['deportes', 'ip']]) {
-      const t = await armar({ ruta: '9-12', cat, modo, grado: 'dificil', letra });
-      const tag = `${w}px ${modo} ${cat} ${letra} (${t.tipo}, ${t.cols} col.)`;
-      must(!t.sf, `B1 (c): el tablero se armó solo con palabras que entran, ${tag}`);
+    for (const grado of ['dificil', 'intermedio']) for (const letra of ['mayuscula', 'minuscula']) for (const [cat, modo] of [['profesiones', 'pp'], ['profesiones', 'ip'], ['comidas', 'pp'], ['deportes', 'ip']]) {
+      const t = await armar({ ruta: '9-12', cat, modo, grado, letra });
+      if (t.nada) { noOfrecidos.push(`${w}/${grado}/${modo}/${cat}/${letra}`); must(!t.hay, `E.1-1: si no se arma, tampoco se ofrece, ${w}px ${grado} ${modo} ${cat} ${letra}`); continue; }
+      const tag = `${w}px ${grado} ${modo} ${cat} ${letra} (${t.tipo}, ${t.cols} col.)`;
+      must(t.hay, `E.1-1: lo que se arma es lo que se ofrece, ${tag}`);
+      must(t.relleno * 2 <= t.n, `E.1-1: al menos la mitad de las parejas son de su grado, ${tag}: ${t.relleno}/${t.n}`);
       let m = await medida();
       must(m.alto <= m.vh && m.ancho <= m.vw, `REQ-27: el tablero entra en la pantalla sin desplazamiento, ${tag}: ${m.alto}/${m.vh}`);
       const vista = await pg.evaluate(() => { const r = document.querySelector('.tablero').getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1; });
       must(vista, `REQ-27: al empezar, el tablero entero queda a la vista, ${tag}`);
+      // B4: «Seguir» y «Pedir una pista» fijos abajo y a la vista, el tablero entero por encima de la barra, y el tablero no se corre en todo el juego
+      const b4 = await pg.evaluate(() => {
+        const mirar = () => { const vh = innerHeight, bar = document.querySelector('#barra').getBoundingClientRect(), tab = document.querySelector('.tablero').getBoundingClientRect();
+          const bs = ['#t-seguir', '#t-ayuda'].map((s) => document.querySelector(s)).filter(Boolean);
+          bs.forEach((e) => vistos.add(e.id));
+          return { top: Math.round(tab.top * 2) / 2, ok: bs.every((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= vh + 0.5; }) && tab.bottom <= bar.top + 0.5 && tab.top >= -0.5 && bar.bottom <= vh + 0.5 }; };
+        const vistos = new Set(), J = S.J, malos = [];
+        if (J.estado === 'mirando') { document.querySelector('#t-yamire').click(); }
+        const t0 = mirar().top;
+        for (let paso = 0; paso < 3 * J.c.length && J.estado === 'jugando'; paso++) {
+          if (J.pendiente) { const m = mirar(); if (!m.ok || m.top !== t0) malos.push('seguir ' + JSON.stringify(m)); document.querySelector('#t-seguir').click(); }
+          const k = J.c.findIndex((c) => !c.hallada && !c.arriba); if (k < 0) break; tocarCarta(k);
+          const m = mirar(); if (!m.ok || m.top !== t0) malos.push(paso + ' ' + JSON.stringify(m));
+        }
+        return { malos: malos.slice(0, 3), vistos: [...vistos], alto: document.querySelector('#barra').offsetHeight };
+      });
+      must(b4.malos.length === 0 && b4.vistos.includes('t-seguir') && b4.vistos.includes('t-ayuda'), `B4: botones abajo a la vista, sin tapar cartas, tablero quieto, ${tag}: ${JSON.stringify(b4)}`);
+      must(b4.alto <= 72, `B4: la barra cabe en el lugar reservado (${b4.alto} px), ${tag}`);
+      await armar({ ruta: '9-12', cat, modo, grado, letra });
       // mientras se miran todas, y dando vuelta cada carta de a una, ninguna carta cambia de lugar ni de tamaño
       const antes = await posiciones();
       const quietas = await pg.evaluate(() => { const pos = () => [...document.querySelectorAll('[data-carta]')].map((b) => { let x = 0, y = 0; for (let e = b; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y, b.offsetWidth, b.offsetHeight].join(','); }).join('|');
@@ -190,6 +215,25 @@ async function jugarTablero(page, { conError = false } = {}) {
       if (CAP && w === 360 && letra === 'mayuscula' && cat === 'profesiones') await pg.screenshot({ path: path.join(CAP, `movil_${modo}_dificil_profesiones.png`), fullPage: true });
     }
   }
+  must(noOfrecidos.every((x) => /^360\/intermedio\/(pp|ip)\/profesiones\/mayuscula$/.test(x)), 'E.1-1: solo se dejan de ofrecer combinaciones que no llegan a la mitad: ' + noOfrecidos.join(', '));
+  // E.1-1 (2): la persona adulta ve por qué no se ofrece; «Dibujo y dibujo» siempre se ofrece
+  await celular(360, 740);
+  { const r = await pg.evaluate(() => { S.ruta = '9-12'; S.letra = 'mayuscula'; S.gradoDe = { ii: 'intermedio', ip: 'intermedio', pp: 'intermedio' }; S.grado = {}; elegirModo('profesiones');
+      const est = () => Object.fromEntries([...document.querySelectorAll('[data-modo]')].map((b) => [b.dataset.modo, !b.disabled]));
+      const may = est(), txt = (document.querySelector('#m-no-entra') || {}).innerText || '';
+      S.letra = 'minuscula'; elegirModo('profesiones'); return { may, txt, min: est(), txtMin: !!document.querySelector('#m-no-entra') }; });
+    must(r.may.ii && !r.may.pp && !r.may.ip && /De costado o en minúscula entran estas palabras\./.test(r.txt), 'E.1-1 (2): en 360 px, profesiones Intermedio en mayúscula no se ofrece y se avisa a la persona adulta ' + JSON.stringify(r));
+    must(r.min.ii && r.min.pp && r.min.ip && !r.txtMin, 'E.1-1: en minúscula sí se ofrece ' + JSON.stringify(r));
+    await pg.evaluate(() => { S.letra = 'mayuscula'; elegirModo('profesiones'); document.querySelector('[data-modo="pp"]').click(); }); must(!(await pg.$('.tablero')) && (await pg.$eval('[data-modo="pp"]', (e) => e.disabled)), 'E.1-1: tocar una opción apagada no arma tablero'); }
+  // E.1-2: con menos de 360 px solo «Dibujo y dibujo», con la sugerencia de poner el celular de costado; nunca una palabra cortada
+  await celular(320, 640);
+  { const r = await pg.evaluate(() => { S.ruta = '9-12'; S.letra = 'minuscula'; S.gradoDe = { ii: 'facil', ip: 'facil', pp: 'facil' }; S.grado = {}; elegirModo('comidas');
+      return { est: Object.fromEntries([...document.querySelectorAll('[data-modo]')].map((b) => [b.dataset.modo, !b.disabled])), txt: (document.querySelector('#m-no-entra') || {}).innerText || '' }; });
+    must(r.est.ii && !r.est.ip && !r.est.pp && /de costado/i.test(r.txt), 'E.1-2: en 320 px solo «Dibujo y dibujo» y la sugerencia ' + JSON.stringify(r));
+    for (const modo of ['ip', 'pp']) must((await armar({ ruta: '9-12', cat: 'comidas', modo, grado: 'facil', letra: 'minuscula' })).nada, `E.1-2: en 320 px no se arma ${modo} (nunca palabras cortadas)`);
+    const t = await armar({ ruta: '9-12', cat: 'animales', modo: 'ii', grado: 'dificil', letra: 'minuscula' });
+    const m = await medida();
+    must(!t.nada && m.alto <= m.vh && m.ancho <= m.vw, `E.1-2: en 320 px «Dibujo y dibujo» se juega con el tablero entero en pantalla ${m.alto}/${m.vh} ${m.ancho}/${m.vw}`); }
   // B1 (c): en 360 px las palabras que no entran quedan fuera, se marca el tablero y se sugiere el celular de costado; en computadora no
   await celular(360, 740);
   { let vio = false, lim = false, sug = false;

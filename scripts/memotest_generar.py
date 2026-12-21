@@ -166,6 +166,7 @@ banco = {
    "adulto": "Pedile que te cuente cómo hizo para acordarse."},
   "cierre_suave": {"_fuente": "RT-MEM-001-R T12 (T08, M11).", "texto": "Por hoy jugamos un montón. ¡Hasta la próxima!", "terminar": "Terminar",
    "tablero_a_medias": "Terminemos este tablero y después descansamos."},
+  "sugerencia_no_entra": {"_fuente": "RT-MEM-001-R v1.2, E.1-1 (2).", "texto": "De costado o en minúscula entran estas palabras."},
   "sugerencia_celular": {"_fuente": "RT-MEM-001-R v1.1, B1 (4).", "texto": "En el celular de costado entran palabras más largas."},
   "lector_pantalla": {"_fuente": "RT-MEM-001-R T13.", "ajuste": "Uso con lector de pantalla"},
   "rotulos_pendientes": {"_fuente": "Rótulos que la FEC-017 no traía; validados por PSP-SR (RT-MEM-001-R T9).",

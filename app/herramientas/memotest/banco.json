@@ -1540,6 +1540,10 @@
    "terminar": "Terminar",
    "tablero_a_medias": "Terminemos este tablero y después descansamos."
   },
+  "sugerencia_no_entra": {
+   "_fuente": "RT-MEM-001-R v1.2, E.1-1 (2).",
+   "texto": "De costado o en minúscula entran estas palabras."
+  },
   "sugerencia_celular": {
    "_fuente": "RT-MEM-001-R v1.1, B1 (4).",
    "texto": "En el celular de costado entran palabras más largas."

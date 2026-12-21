@@ -105,6 +105,11 @@ must(banco.colores_dL_min_facil === 10, 'B3: ΔL* mínimo 10 en Fácil');
   must(ok && lim, 'B1 (c): con pantalla angosta solo entran palabras que caben, y el tablero queda marcado');
   let t7 = null; try { t7 = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: 2, cabe: (w) => w.length <= 8 }); } catch (e) { }
   must(t7 && t7.pares.every((p) => p.texto.length <= 8) && t7.relleno.length > 0, 'B1 (c): en una pantalla muy angosta se completa con palabras que entran de otro grado y queda como relleno');
+  must(t7 && (t7.relleno_pantalla || []).length * 2 <= t7.pares.length, 'E.1-1: el relleno por pantalla nunca pasa de la mitad de las parejas');
+  { const malo = JSON.parse(JSON.stringify(t7)); malo.relleno_pantalla = malo.pares.slice(0, Math.floor(malo.pares.length / 2) + 1).map((p) => p.el);
+    must(M.validarTablero(banco, modulo, malo).some((e) => /E\.1-1/.test(e)), 'E.1-1: un tablero con menos de la mitad de parejas de su grado se rechaza'); }
+  let t5 = null; try { t5 = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'pp', grado: 'intermedio', ruta: '9-12', letra: 'mayuscula', semilla: 2, cabe: (w) => w.length <= 5 }); } catch (e) { }
+  must(t5 === null, 'E.1-1: si casi ninguna palabra del grado entra, el tablero no se arma (y la combinación no se ofrece)');
   const t = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: 3 });
   must(!t.palabras_limitadas_por_pantalla && M.registro(M.nuevoJuego(t, modulo, banco), modulo, 1).palabras_limitadas_por_pantalla === false, 'B1 (c): sin límite de pantalla no se marca'); }
 // ---------- REQ-16: las palabras de color se escriben en la tinta del portal ----------

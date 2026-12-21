@@ -2,12 +2,14 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-MEM-001 v1.3
-FECHA: 2026-12-01
-REFIERE A: RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
+ID: RT-MEM-001 v1.4
+FECHA: 2026-12-21
+REFIERE A: RT-MEM-001-R v1.2 (sobre la v0.1.3-prueba); RT-MEM-001-R v1.1; RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
 ```
 
 # RT-MEM-001 · Memotest de las cinco categorías (nombre de trabajo)
+
+**Estado (v1.4).** Prototipo v0.1.4-prueba con RT-MEM-001-R v1.2 aplicado (B4, piso de E.1-1, E.1-2): ver la Parte F.
 
 **Estado (v1.1).** Prototipo v0.1.1-prueba con la respuesta de PSP-SR aplicada: ver la Parte C. Las Partes A y B quedan como estaban en v1.0, como registro.
 
@@ -226,3 +228,37 @@ La v0.1.2 se hizo solo con el reenvío, sin el texto de RT-MEM-001-R v1.1. Con e
 1. **Profesiones de Difícil en celular angosto.** [Seguro] En 360 px y en MAYÚSCULA, de las palabras de profesiones de Difícil solo entra ALBAÑIL/ALBAÑILA a 16 px. Para que el tablero tenga sus 6 u 8 profesiones, se completa con profesiones de Intermedio y Fácil que entran, y queda anotado como relleno de otro grado (además de la marca de palabras limitadas). Es lo mismo que ya pasa en Difícil con los grupos de parecidos, pero acá es más. RT-MEM-001-R v1.1 dice «siempre de la lista de su grado». ¿Lo aceptás así, o preferís que en esos celulares «Palabra y palabra» y «Dibujo y palabra» de profesiones en Difícil no se ofrezcan en mayúscula (y la sugerencia diga de girar el celular o usar minúscula)?
 2. **Celulares de 320 px** (modelos viejos). [Seguro] A ese ancho muchos tableros de Difícil no se pueden armar con palabras que entran a 16 px. Hoy, como último recurso, se arma igual y la palabra puede no entrar entera. ¿Fijamos 360 px como ancho mínimo del juego y, por debajo, se pide girar el celular?
 3. **Alto de pantalla.** [Probable] En celulares bajos (667 px) el tablero entero entra, pero la consigna de arriba y los botones de abajo («Seguir», «Pedir una pista») pueden quedar fuera de la vista y hay que desplazarse para tocarlos. El tablero no se mueve. ¿Te alcanza así o pedís que los botones queden siempre fijos abajo?
+
+---
+
+## Parte F · v0.1.4-prueba (RT-MEM-001-R v1.2, sección 4)
+
+### F.1 Para la supervisora, en pocas palabras
+
+- [Seguro] En el celular, «Seguir» y «Pedir una pista» quedan siempre fijos abajo, a la vista junto con el tablero entero, sin tapar ninguna carta. El tablero no se corre en todo el juego. «Volver» pasó arriba, a la derecha.
+- [Seguro] Un tablero solo se completa con palabras de otro grado si al menos la mitad de las parejas son de su grado. Si no llega, esa opción no se ofrece en ese celular y la persona adulta lee: «De costado o en minúscula entran estas palabras.» «Dibujo y dibujo» se ofrece siempre.
+- [Seguro] En pantallas de menos de 360 px de ancho solo se ofrece «Dibujo y dibujo», con la sugerencia de poner el celular de costado. Ya no existe el «último recurso»: nunca se muestra una palabra cortada.
+
+### F.2 Qué se hizo y cómo se prueba
+
+| Punto | Qué se hizo | Prueba |
+| --- | --- | --- |
+| B4 / E.1-3 | Los botones del juego van en una barra fija abajo (72 px como máximo, medido). La disposición del tablero se elige reservando ese lugar: el tablero entra en el alto de la pantalla menos la barra. Al empezar, la vista se acomoda para que el tablero quede entero por encima de la barra; la consigna puede quedar fuera de la vista. | e2e con celular emulado de 360×740, 375×667 y 390×844; Difícil e Intermedio; `pp` e `ip`; mayúscula y minúscula. En cada carta que se da vuelta y en cada «Seguir»: el borde de abajo de «Seguir» y de «Pedir una pista» queda dentro de la pantalla, el tablero termina antes de la barra y su borde de arriba no cambia. |
+| E.1-1 (1) piso | Cada tablero anota su relleno por pantalla (palabras de otro grado puestas porque las del grado no entran). La validación rechaza el tablero si ese relleno es más de la mitad de las parejas. La cantidad de pares del grado y los grupos de parecidos y vecinos no cambian. | `tests/memotest.test.js`: un tablero con más de la mitad de relleno se rechaza; con casi ninguna palabra que entra, no se arma. e2e: en los tableros armados en celular el relleno nunca pasa de la mitad. |
+| E.1-1 (2) no se ofrece | Antes de mostrar los modos se prueba, para ese celular, si cada combinación (categoría, modo, grado, letra) se puede armar. Si no, el botón queda apagado y aparece el texto para la persona adulta. | e2e en 360×740: profesiones Intermedio en mayúscula no ofrece «Dibujo y palabra» ni «Palabra y palabra» y muestra el texto; en minúscula sí se ofrecen; tocar el botón apagado no arma tablero. |
+| E.1-2 | 360 px es el ancho mínimo. Por debajo solo «Dibujo y dibujo», con «En el celular de costado entran palabras más largas.» Se sacó el armado de último recurso. | e2e en 320×640: solo «Dibujo y dibujo» habilitado, con la sugerencia; `ip` y `pp` no arman tablero; «Dibujo y dibujo» Difícil entra entero. |
+
+[Seguro] Qué deja de ofrecerse hoy, medido con el banco actual: en 360×740, solo «Dibujo y palabra» y «Palabra y palabra» de profesiones Intermedio en mayúscula (rutas 6–8 y 9–12). En 375 px o más, todo se ofrece. En 320 px, solo «Dibujo y dibujo».
+
+[Suposición] Cuento como «relleno» del piso solo las palabras de otro grado que se ponen porque las del grado no entran en la pantalla. No cuento los integrantes de grupos de parecidos o vecinos que el propio grado trae (en Difícil, por diseño, ya vienen de otro grado) ni la excepción aceptada de colores en Intermedio. Si el piso tiene que contar también esos, en computadora varios tableros de Difícil (por ejemplo, comidas) dejarían de armarse.
+
+### F.3 Preguntas para PSP-SR
+
+1. **El piso de E.1-1.** ¿Confirmás la lectura de arriba (el piso cuenta solo el relleno por pantalla)?
+2. **El mensaje de pareja en celulares bajos.** [Seguro] En Difícil, en 360×740 y en 375×667, el mensaje que sale debajo del tablero («¡Pareja!», «Miraste todas las letras.») queda detrás de la barra fija: el lector de pantalla lo anuncia, pero no se ve. ¿Lo dejamos así, o pedís que el mensaje vaya dentro de la barra, arriba de los botones? Esto último achica el lugar del tablero y puede hacer que más combinaciones no se ofrezcan en 360 px.
+
+### F.4 Archivos
+
+- HTML de la v0.1.4-prueba con su SHA-256, en el paquete y en la respuesta tipificada.
+- Informes de daltonismo y de escala de grises regenerados (el banco no cambió salvo el texto nuevo para la persona adulta).
+
