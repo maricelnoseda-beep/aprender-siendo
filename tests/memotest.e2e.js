@@ -186,18 +186,31 @@ async function jugarTablero(page, { conError = false } = {}) {
           const bs = ['#t-seguir', '#t-ayuda'].map((s) => document.querySelector(s)).filter(Boolean);
           bs.forEach((e) => vistos.add(e.id));
           return { top: Math.round(tab.top * 2) / 2, ok: bs.every((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= vh + 0.5; }) && tab.bottom <= bar.top + 0.5 && tab.top >= -0.5 && bar.bottom <= vh + 0.5 }; };
-        const vistos = new Set(), J = S.J, malos = [];
+        // B5: el mensaje (pareja, sin pareja, pista) y su parlante se ven enteros, sin nada encima, y el tablero no se mueve al aparecer
+        const pos = () => [...document.querySelectorAll('[data-carta]')].map((b) => { const r = b.getBoundingClientRect(); return [r.left, r.top].map(Math.round).join(','); }).join('|');
+        const verMsj = () => { const m = document.querySelector('#msj'); if (!m.textContent) return true; const rg = document.createRange(); rg.selectNodeContents(m); const r = rg.getBoundingClientRect();
+          const o = document.querySelector('#msj-oir').getBoundingClientRect(), cen = (x) => document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2);
+          msjs.add(m.textContent);
+          return m.contains(cen(r)) && document.querySelector('#msj-oir').contains(cen(o)) && m.scrollHeight <= m.clientHeight + 1 && r.bottom <= innerHeight && o.bottom <= innerHeight; };
+        const vistos = new Set(), msjs = new Set(), J = S.J, malos = [];
         if (J.estado === 'mirando') { document.querySelector('#t-yamire').click(); }
-        const t0 = mirar().top;
+        const t0 = mirar().top, p0 = pos();
+        document.querySelector('#t-ayuda').click();
+        if (!verMsj() || pos() !== p0) malos.push('pista 1');
+        { const otra = J.c.findIndex((c) => c.par !== J.c[0].par); tocarCarta(0); tocarCarta(otra); if (!verMsj() || pos() !== p0) malos.push('sin pareja');
+          if (J.pendiente) document.querySelector('#t-seguir').click();
+          const k = J.c.findIndex((c, i) => i > 0 && c.par === J.c[0].par); tocarCarta(0); tocarCarta(k); if (!verMsj() || pos() !== p0) malos.push('pareja'); }
         for (let paso = 0; paso < 3 * J.c.length && J.estado === 'jugando'; paso++) {
           if (J.pendiente) { const m = mirar(); if (!m.ok || m.top !== t0) malos.push('seguir ' + JSON.stringify(m)); document.querySelector('#t-seguir').click(); }
           const k = J.c.findIndex((c) => !c.hallada && !c.arriba); if (k < 0) break; tocarCarta(k);
           const m = mirar(); if (!m.ok || m.top !== t0) malos.push(paso + ' ' + JSON.stringify(m));
+          if (!verMsj() || pos() !== p0) malos.push(paso + ' B5 ' + document.querySelector('#msj').textContent);
         }
-        return { malos: malos.slice(0, 3), vistos: [...vistos], alto: document.querySelector('#barra').offsetHeight };
+        return { malos: malos.slice(0, 3), vistos: [...vistos], msjs: [...msjs], alto: document.querySelector('#barra').offsetHeight };
       });
       must(b4.malos.length === 0 && b4.vistos.includes('t-seguir') && b4.vistos.includes('t-ayuda'), `B4: botones abajo a la vista, sin tapar cartas, tablero quieto, ${tag}: ${JSON.stringify(b4)}`);
-      must(b4.alto <= 72, `B4: la barra cabe en el lugar reservado (${b4.alto} px), ${tag}`);
+      must(b4.alto <= 124, `B4: la barra cabe en el lugar reservado (${b4.alto} px), ${tag}`);
+      must(b4.msjs.length >= 3 && b4.msjs.includes(await pg.evaluate(() => T.no_pareja)), `B5: se vieron la pista, «sin pareja» y «pareja», enteros y sin nada encima, ${tag}: ${b4.msjs.join(' / ')}`);
       await armar({ ruta: '9-12', cat, modo, grado, letra });
       // mientras se miran todas, y dando vuelta cada carta de a una, ninguna carta cambia de lugar ni de tamaño
       const antes = await posiciones();
@@ -215,7 +228,15 @@ async function jugarTablero(page, { conError = false } = {}) {
       if (CAP && w === 360 && letra === 'mayuscula' && cat === 'profesiones') await pg.screenshot({ path: path.join(CAP, `movil_${modo}_dificil_profesiones.png`), fullPage: true });
     }
   }
-  must(noOfrecidos.every((x) => /^360\/intermedio\/(pp|ip)\/profesiones\/mayuscula$/.test(x)), 'E.1-1: solo se dejan de ofrecer combinaciones que no llegan a la mitad: ' + noOfrecidos.join(', '));
+  console.log('  no se ofrecen en celular (E.1-1 con la barra de B5):', noOfrecidos.join(', '));
+  must(noOfrecidos.every((x) => /^(360|375)\//.test(x)) && noOfrecidos.includes('360/intermedio/pp/profesiones/mayuscula'), 'E.1-1: en 390 px se ofrece todo; en 360 px, profesiones Intermedio en mayúscula no: ' + noOfrecidos.join(', '));
+  // B5: todos los mensajes del juego entran en los dos renglones reservados, en el celular más angosto
+  await celular(360, 740);
+  { const r = await pg.evaluate(() => { S.ruta = '9-12'; S.letra = 'minuscula'; S.cat = 'comidas'; S.modo = 'pp'; S.gradoDe = { pp: 'dificil' }; S.grado = {}; nuevoTablero();
+      const alto0 = document.querySelector('#barra').offsetHeight, textos = [...Object.values(T.pareja), T.no_pareja, T.pista1, T.pista1_pp_dificil, T.pista2, T.demostracion, T.cierre_suave.tablero_a_medias];
+      const no = textos.filter((t) => { msj(t); const m = document.querySelector('#msj'); return m.scrollHeight > m.clientHeight + 1 || document.querySelector('#barra').offsetHeight !== alto0; });
+      return no; });
+    must(r.length === 0, 'B5: cada mensaje entra en su lugar y la barra no cambia de alto: ' + r.join(' / ')); }
   // E.1-1 (2): la persona adulta ve por qué no se ofrece; «Dibujo y dibujo» siempre se ofrece
   await celular(360, 740);
   { const r = await pg.evaluate(() => { S.ruta = '9-12'; S.letra = 'mayuscula'; S.gradoDe = { ii: 'intermedio', ip: 'intermedio', pp: 'intermedio' }; S.grado = {}; elegirModo('profesiones');

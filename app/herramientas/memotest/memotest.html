@@ -121,10 +121,16 @@ body.grande .tablero.cuatro{--carta-max:170px}
 .celda .parlante svg{width:22px;height:22px}
 .celda .parlante.oculto{visibility:hidden}
 /* B4 (RT-MEM-001-R v1.2): «Seguir» y «Pedir una pista» fijos abajo, siempre a la vista junto con el tablero entero, sin tapar cartas. */
-.barra-juego{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;justify-content:center;align-items:stretch;background:var(--as-superficie,#fff);
-  border-top:1px solid var(--as-borde,#dae3e1);box-shadow:0 -2px 10px rgb(16 47 84 / 8%);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));min-height:var(--alto-barra,64px)}
+.barra-juego{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:6px;background:var(--as-superficie,#fff);
+  border-top:1px solid var(--as-borde,#dae3e1);box-shadow:0 -2px 10px rgb(16 47 84 / 8%);padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+/* B5 (RT-MEM-001-R v1.3): el mensaje del juego va dentro de la barra, arriba de los botones, con su parlante. Tiene reservados
+   dos renglones desde el principio, así la barra no cambia de alto cuando aparece o cambia el mensaje. */
+.barra-juego .msj-caja{width:100%;max-width:760px;margin:0 auto;align-items:center;min-height:44px}
+.barra-juego .msj{min-height:0;height:2.5em;line-height:1.25;padding:0 4px;font-size:1rem;background:transparent;overflow:hidden;display:flex;align-items:center}
+.barra-juego .msj-caja .parlante[hidden]{display:inline-flex;visibility:hidden}
+.barra-botones{display:flex;gap:8px;justify-content:center;align-items:stretch}
 .barra-juego .btn{flex:1 1 0;max-width:240px;min-width:0;white-space:normal;line-height:1.1;padding:4px 8px;font-size:clamp(.8rem,3.4vw,1rem)}
-body:has(.barra-juego) #app{padding-bottom:calc(var(--alto-barra,64px) + 24px)}
+body:has(.barra-juego) #app{padding-bottom:calc(var(--alto-barra,124px) + 24px)}
 .acciones-arriba{display:flex;justify-content:flex-end;margin:-4px 0 6px}
 .botonera{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 /* Cierre y álbum */
@@ -744,7 +750,7 @@ function medirDisposicion(tipo, filas, cols, n, alto = cartaMin()) {
     libre: carta.clientWidth - 10, lado: Math.min(carta.offsetWidth, carta.offsetHeight) };
   sec.remove(); return r;
 }
-const ALTO_BARRA = 72;
+const ALTO_BARRA = 124;   // B4 y B5: mensaje (dos renglones) + botones; la e2e mide que la barra real no pase de este alto
 const cartaMin = () => MODULO.rutas[S.ruta].carta_min_px || 64;
 const MEDIDAS = new Map();
 // las medidas se guardan solo con la fuente del portal ya cargada (antes, la de reemplazo mide distinto)
@@ -969,8 +975,7 @@ function tablero() {
   const otras = [T.consigna, T.consigna_mirar, T.consigna_mirar_neutra].filter((x) => x !== consigna);
   $("#app").innerHTML = `<section class="panel nino" data-modo="${J.t.modo}"><div class="acciones-arriba"><button class="btn sec chico" id="t-volver">${esc(R.volver)}</button></div><div class="consigna"><p id="consigna" class="apilada"><span>${esc(consigna)}</span>${otras.map((x) => `<span class="fantasma" aria-hidden="true">${esc(x)}</span>`).join("")}</p>${escuchar(consigna)}</div>
     <div class="tablero${J.t.filas >= 4 ? " cuatro" : ""}" style="--cols:${J.disp ? J.disp.cols : J.t.cols}" role="group" aria-label="${esc(catNombre())}">${J.c.map((_, k) => htmlCarta(k)).join("")}</div>
-    <div class="msj-caja" style="margin-top:12px"><p class="msj" id="msj"></p><button class="parlante" id="msj-oir" type="button" data-decir="" aria-label="${esc(R.escuchar)}" hidden>${D.parlante}</button></div>
-    <div class="barra-juego" id="barra">${botones.join("")}</div>
+    <div class="barra-juego" id="barra"><div class="msj-caja"><p class="msj" id="msj"></p><button class="parlante" id="msj-oir" type="button" data-decir="" aria-label="${esc(R.escuchar)}" hidden>${D.parlante}</button></div><div class="barra-botones">${botones.join("")}</div></div>
     ${J.t.palabras_limitadas_por_pantalla ? `<p class="small adulto-txt" id="t-sugerencia">${esc(T.sugerencia_celular.texto)}</p>` : ""}</section>`;
   ajustarPalabras();
   $$("[data-carta]").forEach((b) => b.onclick = () => tocarCarta(+b.dataset.carta));

@@ -2,12 +2,14 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-MEM-001 v1.4
+ID: RT-MEM-001 v1.5
 FECHA: 2026-12-21
-REFIERE A: RT-MEM-001-R v1.2 (sobre la v0.1.3-prueba); RT-MEM-001-R v1.1; RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
+REFIERE A: RT-MEM-001-R v1.3 (sobre la v0.1.4-prueba); RT-MEM-001-R v1.2 (sobre la v0.1.3-prueba); RT-MEM-001-R v1.1; RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
 ```
 
 # RT-MEM-001 · Memotest de las cinco categorías (nombre de trabajo)
+
+**Estado (v1.5).** Prototipo v0.1.5-prueba con B5 de RT-MEM-001-R v1.3 corregido: ver la Parte G.
 
 **Estado (v1.4).** Prototipo v0.1.4-prueba con RT-MEM-001-R v1.2 aplicado (B4, piso de E.1-1, E.1-2): ver la Parte F.
 
@@ -261,4 +263,32 @@ La v0.1.2 se hizo solo con el reenvío, sin el texto de RT-MEM-001-R v1.1. Con e
 
 - HTML de la v0.1.4-prueba con su SHA-256, en el paquete y en la respuesta tipificada.
 - Informes de daltonismo y de escala de grises regenerados (el banco no cambió salvo el texto nuevo para la persona adulta).
+
+---
+
+## Parte G · v0.1.5-prueba (RT-MEM-001-R v1.3, B5)
+
+### G.1 Para la supervisora, en pocas palabras
+
+- [Seguro] Los mensajes del juego («¡Pareja!», «Esas no van juntas…», las pistas) ahora salen dentro de la barra de abajo, arriba de los botones, con su parlante. Se ven siempre, junto con el tablero entero, y no tapan cartas.
+- [Seguro] Como la barra es más alta, en celulares bajos (375 × 667) algunas formas de jugar de Difícil en la ruta 9–12 dejan de ofrecerse. Es lo que PSP-SR pidió: mejor menos opciones que una pista que no llega.
+
+### G.2 Qué se hizo y cómo se prueba
+
+| Punto | Qué se hizo | Prueba |
+| --- | --- | --- |
+| B5 | El mensaje y su parlante pasaron a la barra fija, arriba de los botones. Tienen reservados dos renglones desde el principio: la barra mide lo mismo con o sin mensaje (122 px medidos; se reservan 124). La disposición del tablero se elige con ese lugar ya reservado. | e2e en 360×740, 375×667 y 390×844; Difícil e Intermedio; `pp` e `ip`; mayúscula y minúscula. Para la pista de nivel 1, «sin pareja», «pareja» y cada mensaje que aparece al dar vuelta todas las cartas: en el centro del texto y del parlante no hay otro elemento encima, el texto entra entero en su lugar y ninguna carta se mueve al aparecer o cambiar el mensaje. Además, en 360 px, cada texto del juego (incluidos el nivel 2, la demostración y el aviso de cierre) entra en los dos renglones sin cambiar el alto de la barra. |
+| F.3-1 | Confirmado por PSP-SR: el piso cuenta solo el relleno por pantalla. Sin cambios. | — |
+
+[Seguro] Qué deja de ofrecerse hoy (rutas 3–5, 6–8 y 9–12, todas las categorías):
+
+- 360 × 740: «Dibujo y palabra» y «Palabra y palabra» de profesiones Intermedio en mayúscula (6–8 y 9–12). Igual que en la v0.1.4.
+- 375 × 667, solo ruta 9–12, Difícil: profesiones (`ip` y `pp`, mayúscula y minúscula), deportes (`ip` y `pp`, mayúscula), animales (`pp`, mayúscula) y colores (`ip` y `pp`, mayúscula). En todos aparece «De costado o en minúscula entran estas palabras.» para la persona adulta.
+- 390 × 844 o más: se ofrece todo.
+
+La causa en 375 × 667: con 8 parejas, las dos columnas de cartas apaisadas (las únicas donde entran las palabras largas) ya no caben en el alto que queda por encima de la barra, y en la grilla cuadrada entran menos de la mitad de las palabras del grado.
+
+### G.3 Preguntas para PSP-SR
+
+1. [Seguro] En 375 × 667, profesiones de Difícil no se ofrece ni en minúscula, así que la sugerencia «De costado o en minúscula entran estas palabras.» promete algo que en minúscula no pasa (de costado sí). ¿Mantenemos ese texto, o querés uno para cuando tampoco entra en minúscula (por ejemplo, solo «De costado entran estas palabras.»)? El texto es tuyo; yo solo lo muestro.
 
