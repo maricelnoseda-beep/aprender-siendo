@@ -61,7 +61,7 @@ COLORES = {
              ("dorado", "#C9A227"), ("amarillo", None), ("plateado", "#BFC5CC"), ("gris", None)],
 }
 PARECIDOS = {
- "profesiones": [["médica", "enfermero", "dentista"], ["carpintera", "albañila"]],
+ "profesiones": [["médica", "enfermero", "dentista"], ["carpintera", "albañila"], ["policía", "piloto"]],  # policía–piloto: provisorio v0.1.2 (B3), lo más restrictivo hasta leer RT-MEM-001-R v1.1
  "comidas": [["tarta", "torta"], ["mandarina", "naranja"], ["empanada", "medialuna"]],
  "deportes": [["tenis", "pádel", "bádminton"], ["hockey", "golf"], ["rugby", "fútbol"], ["atletismo", "maratón", "triatlón"], ["softbol", "béisbol"]],
  "animales": [["yaguareté", "tigre"], ["guanaco", "llama"], ["ñandú", "avestruz"], ["cóndor", "águila"], ["oso", "mono"]],

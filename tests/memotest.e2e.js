@@ -167,6 +167,40 @@ async function jugarTablero(page, { conError = false } = {}) {
     must(res.cortadas && res.cortadas.length === 0 && res.chicas === 0 && res.ancho <= 360, `REQ-CLI-MEM-26: ${res.palabra} (${letra}) sin cortar y con 16 px o más: ${JSON.stringify(res)}`);
     if (CAP && letra === 'mayuscula' && el === 'profesiones.fonoaudiologo') await page.screenshot({ path: path.join(CAP, 'movil_palabras_largas.png'), fullPage: true });
   }
+  // B1 (REQ-CLI-MEM-27): en el celular, dar vuelta cartas con palabras largas no mueve ninguna carta (Difícil, todas tapadas al empezar)
+  for (const letra of ['mayuscula', 'minuscula']) {
+    const r = await page.evaluate((letra) => {
+      let t = null;
+      for (let s = 1; s < 3000 && !t; s++) { const x = Motor.armarTablero(BANCO, MODULO, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra, semilla: s }); if (x.pares.some((p) => p.texto.length >= 12)) t = x; }
+      S.cat = 'profesiones'; S.modo = 'pp'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.filas = []; tablero();
+      // posición y tamaño de maqueta (sin la animación de giro, que es una transformación visual)
+      const pos = () => [...document.querySelectorAll('[data-carta]')].map((b) => { let x = 0, y = 0; for (let e = b; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y, b.offsetWidth, b.offsetHeight].join(','); }).join('|');
+      const larga = S.J.c.findIndex((c) => S.J.t.pares[c.par].texto.length >= 12);
+      const otra = S.J.c.findIndex((c, k) => k !== larga && c.par !== S.J.c[larga].par);
+      const antes = pos();
+      tocarCarta(larga); const p1 = pos(); tocarCarta(otra); const p2 = pos();
+      document.querySelector('#t-seguir').click(); const p3 = pos();
+      const pal = [...document.querySelectorAll('.tablero .palabra')];
+      return { quieto: antes === p1 && p1 === p2 && p2 === p3, entra: pal.every((e) => e.getBoundingClientRect().width <= e.closest('.carta').clientWidth - 4), px: S.J.disp.px, cols: S.J.disp.cols };
+    }, letra);
+    must(r.quieto, `B1: ninguna carta cambia de lugar ni de tamaño al darlas vuelta (${letra}, ${r.cols} columnas)`);
+    must(r.entra && r.px >= 16, `B1 y REQ-CLI-MEM-26: la palabra entra entera con ${r.px} px`);
+  }
+  // B2: en el celular, el nivel 2 ilumina la fila que se ve, la de la carta que falta
+  { const r = await page.evaluate(() => {
+      const t = Motor.armarTablero(BANCO, MODULO, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: 77 });
+      S.cat = 'profesiones'; S.modo = 'pp'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.filas = []; tablero();
+      const J = S.J, de = (p) => J.c.map((x, k) => (x.par === p ? k : -1)).filter((k) => k >= 0);
+      const [a0, a1] = de(0), [b0, b1] = de(1);
+      tocarCarta(a0); tocarCarta(b0); document.querySelector('#t-seguir').click();
+      tocarCarta(a1); tocarCarta(b1); document.querySelector('#t-seguir').click();   // error de memoria 1
+      tocarCarta(b0); tocarCarta(a0); document.querySelector('#t-seguir').click();   // error 2: falta b1
+      document.querySelector('#t-ayuda').click();
+      const y = (k) => Math.round(document.querySelector(`[data-carta="${k}"]`).getBoundingClientRect().y);
+      const luz = [...document.querySelectorAll('.fila-pista')].map((e) => Math.round(e.getBoundingClientRect().y));
+      return { nivel: J.apoyo_max, objetivo: y(J.objetivoCarta), luz };
+    });
+    must(r.nivel === 2 && r.luz.length > 0 && r.luz.every((v) => v === r.objetivo), 'B2: la fila iluminada es la que se ve, con la carta que falta ' + JSON.stringify(r)); }
   // O9: la carta de dibujo boca arriba dice cuál es
   await page.evaluate(() => { const t = Motor.armarTablero(BANCO, MODULO, { cat: 'animales', modo: 'ii', grado: 'facil', ruta: '6-8', letra: 'mayuscula', semilla: 2 }); S.cat = 'animales'; S.modo = 'ii'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); tablero(); });
   must(/^Carta 1\. Dibujo: \S/.test(await page.$eval('[data-carta="0"]', (e) => e.getAttribute('aria-label'))), 'O9: «Carta 1. Dibujo: vaca»');

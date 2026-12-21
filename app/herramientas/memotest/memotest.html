@@ -92,7 +92,7 @@ select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--as
 .modo-fig span{width:44px;height:44px;border:2px solid var(--as-tinta,#102f54);border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:#fff}
 .modo-fig svg{width:36px;height:36px}
 /* Tablero (FEC-017 §4 y 0.3): sin decoración ni animación de fondo; giro de 300 ms o menos, sin destellos, se quita con «reducir movimiento». */
-.tablero .carta{overflow:hidden}.tablero .carta.arriba:has(.palabra){padding:2px}@media (max-width:400px){.panel.nino{padding:12px 10px}}.tablero.agrandada .carta{aspect-ratio:auto;min-height:72px}.tablero .palabra{display:inline-block;max-width:none}
+.tablero .carta{overflow:hidden}.tablero .carta.arriba:has(.palabra){padding:2px}@media (max-width:400px){.panel.nino{padding:12px 10px}}.tablero.agrandada .carta{aspect-ratio:auto;min-height:72px}.tablero .palabra{display:inline-block;max-width:none;font-size:var(--palabra-px,1.2rem)!important}
 .tablero{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(var(--carta-min,64px),var(--carta-max,150px)));justify-content:center}
 @media (max-width:560px){.tablero{gap:8px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
 .tablero.cuatro{--carta-max:112px;gap:6px 10px}
@@ -662,25 +662,33 @@ function msj(t) {
 /* ---------- REQ-CLI-MEM-26 (Anexo A, O3): una palabra nunca se corta. Se achica la letra hasta 16 px;
    si aun así no entra, se agrandan las cartas (el tablero pasa a menos columnas, mismas cartas). ---------- */
 const MIN_PX = 16;
-function entra(el) { const c = el.closest(".carta") || el.parentElement; return el.scrollWidth <= c.clientWidth - 8; }
-function achicar(el) {
-  el.style.fontSize = "";
-  let px = parseFloat(getComputedStyle(el).fontSize);
-  while (!entra(el) && px > MIN_PX) { px = Math.max(MIN_PX, px - 1); el.style.fontSize = px + "px"; }
-  return entra(el);
+/* B1 (RT-MEM-001-R v1.1, REQ-CLI-MEM-27): la disposición se decide UNA vez por tablero, midiendo TODAS sus palabras
+   (estén boca arriba o boca abajo). Dar vuelta una carta nunca cambia columnas ni tamaños: las cartas no se mueven.
+   Solo se vuelve a calcular si cambia el ancho de la pantalla (girar el celular). */
+function anchoTexto(texto, px) {
+  const m = document.createElement("span"); m.className = "palabra"; m.textContent = texto;
+  m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font-size:${px}px`;
+  document.body.appendChild(m); const w = m.getBoundingClientRect().width; m.remove(); return w;
+}
+function decidirDisposicion(tab) {
+  const J = S.J, textos = J.t.modo === "ii" ? [] : J.t.pares.map((p) => p.texto);
+  let cols = J.t.cols; tab.classList.remove("agrandada"); tab.style.setProperty("--cols", cols);
+  const cabe = () => { const c = tab.querySelector(".carta"); const libre = c.clientWidth - 12; return textos.every((t) => anchoTexto(t, MIN_PX) <= libre); };
+  while (textos.length && !cabe() && cols > 1) { cols -= 1; tab.classList.add("agrandada"); tab.style.setProperty("--cols", cols); }
+  const c = tab.querySelector(".carta"), libre = c.clientWidth - 12;
+  // una sola medida de letra para todo el tablero: la más grande en la que entran todas sus palabras (mínimo 16 px)
+  let px = parseFloat(getComputedStyle(c).fontSize) * 1.35;
+  while (px > MIN_PX && !textos.every((t) => anchoTexto(t, px) <= libre)) px -= 1;
+  J.disp = { cols, agrandada: cols !== J.t.cols, px: Math.max(MIN_PX, px), ancho: window.innerWidth };
 }
 function ajustarPalabras() {
-  const tab = $(".tablero");
-  if (!tab || !S.J) return;
-  let cols = S.J.t.cols;
-  tab.style.setProperty("--cols", cols); tab.classList.remove("agrandada");
-  while (true) {
-    const ok = [...tab.querySelectorAll(".palabra")].every(achicar);
-    if (ok || cols <= 1) break;
-    cols -= 1; tab.style.setProperty("--cols", cols); tab.classList.add("agrandada");
-  }
+  const tab = $(".tablero"); if (!tab || !S.J) return;
+  if (!S.J.disp || S.J.disp.ancho !== window.innerWidth) decidirDisposicion(tab);
+  const d = S.J.disp;
+  tab.style.setProperty("--cols", d.cols); tab.classList.toggle("agrandada", d.agrandada); tab.style.setProperty("--palabra-px", d.px + "px");
 }
-window.addEventListener("resize", () => ajustarPalabras());
+const colsVista = () => (S.J && S.J.disp ? S.J.disp.cols : S.J.t.cols);
+window.addEventListener("resize", () => { if (S.J && S.J.disp && S.J.disp.ancho !== window.innerWidth) { S.J.disp = null; if ($(".tablero")) tablero(); } });
 
 /* ---------- Encabezado: letra MAYÚSCULA o minúscula (rige desde el tablero siguiente, REQ-CLI-MEM-12) y pantalla completa ---------- */
 function encabezado() {
@@ -814,7 +822,7 @@ function htmlCarta(k) {
   const J = S.J, c = J.c[k], p = J.t.pares[c.par];
   const demo = S.mostrarDemo && J.demo === c.par;
   const arriba = c.arriba || c.hallada || J.estado === "mirando" || demo;
-  const fila = Math.floor(k / J.t.cols), clases = ["carta", arriba ? "arriba" : "tapada", c.hallada ? "hallada" : "", S.filas.includes(fila) && !c.hallada ? "fila-pista" : "", J.demo === c.par && !c.hallada ? "demo" : ""].join(" ");
+  const fila = Math.floor(k / colsVista()), clases = ["carta", arriba ? "arriba" : "tapada", c.hallada ? "hallada" : "", S.filas.includes(fila) && !c.hallada ? "fila-pista" : "", J.demo === c.par && !c.hallada ? "demo" : ""].join(" ");
   const cont = !arriba ? D.dorso : c.cara === "img" ? D.lamina(BANCO, p) : `<span class="palabra${p.texto.length > 9 ? " larga" : ""}">${esc(p.texto)}</span>`;
   const et = !arriba ? `${P.carta} ${k + 1}. ${P.carta_tapada}` : `${P.carta} ${k + 1}. ${c.cara === "img" ? "Dibujo: " + p.palabra : p.texto}`;   // O9
   return `<div class="celda"><button class="${clases}" data-carta="${k}" aria-label="${esc(et)}" ${c.hallada ? 'aria-disabled="true"' : ""}>${cont}</button>`
@@ -831,7 +839,7 @@ function tablero() {
   if (J.t.grado === "dificil" && J.estado === "jugando" && !S.mostrarDemo) botones.push(`<button class="btn sec" id="t-todas">${esc(T.mirar_todas)}</button>`);
   botones.push(`<button class="btn sec" id="t-volver">${esc(R.volver)}</button>`);
   $("#app").innerHTML = `<section class="panel nino" data-modo="${J.t.modo}"><div class="consigna"><p id="consigna">${esc(consigna)}</p>${escuchar(consigna)}</div>
-    <div class="tablero${J.t.filas >= 4 ? " cuatro" : ""}" style="--cols:${J.t.cols}" role="group" aria-label="${esc(catNombre())}">${J.c.map((_, k) => htmlCarta(k)).join("")}</div>
+    <div class="tablero${J.t.filas >= 4 ? " cuatro" : ""}" style="--cols:${J.disp ? J.disp.cols : J.t.cols}" role="group" aria-label="${esc(catNombre())}">${J.c.map((_, k) => htmlCarta(k)).join("")}</div>
     <div class="msj-caja" style="margin-top:12px"><p class="msj" id="msj"></p><button class="parlante" id="msj-oir" type="button" data-decir="" aria-label="${esc(R.escuchar)}" hidden>${D.parlante}</button></div>
     <div class="botonera">${botones.join("")}</div></section>`;
   ajustarPalabras();
@@ -862,7 +870,7 @@ function usarAyuda() {
   const J = S.J; if (J.estado !== "jugando") return;
   const a = Motor.usarApoyo(J), nivel = a.nivel;
   if (nivel === 1) { tablero(); msj(J.t.modo === "pp" && J.t.grado === "dificil" ? T.pista1_pp_dificil : T.pista1); return; }
-  if (nivel === 2) { S.filas = a.filas; tablero(); msj(T.pista2); return; }
+  if (nivel === 2) { S.filas = [Math.floor(J.objetivoCarta / colsVista())]; tablero(); msj(T.pista2); return; }
   S.mostrarDemo = true; tablero(); msj(T.demostracion);   // demostración: se ve la pareja; con «Seguir» se tapa y la da vuelta la persona
 }
 

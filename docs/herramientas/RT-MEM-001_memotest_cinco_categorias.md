@@ -2,7 +2,7 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-MEM-001 v1.1
+ID: RT-MEM-001 v1.2
 FECHA: 2026-12-01
 REFIERE A: RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
 ```
@@ -192,3 +192,17 @@ Pruebas: `tests/memotest.test.js` (37.735 verificaciones) y `tests/memotest.e2e.
 - `banco.json` y `laminas.json` regenerados; `modulo.json`.
 - `Informe_daltonismo_memotest` (HTML y Markdown) y `Revision_grises_Facil_memotest.html`.
 - Pruebas: 37.000+ verificaciones con 8.000 tableros y 100+ tableros jugados con clics en el navegador.
+
+---
+
+## Parte D · v0.1.2-prueba (reenvío de RT-MEM-001-R v1.1, 2026-12-21)
+
+[Seguro] El 2026-12-21 se volvió a mandar el mismo archivo v0.1.1 (SHA e4c30b45…): no era una versión nueva. Esta es la v0.1.2.
+
+| Punto | Causa | Qué se hizo | Prueba |
+| --- | --- | --- | --- |
+| B1 (bloqueante, REQ-CLI-MEM-27) | En la v0.1.1 la cantidad de columnas se calculaba con las palabras **que estaban a la vista**. En Difícil todas empiezan tapadas: al dar vuelta una palabra larga, la grilla pasaba a menos columnas y las cartas cambiaban de lugar. | Columnas y tamaño de letra se deciden **una sola vez por tablero**, midiendo todas sus palabras aunque estén tapadas. Todo el tablero usa la misma medida de letra (16 px como mínimo). Dar vuelta cartas no mueve nada. Solo se recalcula si cambia el ancho de la pantalla (por ejemplo, al girar el celular). | e2e en 360 px, mayúscula y minúscula: posición y tamaño de las 16 cartas iguales antes y después de dar vuelta dos cartas y tocar «Seguir». |
+| B2 (fila del nivel 2) | La fila se calculaba con las columnas del diseño de computadora; en el celular, con menos columnas, se iluminaba otra fila. | La fila se calcula con las columnas que se ven en pantalla, y solo la de la carta que falta. | e2e en 360 px: las cartas iluminadas están a la altura de la carta que falta. |
+| B3 (pares parecidos en Fácil) | — | [Suposición] RT-MEM-001-R v1.1 no llegó a este proyecto. Apliqué lo más restrictivo: policía–piloto pasan a ser parecidos (como oso–mono), así no salen juntos en Fácil. Se mantiene la regla «Fácil sin parecidos», validada en 8.000 tableros. | `tests/memotest.test.js` |
+
+**Pedido.** Para cerrar B3 tal como lo pide RT-MEM-001-R v1.1, necesito ese documento: si la lista de pares es otra, la cambio en el generador el mismo día.

@@ -3,10 +3,10 @@
  "nombre": "Memotest de las cinco categorías",
  "nombre_estado": "nombre de trabajo (P2 de la FEC-017, pendiente de la supervisora)",
  "tipo": "herramienta",
- "version": "0.1.1-prueba",
- "fecha": "2026-12-01",
+ "version": "0.1.2-prueba",
+ "fecha": "2026-12-21",
  "fec": "FEC-017 v0.2",
- "revision_tecnica": "RT-MEM-001 v1.1 (respuesta RT-MEM-001-R v1.0)",
+ "revision_tecnica": "RT-MEM-001 v1.2 (RT-MEM-001-R v1.1, reenvío del 2026-12-21: B1, B2, B3)",
  "estado": "borrador: sin registro de aprobación · solo entorno de prueba con datos sintéticos",
  "activo": true,
  "_nota": "Ficha técnica. Estación, habilidades, grados, apoyos, textos y números salen de la FEC-017 v0.2 (contenido clínico de PSP-SR, nivel C). DEV-IA solo traduce a parámetros de código lo que la ficha dice. Lo marcado «propuesta» rige mientras la supervisora no decida P2 a P7.",
@@ -296,5 +296,9 @@
  "discapacidad": {
   "_fuente": "RT-MEM-001-R T11",
   "regla": "el tipo rota entre los tableros de la sesión (silla, audífono, prótesis, bastón) y nunca va en una carta que en ese tablero es distractor parecido"
+ },
+ "disposicion": {
+  "_fuente": "RT-MEM-001-R v1.1, B1 (REQ-CLI-MEM-27)",
+  "regla": "columnas y tamaño de letra se deciden una vez por tablero midiendo todas sus palabras; dar vuelta cartas no mueve nada; solo se recalcula si cambia el ancho de pantalla"
  }
 }

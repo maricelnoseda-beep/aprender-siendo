@@ -1274,6 +1274,10 @@
    [
     "profesiones.carpintera",
     "profesiones.albanila"
+   ],
+   [
+    "profesiones.policia",
+    "profesiones.piloto"
    ]
   ],
   "comidas": [
