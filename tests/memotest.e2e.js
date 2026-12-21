@@ -150,57 +150,72 @@ async function jugarTablero(page, { conError = false } = {}) {
   await page.click('#a-seguir');
   must(!!(await page.$('[data-cat]')), 'T12: la persona adulta confirma y se puede seguir');
   await page.click('#c-adulto');
-  // REQ-CLI-MEM-26 (O3): ninguna palabra se corta, en un celular de 360 px, en mayúscula y en minúscula
-  await page.setViewportSize({ width: 360, height: 760 });
-  for (const letra of ['mayuscula', 'minuscula']) for (const [cat, el, grado] of [['comidas', 'comidas.medialuna', 'dificil'], ['profesiones', 'profesiones.fonoaudiologo', 'dificil'], ['profesiones', 'profesiones.programadora', 'dificil']]) {
-    const res = await page.evaluate(({ letra, cat, el, grado }) => {
-      let t = null;
-      for (let s = 1; s < 3000 && !t; s++) { const x = Motor.armarTablero(BANCO, MODULO, { cat, modo: 'pp', grado, ruta: '9-12', letra, semilla: s }); if (x.pares.some((p) => p.el === el && p.palabra !== 'programador')) t = x; }
-      if (!t) return { falta: true };
-      S.cat = cat; S.modo = 'pp'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.J.c.forEach((c) => { c.arriba = true; }); tablero();
-      const ps = [...document.querySelectorAll('.tablero .palabra')];
-      return { cortadas: ps.filter((p) => p.getBoundingClientRect().width > p.closest('.carta').clientWidth - 6 || p.getBoundingClientRect().height > parseFloat(getComputedStyle(p).fontSize) * 1.6).map((p) => p.textContent),
-        chicas: ps.filter((p) => parseFloat(getComputedStyle(p).fontSize) < 16).length, ancho: document.documentElement.scrollWidth,
-        palabra: t.pares.find((p) => p.el === el).texto };
-    }, { letra, cat, el, grado });
-    must(!res.falta, `O3: hay tablero con ${el}`);
-    must(res.cortadas && res.cortadas.length === 0 && res.chicas === 0 && res.ancho <= 360, `REQ-CLI-MEM-26: ${res.palabra} (${letra}) sin cortar y con 16 px o más: ${JSON.stringify(res)}`);
-    if (CAP && letra === 'mayuscula' && el === 'profesiones.fonoaudiologo') await page.screenshot({ path: path.join(CAP, 'movil_palabras_largas.png'), fullPage: true });
+  // REQ-CLI-MEM-26, 27 y B1–B2 (RT-MEM-001-R v1.1) en celulares de 360, 375 y 390 px, con el armado real del juego
+  // los celulares se prueban como celulares (barras de desplazamiento superpuestas, táctil)
+  let pg = page;
+  const celular = async (w, h) => { if (pg !== page) await pg.context().close(); const ctx = await b.newContext({ isMobile: true, hasTouch: true, viewport: { width: w, height: h } }); pg = await ctx.newPage(); pg.on('pageerror', (e) => errs.push(e.message)); await pg.goto(archivo); await pg.evaluate(() => document.fonts.ready.then(() => true)); };
+  const armar = (o) => pg.evaluate(({ ruta, cat, modo, grado, letra, quiere }) => {
+    S.ruta = ruta; S.letra = letra; S.cat = cat; S.modo = modo; S.gradoDe = { [modo]: grado }; S.grado = {}; S.limiteMs = null; S.avisado = false;
+    for (let k = 0; k < 60; k++) { nuevoTablero(); if (!quiere || S.J.t.pares.some((p) => p.texto === quiere)) break; }
+    return { n: S.J.t.pares.length, lim: S.J.t.palabras_limitadas_por_pantalla, textos: S.J.t.pares.map((p) => p.texto), tipo: S.J.disp.tipo, cols: S.J.disp.cols, sf: !!S.J.t.sin_filtro };
+  }, o);
+  const posiciones = () => pg.evaluate(() => [...document.querySelectorAll('[data-carta]')].map((b) => { let x = 0, y = 0; for (let e = b; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y, b.offsetWidth, b.offsetHeight].join(','); }).join('|'));
+  const medida = () => pg.evaluate(() => { const tab = document.querySelector('.tablero'), ps = [...tab.querySelectorAll('.palabra')];
+    return { alto: tab.offsetHeight, vh: innerHeight, ancho: document.documentElement.scrollWidth, vw: innerWidth,
+      cortadas: ps.filter((e) => e.getBoundingClientRect().width > e.closest('.carta').clientWidth - 4 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).fontSize) * 1.6).map((e) => e.textContent + ' ' + Math.round(e.getBoundingClientRect().width) + '/' + e.closest('.carta').clientWidth + '/' + Math.round(e.getBoundingClientRect().height) + '/' + getComputedStyle(e).fontSize),
+      chicas: ps.filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).length }; });
+  for (const [w, h] of [[360, 740], [375, 667], [390, 844]]) {
+    await celular(w, h);
+    for (const letra of ['mayuscula', 'minuscula']) for (const [cat, modo] of [['profesiones', 'pp'], ['profesiones', 'ip'], ['comidas', 'pp'], ['deportes', 'ip']]) {
+      const t = await armar({ ruta: '9-12', cat, modo, grado: 'dificil', letra });
+      const tag = `${w}px ${modo} ${cat} ${letra} (${t.tipo}, ${t.cols} col.)`;
+      must(!t.sf, `B1 (c): el tablero se armó solo con palabras que entran, ${tag}`);
+      let m = await medida();
+      must(m.alto <= m.vh && m.ancho <= m.vw, `REQ-27: el tablero entra en la pantalla sin desplazamiento, ${tag}: ${m.alto}/${m.vh}`);
+      const vista = await pg.evaluate(() => { const r = document.querySelector('.tablero').getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1; });
+      must(vista, `REQ-27: al empezar, el tablero entero queda a la vista, ${tag}`);
+      // mientras se miran todas, y dando vuelta cada carta de a una, ninguna carta cambia de lugar ni de tamaño
+      const antes = await posiciones();
+      const quietas = await pg.evaluate(() => { const pos = () => [...document.querySelectorAll('[data-carta]')].map((b) => { let x = 0, y = 0; for (let e = b; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y, b.offsetWidth, b.offsetHeight].join(','); }).join('|');
+        const a = pos(); let ok = true; const J = S.J;
+        if (document.querySelector('#t-todas')) { document.querySelector('#t-todas').click(); ok = ok && pos() === a; if (document.querySelector('#t-yamire')) document.querySelector('#t-yamire').click(); }
+        for (let k = 0; k < J.c.length && J.estado === 'jugando'; k++) { if (J.pendiente) document.querySelector('#t-seguir').click(); if (!J.c[k].hallada) tocarCarta(k); ok = ok && pos() === a; }
+        return ok; });
+      must(antes && quietas, `REQ-27 / B1: ninguna carta se mueve al dar vuelta, con «Mirar todas» ni con «Seguir», ${tag}`);
+      await pg.evaluate(() => S.J.c.forEach((c) => { c.arriba = true; }));
+      await pg.evaluate(() => tablero());
+      m = await medida();
+      must(m.cortadas.length === 0 && m.chicas === 0, `REQ-26: palabras enteras a 16 px o más, ${tag}: ${m.cortadas.join(', ')}`);
+      must((await posiciones()) === antes, `REQ-27: con todas boca arriba las cartas siguen en su lugar, ${tag}`);
+      if (CAP && w === 360 && letra === 'mayuscula' && cat === 'profesiones') await pg.screenshot({ path: path.join(CAP, `movil_${modo}_dificil_profesiones.png`), fullPage: true });
+    }
   }
-  // B1 (REQ-CLI-MEM-27): en el celular, dar vuelta cartas con palabras largas no mueve ninguna carta (Difícil, todas tapadas al empezar)
-  for (const letra of ['mayuscula', 'minuscula']) {
-    const r = await page.evaluate((letra) => {
-      let t = null;
-      for (let s = 1; s < 3000 && !t; s++) { const x = Motor.armarTablero(BANCO, MODULO, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra, semilla: s }); if (x.pares.some((p) => p.texto.length >= 12)) t = x; }
-      S.cat = 'profesiones'; S.modo = 'pp'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.filas = []; tablero();
-      // posición y tamaño de maqueta (sin la animación de giro, que es una transformación visual)
-      const pos = () => [...document.querySelectorAll('[data-carta]')].map((b) => { let x = 0, y = 0; for (let e = b; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y, b.offsetWidth, b.offsetHeight].join(','); }).join('|');
-      const larga = S.J.c.findIndex((c) => S.J.t.pares[c.par].texto.length >= 12);
-      const otra = S.J.c.findIndex((c, k) => k !== larga && c.par !== S.J.c[larga].par);
-      const antes = pos();
-      tocarCarta(larga); const p1 = pos(); tocarCarta(otra); const p2 = pos();
-      document.querySelector('#t-seguir').click(); const p3 = pos();
-      const pal = [...document.querySelectorAll('.tablero .palabra')];
-      return { quieto: antes === p1 && p1 === p2 && p2 === p3, entra: pal.every((e) => e.getBoundingClientRect().width <= e.closest('.carta').clientWidth - 4), px: S.J.disp.px, cols: S.J.disp.cols };
-    }, letra);
-    must(r.quieto, `B1: ninguna carta cambia de lugar ni de tamaño al darlas vuelta (${letra}, ${r.cols} columnas)`);
-    must(r.entra && r.px >= 16, `B1 y REQ-CLI-MEM-26: la palabra entra entera con ${r.px} px`);
-  }
+  // B1 (c): en 360 px las palabras que no entran quedan fuera, se marca el tablero y se sugiere el celular de costado; en computadora no
+  await celular(360, 740);
+  { let vio = false, lim = false, sug = false;
+    for (let k = 0; k < 8; k++) { const t = await armar({ ruta: '9-12', cat: 'profesiones', modo: 'pp', grado: 'dificil', letra: 'mayuscula' });
+      vio = vio || t.textos.some((x) => /FONOAUDI|PROGRAMADOR|BIBLIOTECARI/.test(x)); lim = lim || t.lim; sug = sug || !!(await pg.$('#t-sugerencia')); }
+    must(!vio && lim && sug, 'B1 (c): en 360 px no salen palabras que no entran, el tablero queda marcado y se ve la sugerencia para la persona adulta');
+    must(/celular de costado/.test(await pg.$eval('#t-sugerencia', (e) => e.innerText)), 'B1 (4): texto de la sugerencia'); }
   // B2: en el celular, el nivel 2 ilumina la fila que se ve, la de la carta que falta
-  { const r = await page.evaluate(() => {
-      const t = Motor.armarTablero(BANCO, MODULO, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: 77 });
-      S.cat = 'profesiones'; S.modo = 'pp'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.filas = []; tablero();
+  { await armar({ ruta: '9-12', cat: 'profesiones', modo: 'pp', grado: 'dificil', letra: 'mayuscula' });
+    const r = await pg.evaluate(() => {
       const J = S.J, de = (p) => J.c.map((x, k) => (x.par === p ? k : -1)).filter((k) => k >= 0);
       const [a0, a1] = de(0), [b0, b1] = de(1);
       tocarCarta(a0); tocarCarta(b0); document.querySelector('#t-seguir').click();
-      tocarCarta(a1); tocarCarta(b1); document.querySelector('#t-seguir').click();   // error de memoria 1
-      tocarCarta(b0); tocarCarta(a0); document.querySelector('#t-seguir').click();   // error 2: falta b1
+      tocarCarta(a1); tocarCarta(b1); document.querySelector('#t-seguir').click();
+      tocarCarta(b0); tocarCarta(a0); document.querySelector('#t-seguir').click();
       document.querySelector('#t-ayuda').click();
-      const y = (k) => Math.round(document.querySelector(`[data-carta="${k}"]`).getBoundingClientRect().y);
+      const y = (k) => document.querySelector(`[data-carta="${k}"]`).getBoundingClientRect().y;
       const luz = [...document.querySelectorAll('.fila-pista')].map((e) => Math.round(e.getBoundingClientRect().y));
-      return { nivel: J.apoyo_max, objetivo: y(J.objetivoCarta), luz };
+      return { nivel: J.apoyo_max, objetivo: Math.round(y(J.objetivoCarta)), luz };
     });
     must(r.nivel === 2 && r.luz.length > 0 && r.luz.every((v) => v === r.objetivo), 'B2: la fila iluminada es la que se ve, con la carta que falta ' + JSON.stringify(r)); }
+  await pg.context().close(); pg = page; await pg.setViewportSize({ width: 1100, height: 900 });
+  { let vio = false, lim = false;
+    for (let k = 0; k < 25 && !vio; k++) { const t = await armar({ ruta: '9-12', cat: 'profesiones', modo: 'pp', grado: 'dificil', letra: 'mayuscula' }); vio = vio || t.textos.some((x) => /FONOAUDI|PROGRAMADOR/.test(x)); lim = lim || t.lim; }
+    must(vio && !lim, 'B1 (c): en computadora entran todas las palabras del grado y el tablero no se marca'); }
+  await page.setViewportSize({ width: 360, height: 740 });
   // O9: la carta de dibujo boca arriba dice cuál es
   await page.evaluate(() => { const t = Motor.armarTablero(BANCO, MODULO, { cat: 'animales', modo: 'ii', grado: 'facil', ruta: '6-8', letra: 'mayuscula', semilla: 2 }); S.cat = 'animales'; S.modo = 'ii'; S.J = Motor.nuevoJuego(t, MODULO, BANCO); tablero(); });
   must(/^Carta 1\. Dibujo: \S/.test(await page.$eval('[data-carta="0"]', (e) => e.getAttribute('aria-label'))), 'O9: «Carta 1. Dibujo: vaca»');

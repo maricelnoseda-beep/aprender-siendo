@@ -2,7 +2,7 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-MEM-001 v1.2
+ID: RT-MEM-001 v1.3
 FECHA: 2026-12-01
 REFIERE A: RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
 ```
@@ -206,3 +206,23 @@ Pruebas: `tests/memotest.test.js` (37.735 verificaciones) y `tests/memotest.e2e.
 | B3 (pares parecidos en Fácil) | — | [Suposición] RT-MEM-001-R v1.1 no llegó a este proyecto. Apliqué lo más restrictivo: policía–piloto pasan a ser parecidos (como oso–mono), así no salen juntos en Fácil. Se mantiene la regla «Fácil sin parecidos», validada en 8.000 tableros. | `tests/memotest.test.js` |
 
 **Pedido.** Para cerrar B3 tal como lo pide RT-MEM-001-R v1.1, necesito ese documento: si la lista de pares es otra, la cambio en el generador el mismo día.
+
+---
+
+## Parte E · v0.1.3-prueba (RT-MEM-001-R v1.1 completo)
+
+La v0.1.2 se hizo solo con el reenvío, sin el texto de RT-MEM-001-R v1.1. Con el documento completo se revisó y quedaban cosas por hacer. Esta versión es la que va al control clínico 2.
+
+| Punto | Qué pedía | Qué se hizo | Prueba |
+| --- | --- | --- | --- |
+| B1 · REQ-CLI-MEM-27 | Disposición fija con todas las palabras; tablero entero en la pantalla sin desplazamiento | Antes de armar el tablero se elige la disposición entre tres: la grilla del grado con cartas cuadradas, la misma grilla con cartas apaisadas (palabra y parlante al costado) o dos columnas apaisadas. Solo valen las que entran en la pantalla y respetan el tamaño mínimo de carta de la ruta. Gana la que deja entrar más palabras del grado. No cambia en todo el tablero (dar vuelta, «Mirar todas», pistas, «Seguir», cambio de letra, girar el celular). La pareja encontrada se marca sin cambiar el tamaño de la carta. El texto de arriba reserva el lugar del más largo, así el tablero no se corre. Al empezar, la vista se acomoda para que el tablero entero quede en pantalla. | e2e con celular emulado de 360, 375 y 390 px, `pp` e `ip` Difícil, mayúscula y minúscula: la posición y el tamaño de cada carta no cambian al dar vuelta cada carta, con «Mirar todas» ni con «Seguir»; alto del tablero ≤ alto de la pantalla; ninguna palabra cortada ni por debajo de 16 px. |
+| B1 · opción (c) modificada | Solo palabras que entran enteras a 16 px; marca `palabras_limitadas_por_pantalla`; sugerencia para el adulto | El tablero se arma solo con palabras que entran en la disposición elegida (en profesiones, las dos formas). Si alguna del grado quedó afuera, el tablero se marca, el registro lo guarda y la vista profesional lo muestra en la columna «Palabras limitadas por pantalla». Debajo del tablero, en letra de persona adulta: «En el celular de costado entran palabras más largas.» | e2e: en 360 px no aparecen FONOAUDIÓLOGO, PROGRAMADOR ni BIBLIOTECARIO, el tablero queda marcado y se ve la sugerencia; en computadora entran todas y no se marca. |
+| B2 | Fila del nivel 2 con la disposición que se ve | Se calcula con las columnas de la disposición del tablero. | e2e en 360 px. |
+| B3 | Policía–piloto parecidos; chef–panadero y pan–papa parecidos solo en Fácil; ΔL* ≥ 10 en Fácil | Policía–piloto en el grupo de parecidos. Chef–panadero y pan–papa en una lista aparte (`parecidos_boceto_facil`) que solo rige en Fácil: en Intermedio y Difícil pueden ir juntos. Cada tablero de colores de Fácil se rechaza si dos colores difieren menos de ΔL* 10 (el set actual cumple: mínimo 10,6). | `tests/memotest.test.js` (8.000 tableros más casos armados a propósito). |
+| C.4-4 | Cierre suave en 6–12 sin confirmación | Ya estaba así. | e2e. |
+
+### E.1 Preguntas para PSP-SR
+
+1. **Profesiones de Difícil en celular angosto.** [Seguro] En 360 px y en MAYÚSCULA, de las palabras de profesiones de Difícil solo entra ALBAÑIL/ALBAÑILA a 16 px. Para que el tablero tenga sus 6 u 8 profesiones, se completa con profesiones de Intermedio y Fácil que entran, y queda anotado como relleno de otro grado (además de la marca de palabras limitadas). Es lo mismo que ya pasa en Difícil con los grupos de parecidos, pero acá es más. RT-MEM-001-R v1.1 dice «siempre de la lista de su grado». ¿Lo aceptás así, o preferís que en esos celulares «Palabra y palabra» y «Dibujo y palabra» de profesiones en Difícil no se ofrezcan en mayúscula (y la sugerencia diga de girar el celular o usar minúscula)?
+2. **Celulares de 320 px** (modelos viejos). [Seguro] A ese ancho muchos tableros de Difícil no se pueden armar con palabras que entran a 16 px. Hoy, como último recurso, se arma igual y la palabra puede no entrar entera. ¿Fijamos 360 px como ancho mínimo del juego y, por debajo, se pide girar el celular?
+3. **Alto de pantalla.** [Probable] En celulares bajos (667 px) el tablero entero entra, pero la consigna de arriba y los botones de abajo («Seguir», «Pedir una pista») pueden quedar fuera de la vista y hay que desplazarse para tocarlos. El tablero no se mueve. ¿Te alcanza así o pedís que los botones queden siempre fijos abajo?

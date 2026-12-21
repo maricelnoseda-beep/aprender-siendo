@@ -11,7 +11,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>__BRAND_FONT__
 :root{color-scheme:light}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}
 html,body{margin:0}
 body{background:var(--as-papel,#fcfaf7);color:var(--as-tinta,#102f54);font-family:var(--as-fuente,"Nunito",system-ui,sans-serif);
   font-size:18px;line-height:1.45;padding:12px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
@@ -92,7 +92,8 @@ select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--as
 .modo-fig span{width:44px;height:44px;border:2px solid var(--as-tinta,#102f54);border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:#fff}
 .modo-fig svg{width:36px;height:36px}
 /* Tablero (FEC-017 §4 y 0.3): sin decoración ni animación de fondo; giro de 300 ms o menos, sin destellos, se quita con «reducir movimiento». */
-.tablero .carta{overflow:hidden}.tablero .carta.arriba:has(.palabra){padding:2px}@media (max-width:400px){.panel.nino{padding:12px 10px}}.tablero.agrandada .carta{aspect-ratio:auto;min-height:72px}.tablero .palabra{display:inline-block;max-width:none;font-size:var(--palabra-px,1.2rem)!important}
+.consigna p.apilada{display:grid}.consigna p.apilada>span{grid-area:1/1}.consigna p.apilada>.fantasma{visibility:hidden}
+.tablero .carta{overflow:hidden}.tablero .carta.arriba:has(.palabra){padding:2px}@media (max-width:400px){.panel.nino{padding:12px 10px}}.tablero.apaisada{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))!important;justify-content:stretch}.tablero.apaisada .celda{flex-direction:row;min-width:0;gap:4px}.tablero.apaisada .carta{aspect-ratio:auto;height:var(--alto-apaisada,64px);min-height:0;flex:1;min-width:0}.tablero.apaisada .carta .dorso{height:70%;width:auto;aspect-ratio:1}.tablero .palabra{display:inline-block;max-width:none;font-size:var(--palabra-px,1.2rem)!important}
 .tablero{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(var(--carta-min,64px),var(--carta-max,150px)));justify-content:center}
 @media (max-width:560px){.tablero{gap:8px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
 .tablero.cuatro{--carta-max:112px;gap:6px 10px}
@@ -108,7 +109,8 @@ body.grande .tablero.cuatro{--carta-max:170px}
 .carta svg{width:100%;height:100%}
 .carta .dorso{display:block;width:58%;height:58%;border-radius:50%;background:#fff var(--as-marca,none) center/76% no-repeat;border:3px solid var(--as-sol,#ffb82e)}
 /* Encontrada: borde doble y tilde, no solo color (FEC-017 0.3). */
-.carta.hallada{border-style:double;border-width:7px;border-color:var(--as-verde,#196b6a);background:#fff}
+.carta.hallada{border-color:var(--as-verde,#196b6a);background:#fff;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--as-verde,#196b6a)}
+.tablero.apaisada .carta.hallada::after{width:20px;height:20px;font-size:.9rem;top:1px;right:2px}
 .carta.hallada::after{content:"✓";position:absolute;top:2px;right:6px;font-weight:900;font-size:1.2rem;color:var(--as-verde,#196b6a);background:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--as-verde,#196b6a)}
 .carta.fila-pista{box-shadow:0 0 0 5px var(--as-sol,#ffb82e)}
 .carta.demo{box-shadow:0 0 0 6px var(--as-coral,#f58060)}
@@ -169,14 +171,24 @@ const Motor = (() => {
   const porId = (banco) => banco._idx || (Object.defineProperty(banco, "_idx", { value: Object.fromEntries(banco.elementos.map((e) => [e.id, e])) }), banco._idx);
   const grupoDe = (banco, cat, a, b) => (banco.parecidos[cat] || []).some((g) => g.includes(a) && g.includes(b));
   const vecinos = (banco, cat, a, b) => (banco.vecinos_ortograficos[cat] || []).some((p) => p.includes(a) && p.includes(b));
+  /* L* de CIELAB (D65) de un color: para el ΔL* ≥ 10 de Fácil (RT-MEM-001-R v1.1, C.4-2). */
+  function Lstar(hex) {
+    const c = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    return 116 * (y > 0.008856 ? Math.cbrt(y) : 7.787 * y + 16 / 116) - 16;
+  }
+  const bocetoFacil = (banco, cat, a, b) => ((banco.parecidos_boceto_facil || {})[cat] || []).some((g) => g.includes(a) && g.includes(b));
   const prohibido = (banco, a, b) => banco.colores_prohibidos_juntos.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
   const formasDe = (e) => (e.genero === "variable" ? ["f", "m"].filter((g) => !(e.forma_excluida && e.forma_excluida[e.formas[g]])) : []);
   const PIELES = ["#F6D7B8", "#E2AA7E", "#C68642", "#8D5524", "#5C3A21"];
   const PELOS = ["#3B2A1E", "#7A4A24", "#1B1B1B", "#C99528", "#8C8C8C"];
 
   /* Elegir los elementos del tablero según el grado (FEC-017 §5.2 y 5.5 a 5.9). */
-  function elegir(banco, cat, modo, grado, n, r) {
-    const idx = porId(banco), base = banco.elementos.filter((e) => e.cat === cat && !e.excluido);
+  /* B1 (RT-MEM-001-R v1.1, opción c modificada): en pantallas angostas solo entran al tablero elementos cuyas palabras
+     (todas sus formas) entran enteras a 16 px en la disposición elegida. `ok` lo arma la interfaz midiendo; sin pantalla, todo entra. */
+  const formasTexto = (e) => (e.genero === "variable" ? formasDe(e).map((g) => e.formas[g]) : [e.palabra]);
+  function elegir(banco, cat, modo, grado, n, r, ok = () => true) {
+    const idx = porId(banco), base = banco.elementos.filter((e) => e.cat === cat && !e.excluido && ok(e));
     const del = (g) => mezclar(base.filter((e) => e.grado === g), r);
     if (cat === "colores" && grado !== "dificil") {       // REQ-CLI-MEM-15: nunca juntos los pares que se confunden con daltonismo
       const pool = del(grado), extra = grado === "intermedio" ? del("facil") : [], out = [], relleno = [];
@@ -187,15 +199,33 @@ const Motor = (() => {
       }
       return { els: out, relleno };
     }
-    if (grado !== "dificil") return { els: del(grado).slice(0, n), relleno: [] };
+    /* Si en una pantalla muy angosta no alcanzan las palabras del grado que entran, se completa con palabras que entran de los grados
+       vecinos de la misma categoría y queda registrado como relleno (pregunta abierta a PSP-SR, RT-MEM-001 v1.3). */
+    const completar = (out) => { for (const g of grado === "facil" ? ["intermedio", "dificil"] : grado === "intermedio" ? ["facil", "dificil"] : ["intermedio", "facil"])
+      for (const e of del(g)) { if (out.length >= n) return out; if (!out.some((o) => o.id === e.id)) out.push(e); } return out; };
+    /* Profesiones: con pocas palabras que entran, la cantidad de profesiones con dos formas puede quedar impar y no se pueden
+       equilibrar femeninas y masculinas (REQ-14). Se cambia la última que no es de un grupo de parecidos por una del otro tipo, del mismo grado primero. */
+    const parear = (out, fijos = 0) => {
+      if (cat !== "profesiones" || out.filter((e) => e.genero === "variable").length % 2 === 0) return out;
+      const cands = [...del(grado), ...GR.filter((g) => g !== grado).flatMap(del)];
+      for (let k = out.length - 1; k >= fijos; k--) {
+        const alt = cands.find((c) => !out.includes(c) && (c.genero === "variable") !== (out[k].genero === "variable"));
+        if (alt) { out[k] = alt; return out; }
+      }
+      return out;
+    };
+    if (grado !== "dificil") { const out = parear(completar(del(grado).slice(0, n))); return { els: out, relleno: out.filter((e) => e.grado !== grado).map((e) => e.id) }; }
     /* Difícil: pares parecidos (y en palabra-palabra, vecinos ortográficos) en el mismo tablero. */
     const grupos = [...(modo === "pp" ? mezclar(banco.vecinos_ortograficos[cat] || [], r) : []), ...mezclar(banco.parecidos[cat] || [], r)];
     const tope = cat === "colores" ? n : Math.max(2, n - 2), out = [];
     for (const g of grupos) {
-      const nuevos = g.filter((id) => !out.some((o) => o.id === id) && idx[id] && !idx[id].excluido);
+      const nuevos = g.filter((id) => !out.some((o) => o.id === id) && idx[id] && !idx[id].excluido && ok(idx[id]));
+      if (nuevos.length < 2 && !out.some((o) => g.includes(o.id))) continue;
       if (out.length + nuevos.length <= tope) out.push(...nuevos.map((id) => idx[id]));
     }
+    const fijos = out.length;
     for (const e of del("dificil")) { if (out.length >= n) break; if (!out.some((o) => o.id === e.id)) out.push(e); }
+    completar(out); parear(out, Math.min(fijos, out.length - 1));
     return { els: out.slice(0, n), relleno: out.filter((e) => e.grado !== "dificil").map((e) => e.id) };
   }
 
@@ -247,19 +277,21 @@ const Motor = (() => {
   function firma(t) { return t.cartas.map((c) => t.pares[c.par].el + ":" + c.cara).join(","); }
 
   /* Armar un tablero válido. Si una combinación no cumple las reglas, se arma otra (determinista por semilla). */
-  function armarTablero(banco, mod, { cat, modo, grado, ruta, letra, semilla = 1, anterior = null, rotacion = 0 }) {
+  function armarTablero(banco, mod, { cat, modo, grado, ruta, letra, semilla = 1, anterior = null, rotacion = 0, cabe = null }) {
     const n = paresDe(mod, ruta, grado);
     if (!n) throw new Error("grado no disponible en la ruta");
     const r = rng(semilla);
+    const ok = cabe && modo !== "ii" ? (e) => formasTexto(e).every((w) => cabe(letraDe(w, letra))) : () => true;
+    const limitadas = banco.elementos.some((e) => e.cat === cat && e.grado === grado && !e.excluido && !ok(e));
     let ultimoError = [];
     for (let intento = 0; intento < 600; intento++) {
-      const { els, relleno } = elegir(banco, cat, modo, grado, n, r);
+      const { els, relleno } = elegir(banco, cat, modo, grado, n, r, ok);
       if (els.length < n) { ultimoError = ["faltan elementos en el banco"]; continue; }
       const pares = asignar(banco, cat, grado, els, r, rotacion).map((p, k) => ({ ...p, id: k, texto: letraDe(p.palabra, letra) }));
       const caras = modo === "ii" ? ["img", "img"] : modo === "ip" ? ["img", "pal"] : ["pal", "pal"];
       const cartas = mezclar(pares.flatMap((p) => caras.map((c) => ({ par: p.id, cara: c }))), r);
       const [filas, cols] = grillaDe(mod, grado, n);
-      const t = { cat, modo, grado, ruta, letra, pares, cartas, filas, cols, relleno, semilla };
+      const t = { cat, modo, grado, ruta, letra, pares, cartas, filas, cols, relleno, semilla, palabras_limitadas_por_pantalla: limitadas };
       ultimoError = validarTablero(banco, mod, t);
       if (!ultimoError.length && firma(t) !== anterior) return t;
     }
@@ -278,7 +310,9 @@ const Motor = (() => {
     if (t.cartas.length !== 2 * n || t.pares.some((p) => t.cartas.filter((c) => c.par === p.id).length !== 2)) err.push("REQ-05: cada pareja dos veces");
     if (t.modo === "pp") { const cuenta = {}; t.cartas.forEach((c) => { const x = t.pares[c.par].texto; cuenta[x] = (cuenta[x] || 0) + 1; }); if (Object.values(cuenta).some((v) => v !== 2)) err.push("REQ-05: en palabra-palabra cada palabra dos veces"); }
     if (t.pares.some((p) => p.texto !== letraDe(p.palabra, t.letra))) err.push("REQ-05: tipo de letra mezclado");
-    if (t.grado === "facil") for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) if (grupoDe(banco, t.cat, els[i].id, els[j].id)) err.push("Fácil con elementos parecidos");
+    if (t.grado === "facil") for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) if (grupoDe(banco, t.cat, els[i].id, els[j].id) || bocetoFacil(banco, t.cat, els[i].id, els[j].id)) err.push("Fácil con elementos parecidos");
+    if (t.grado === "facil" && t.cat === "colores") for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++)
+      if (Math.abs(Lstar(els[i].color) - Lstar(els[j].color)) < (banco.colores_dL_min_facil || 10)) err.push("5.9: ΔL* menor que el mínimo en Fácil");
     if (t.grado === "dificil" && (banco.parecidos[t.cat] || []).length && !(banco.parecidos[t.cat] || []).some((g) => g.filter((id) => t.pares.some((p) => p.el === id)).length >= 2))
       err.push("REQ-01: Difícil sin elementos parecidos");
     if (t.cat === "profesiones") {
@@ -367,7 +401,7 @@ const Motor = (() => {
     const m = mod.modos.find((x) => x.modo === J.t.modo);
     const conAudio = J.audio_palabra || (lector && J.t.modo !== "ii");   // T13: con lector de pantalla, ip y pp se registran resuelto_con_audio
     return { categoria: J.t.cat, modo: J.t.modo, estacion: m.estacion, habilidad: m.habilidad_referencia, grado: J.t.grado,
-      palabras: J.t.pares.map((p) => p.palabra), tipo_letra: J.t.letra, pares: J.t.pares.length, giros: J.giros, errores: { ...J.errores }, carta_conocida: J.carta_conocida, lector_pantalla: !!lector,
+      palabras: J.t.pares.map((p) => p.palabra), tipo_letra: J.t.letra, pares: J.t.pares.length, giros: J.giros, errores: { ...J.errores }, palabras_limitadas_por_pantalla: !!J.t.palabras_limitadas_por_pantalla, carta_conocida: J.carta_conocida, lector_pantalla: !!lector,
       apoyos: J.apoyos.slice(), apoyo_max: J.apoyo_max, mirar_todas: J.mirar_todas, parlantes: J.parlantes, resuelto_con_audio: conAudio,
       imputado_a: conAudio ? "asociacion-visual-auditiva" : m.habilidad_referencia, terminado: J.estado === "terminado", ms,
       logrado: J.estado === "terminado" && J.apoyo_max === 0 && totalErrores(J) <= mod.m10.errores_max_logrado[J.t.grado] };
@@ -384,7 +418,7 @@ const Motor = (() => {
     return { grado, cambio: null, piso };
   }
   return { GR, hash, rng, mezclar, letraDe, modosDe, gradosDe, paresDe, grillaDe, armarTablero, validarTablero, firma, nuevoJuego, yaMire, seguir,
-    girar, usarApoyo, nivelPista, mirarTodas, parlante, registro, ajustar, totalErrores, grupoDe, vecinos, prohibido };
+    girar, usarApoyo, nivelPista, Lstar, bocetoFacil, mirarTodas, parlante, registro, ajustar, totalErrores, grupoDe, vecinos, prohibido };
 })();
 if (typeof module !== "undefined") module.exports = { Motor };
 </script>
@@ -665,30 +699,75 @@ const MIN_PX = 16;
 /* B1 (RT-MEM-001-R v1.1, REQ-CLI-MEM-27): la disposición se decide UNA vez por tablero, midiendo TODAS sus palabras
    (estén boca arriba o boca abajo). Dar vuelta una carta nunca cambia columnas ni tamaños: las cartas no se mueven.
    Solo se vuelve a calcular si cambia el ancho de la pantalla (girar el celular). */
+let SONDA = null;
 function anchoTexto(texto, px) {
-  const m = document.createElement("span"); m.className = "palabra"; m.textContent = texto;
-  m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font-size:${px}px`;
-  document.body.appendChild(m); const w = m.getBoundingClientRect().width; m.remove(); return w;
+  // se mide dentro de una carta de verdad (misma fuente, peso y transformación que en el tablero)
+  if (!SONDA || !SONDA.isConnected) {
+    SONDA = document.createElement("section"); SONDA.className = "panel nino"; SONDA.setAttribute("aria-hidden", "true");
+    SONDA.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;width:auto;pointer-events:none";
+    SONDA.innerHTML = `<button class="carta arriba" tabindex="-1"><span class="palabra"></span></button>`; document.body.appendChild(SONDA);
+  }
+  const m = SONDA.querySelector(".palabra"); m.textContent = texto; m.style.setProperty("font-size", px + "px", "important"); m.style.whiteSpace = "nowrap";
+  return m.getBoundingClientRect().width;
 }
-function decidirDisposicion(tab) {
-  const J = S.J, textos = J.t.modo === "ii" ? [] : J.t.pares.map((p) => p.texto);
-  let cols = J.t.cols; tab.classList.remove("agrandada"); tab.style.setProperty("--cols", cols);
-  const cabe = () => { const c = tab.querySelector(".carta"); const libre = c.clientWidth - 12; return textos.every((t) => anchoTexto(t, MIN_PX) <= libre); };
-  while (textos.length && !cabe() && cols > 1) { cols -= 1; tab.classList.add("agrandada"); tab.style.setProperty("--cols", cols); }
-  const c = tab.querySelector(".carta"), libre = c.clientWidth - 12;
-  // una sola medida de letra para todo el tablero: la más grande en la que entran todas sus palabras (mínimo 16 px)
-  let px = parseFloat(getComputedStyle(c).fontSize) * 1.35;
-  while (px > MIN_PX && !textos.every((t) => anchoTexto(t, px) <= libre)) px -= 1;
-  J.disp = { cols, agrandada: cols !== J.t.cols, px: Math.max(MIN_PX, px), ancho: window.innerWidth };
+/* La disposición se elige ANTES de armar el tablero (RT-MEM-001-R v1.1, B1 opción c modificada):
+   1) se prueban la grilla del grado (cartas cuadradas) y, si hay palabras, una de dos columnas con cartas apaisadas;
+   2) solo valen las que entran enteras en la pantalla, sin desplazamiento, y con cartas del tamaño mínimo de la ruta;
+   3) se queda la que deja entrar más palabras del grado a 16 px (empate: la del grado);
+   4) el tablero se arma solo con palabras que entran; si alguna del grado quedó afuera, se registra palabras_limitadas_por_pantalla. */
+function medirDisposicion(tipo, filas, cols, n, alto = cartaMin()) {
+  const sec = document.createElement("section"); sec.className = "panel nino"; sec.setAttribute("aria-hidden", "true");
+  sec.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${$("#app").clientWidth}px;box-sizing:border-box;pointer-events:none`;
+  const c = cols;
+  sec.innerHTML = `<div class="tablero${filas >= 4 && tipo !== "apaisada" ? " cuatro" : ""}${tipo === "apaisada" ? " apaisada" : ""}" style="--cols:${c};--alto-apaisada:${alto}px">${
+    `<div class="celda"><button class="carta tapada" tabindex="-1">${D.dorso}</button><button class="parlante" tabindex="-1">${D.parlante}</button></div>`.repeat(n)}</div>`;
+  $("#app").appendChild(sec);
+  const tab = sec.querySelector(".tablero"), carta = tab.querySelector(".carta");
+  const r = { tipo, cols: c, altoCarta: alto, alto: tab.offsetHeight, ancho: tab.scrollWidth, cabeAncho: tab.scrollWidth <= tab.clientWidth + 1,
+    libre: carta.clientWidth - 10, lado: Math.min(carta.offsetWidth, carta.offsetHeight) };
+  sec.remove(); return r;
+}
+const cartaMin = () => MODULO.rutas[S.ruta].carta_min_px || 64;
+const MEDIDAS = new Map();
+// las medidas se guardan solo con la fuente del portal ya cargada (antes, la de reemplazo mide distinto)
+const fuenteLista = () => !document.fonts || document.fonts.status === "loaded";
+if (document.fonts) document.fonts.ready.then(() => MEDIDAS.clear());
+function cabeTexto(texto, libre) { if (!MEDIDAS.has(texto)) { const w = anchoTexto(texto, MIN_PX); if (!fuenteLista()) return w <= libre; MEDIDAS.set(texto, w); } return MEDIDAS.get(texto) <= libre; }
+function elegirDisposicion(cat, modo, grado, letra) {
+  const n = Motor.paresDe(MODULO, S.ruta, grado), [filas, cols] = Motor.grillaDe(MODULO, grado, n);
+  const palabras = modo === "ii" ? [] : BANCO.elementos.filter((e) => e.cat === cat && e.grado === grado && !e.excluido)
+    .flatMap((e) => (e.genero === "variable" ? Object.values(e.formas) : [e.palabra])).map((w) => Motor.letraDe(w, letra));
+  // opciones, en orden de preferencia ante empate: la grilla del grado con cartas cuadradas; la misma grilla con cartas apaisadas;
+  // dos columnas con cartas apaisadas (celulares). La altura de la carta apaisada aprovecha la pantalla sin pasar de 120 px.
+  const altoAp = (f) => Math.max(cartaMin(), Math.min(120, Math.floor((window.innerHeight * 0.6 - (f - 1) * 8) / f)));
+  const filas2 = Math.ceil((2 * n) / 2);
+  const tipos = [["cuadrada", cols, filas]];
+  if (palabras.length) { tipos.push(["apaisada", cols, filas]); if (cols > 2) tipos.push(["apaisada", 2, filas2]); }
+  const alto = window.innerHeight - 8;
+  const op = tipos.map(([t, c, f]) => { const m = medirDisposicion(t, filas, c, 2 * n, t === "apaisada" ? altoAp(f) : cartaMin()); m.entran = palabras.filter((w) => cabeTexto(w, m.libre)).length;
+    m.valida = m.alto <= alto && m.cabeAncho && m.lado >= cartaMin() - 1; return m; });
+  const validas = op.filter((m) => m.valida);
+  const elegida = (validas.length ? validas : [op[0]]).reduce((a, b) => (b.entran > a.entran ? b : a));
+  return { ...elegida, todas: elegida.entran === palabras.length, ancho: window.innerWidth };
 }
 function ajustarPalabras() {
   const tab = $(".tablero"); if (!tab || !S.J) return;
-  if (!S.J.disp || S.J.disp.ancho !== window.innerWidth) decidirDisposicion(tab);
-  const d = S.J.disp;
-  tab.style.setProperty("--cols", d.cols); tab.classList.toggle("agrandada", d.agrandada); tab.style.setProperty("--palabra-px", d.px + "px");
+  const J = S.J;
+  if (!J.disp) J.disp = elegirDisposicion(J.t.cat, J.t.modo, J.t.grado, J.t.letra);
+  const d = J.disp;
+  tab.style.setProperty("--cols", d.cols); tab.classList.toggle("apaisada", d.tipo === "apaisada"); if (d.tipo === "apaisada") tab.classList.remove("cuatro");
+  tab.style.setProperty("--alto-apaisada", (d.altoCarta || cartaMin()) + "px");
+  if (d.px == null || d.anchoPx !== window.innerWidth) {
+    // una sola medida de letra para todo el tablero: la más grande en la que entran todas sus palabras (mínimo 16 px); no depende de qué cartas están arriba
+    const textos = J.t.modo === "ii" ? [] : J.t.pares.map((p) => p.texto), c = tab.querySelector(".carta"), libre = c.clientWidth - 10;
+    let px = Math.round(parseFloat(getComputedStyle(c).fontSize) * 1.35);
+    while (px > MIN_PX && !textos.every((t) => anchoTexto(t, px) <= libre)) px -= 1;
+    d.px = Math.max(MIN_PX, px); d.anchoPx = window.innerWidth;
+  }
+  tab.style.setProperty("--palabra-px", d.px + "px");
 }
 const colsVista = () => (S.J && S.J.disp ? S.J.disp.cols : S.J.t.cols);
-window.addEventListener("resize", () => { if (S.J && S.J.disp && S.J.disp.ancho !== window.innerWidth) { S.J.disp = null; if ($(".tablero")) tablero(); } });
+window.addEventListener("resize", () => { if (S.J && $(".tablero")) ajustarPalabras(); });   // girar el celular no cambia la disposición del tablero en curso (REQ-27)
 
 /* ---------- Encabezado: letra MAYÚSCULA o minúscula (rige desde el tablero siguiente, REQ-CLI-MEM-12) y pantalla completa ---------- */
 function encabezado() {
@@ -812,10 +891,21 @@ function nuevoTablero() {
   aplicarLetraPendiente();
   const grado = gradoActual(), k = clave() + "/" + grado;
   S.semilla += 7919;
-  const t = Motor.armarTablero(BANCO, MODULO, { cat: S.cat, modo: S.modo, grado, ruta: S.ruta, letra: S.letra, semilla: S.semilla, anterior: S.anterior[k] || null, rotacion: S.rotDisc++ });
+  const disp = elegirDisposicion(S.cat, S.modo, grado, S.letra);
+  const cabe = disp.todas ? null : (texto) => cabeTexto(texto, disp.libre);
+  const op = { cat: S.cat, modo: S.modo, grado, ruta: S.ruta, letra: S.letra, semilla: S.semilla, anterior: S.anterior[k] || null, rotacion: S.rotDisc++ };
+  let t;
+  try { t = Motor.armarTablero(BANCO, MODULO, { ...op, cabe }); }
+  catch (e) { t = Motor.armarTablero(BANCO, MODULO, op); t.palabras_limitadas_por_pantalla = true; t.sin_filtro = true; }   // pantalla tan angosta que no alcanza: último recurso
   S.anterior[k] = Motor.firma(t);   // no se repite el mismo tablero dos veces seguidas (5.2)
-  S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.t0 = Date.now(); S.filas = []; S.mostrarDemo = false; S.piso = false;
+  S.J = Motor.nuevoJuego(t, MODULO, BANCO); S.J.disp = disp; S.t0 = Date.now(); S.filas = []; S.mostrarDemo = false; S.piso = false;
   tablero();
+  // en pantallas bajas, al empezar se acomoda la vista para que el tablero entero (y si entra, también la consigna) quede a la vista
+  const tab = $(".tablero"), con = $(".consigna");
+  if (tab && tab.getBoundingClientRect().bottom > window.innerHeight) {
+    const desde = con && tab.getBoundingClientRect().bottom - con.getBoundingClientRect().top <= window.innerHeight ? con : tab;
+    try { desde.scrollIntoView({ block: "start" }); } catch (e) { }
+  }
   msj("");
 }
 function htmlCarta(k) {
@@ -838,10 +928,13 @@ function tablero() {
   if (!mirando && J.estado === "jugando" && !S.mostrarDemo) botones.push(`<button class="btn suave${J.ofrecida ? " ofrecida" : ""}" id="t-ayuda">${esc(J.ofrecida ? R.ofrecer_ayuda : R.ayuda)}</button>`);
   if (J.t.grado === "dificil" && J.estado === "jugando" && !S.mostrarDemo) botones.push(`<button class="btn sec" id="t-todas">${esc(T.mirar_todas)}</button>`);
   botones.push(`<button class="btn sec" id="t-volver">${esc(R.volver)}</button>`);
-  $("#app").innerHTML = `<section class="panel nino" data-modo="${J.t.modo}"><div class="consigna"><p id="consigna">${esc(consigna)}</p>${escuchar(consigna)}</div>
+  // REQ-27: el texto de arriba cambia («Mirar todas», «Ya miré») pero ocupa siempre el lugar del más largo, así el tablero no se corre
+  const otras = [T.consigna, T.consigna_mirar, T.consigna_mirar_neutra].filter((x) => x !== consigna);
+  $("#app").innerHTML = `<section class="panel nino" data-modo="${J.t.modo}"><div class="consigna"><p id="consigna" class="apilada"><span>${esc(consigna)}</span>${otras.map((x) => `<span class="fantasma" aria-hidden="true">${esc(x)}</span>`).join("")}</p>${escuchar(consigna)}</div>
     <div class="tablero${J.t.filas >= 4 ? " cuatro" : ""}" style="--cols:${J.disp ? J.disp.cols : J.t.cols}" role="group" aria-label="${esc(catNombre())}">${J.c.map((_, k) => htmlCarta(k)).join("")}</div>
     <div class="msj-caja" style="margin-top:12px"><p class="msj" id="msj"></p><button class="parlante" id="msj-oir" type="button" data-decir="" aria-label="${esc(R.escuchar)}" hidden>${D.parlante}</button></div>
-    <div class="botonera">${botones.join("")}</div></section>`;
+    <div class="botonera">${botones.join("")}</div>
+    ${J.t.palabras_limitadas_por_pantalla ? `<p class="small adulto-txt" id="t-sugerencia">${esc(T.sugerencia_celular.texto)}</p>` : ""}</section>`;
   ajustarPalabras();
   $$("[data-carta]").forEach((b) => b.onclick = () => tocarCarta(+b.dataset.carta));
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
@@ -965,8 +1058,8 @@ function verRegistro() {
     <div class="tabla-scroll"><table class="reg"><thead><tr><th>Habilidad</th><th>Memotest</th><th>En esta actividad</th><th>Tableros</th></tr></thead><tbody>
     ${Object.entries(filas).map(([k, rs]) => { const [h, c] = k.split("|"); return `<tr><td>${esc(h)}</td><td>${esc(catNombre(c))}</td><td>${desempeno(rs)}</td><td>${rs.length}</td></tr>`; }).join("") || `<tr><td colspan="4">Sin tableros terminados.</td></tr>`}</tbody></table></div>
     <p class="leyenda">${esc(T.texto_7_1)}</p>
-    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Memotest", "Forma", "Estación", "Grado", "Letra", "Pares", "Giros", "Errores (mem/sem/ort)", "Carta conocida", "Apoyos", "Máx.", "Mirar todas", "Parlantes", "Con audio", "Imputado a", "Terminado", "Ajuste", "Contó", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
-    ${S.registros.map((r) => `<tr><td>${esc(catNombre(r.categoria))}</td><td>${esc(T.modos[r.modo])}</td><td>${esc(r.estacion)}</td><td>${esc(r.grado)}</td><td>${esc(r.tipo_letra)}</td><td>${r.pares}</td><td>${r.giros}</td><td>${r.errores.memoria}/${r.errores.semejanza}/${r.errores.ortografico}</td><td>${r.carta_conocida}</td><td>${esc(r.apoyos.join(",") || "–")}</td><td>${r.apoyo_max}</td><td>${r.mirar_todas}</td><td>${r.parlantes}</td><td>${r.resuelto_con_audio ? "sí" : "no"}</td><td>${esc(r.imputado_a)}</td><td>${r.terminado ? "sí" : "no"}</td><td>${esc(r.ajuste || (r.piso ? "piso" : "–"))}</td><td>${r.contar ? esc([...r.contar.ayudo.map((k) => T.contar.ayudas[k]), r.contar.resultado ? T.contar.resultados[r.contar.resultado] : ""].filter(Boolean).join(", ") || "–") : "–"}</td><td>${Math.round(r.ms / 1000)}</td></tr>`).join("")}</tbody></table></div>
+    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Memotest", "Forma", "Estación", "Grado", "Letra", "Pares", "Giros", "Errores (mem/sem/ort)", "Carta conocida", "Apoyos", "Máx.", "Mirar todas", "Parlantes", "Con audio", "Imputado a", "Terminado", "Ajuste", "Contó", "Palabras limitadas por pantalla", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
+    ${S.registros.map((r) => `<tr><td>${esc(catNombre(r.categoria))}</td><td>${esc(T.modos[r.modo])}</td><td>${esc(r.estacion)}</td><td>${esc(r.grado)}</td><td>${esc(r.tipo_letra)}</td><td>${r.pares}</td><td>${r.giros}</td><td>${r.errores.memoria}/${r.errores.semejanza}/${r.errores.ortografico}</td><td>${r.carta_conocida}</td><td>${esc(r.apoyos.join(",") || "–")}</td><td>${r.apoyo_max}</td><td>${r.mirar_todas}</td><td>${r.parlantes}</td><td>${r.resuelto_con_audio ? "sí" : "no"}</td><td>${esc(r.imputado_a)}</td><td>${r.terminado ? "sí" : "no"}</td><td>${esc(r.ajuste || (r.piso ? "piso" : "–"))}</td><td>${r.contar ? esc([...r.contar.ayudo.map((k) => T.contar.ayudas[k]), r.contar.resultado ? T.contar.resultados[r.contar.resultado] : ""].filter(Boolean).join(", ") || "–") : "–"}</td><td>${r.palabras_limitadas_por_pantalla ? "sí" : "no"}</td><td>${Math.round(r.ms / 1000)}</td></tr>`).join("")}</tbody></table></div>
     <div class="acciones"><button class="btn" id="r-cerrar">Cerrar</button></div></div>`;
   document.body.appendChild(d);
   $("#r-cerrar").focus();

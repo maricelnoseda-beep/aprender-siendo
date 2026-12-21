@@ -117,6 +117,9 @@ banco = {
  "parecidos": {c: [[ids[(c, p)] for p in grupo] for grupo in gs] for c, gs in PARECIDOS.items()},
  "vecinos_ortograficos": {c: [[ids[(c, p)] for p in par] for par in ps] for c, ps in VECINOS.items()},
  "fuera_del_banco": {"parecidos": PARECIDOS_FUERA, "vecinos": VECINOS_FUERA, "excluidos": EXCLUIDOS, "formas": DOBLE_SENTIDO},
+ "parecidos_boceto_facil": {"_fuente": "RT-MEM-001-R v1.1, B3: se parecen en los bocetos (en grises); no van juntos en Fácil hasta las láminas finales. En Intermedio y Difícil pueden ir juntos.",
+   "profesiones": [["profesiones.chef", "profesiones.panadero"]], "comidas": [["comidas.pan", "comidas.papa"]]},
+ "colores_dL_min_facil": 10,
  "colores_prohibidos_juntos": [["colores.rojo", "colores.verde"], ["colores.verde", "colores.marron"], ["colores.azul", "colores.violeta"], ["colores.rojo", "colores.marron"]],
  "_colores_prohibidos_nota": "Los tres primeros son de la FEC-017 §5.9; rojo–marrón lo confirmó PSP-SR (RT-MEM-001-R T6). Umbral aceptado: ΔE CIE76 de 16 o más en las tres simulaciones para todo par que pueda quedar junto en Fácil o Intermedio (scripts/memotest_daltonismo.py).",
  "colores_excepcion_cantidad": "Colores: 6 por grado en Fácil e Intermedio y 16 en Difícil, excepción declarada a «10 por grado»; Intermedio se completa con colores de Fácil respetando los pares prohibidos (RT-MEM-001-R T5).",
@@ -163,6 +166,7 @@ banco = {
    "adulto": "Pedile que te cuente cómo hizo para acordarse."},
   "cierre_suave": {"_fuente": "RT-MEM-001-R T12 (T08, M11).", "texto": "Por hoy jugamos un montón. ¡Hasta la próxima!", "terminar": "Terminar",
    "tablero_a_medias": "Terminemos este tablero y después descansamos."},
+  "sugerencia_celular": {"_fuente": "RT-MEM-001-R v1.1, B1 (4).", "texto": "En el celular de costado entran palabras más largas."},
   "lector_pantalla": {"_fuente": "RT-MEM-001-R T13.", "ajuste": "Uso con lector de pantalla"},
   "rotulos_pendientes": {"_fuente": "Rótulos que la FEC-017 no traía; validados por PSP-SR (RT-MEM-001-R T9).",
    "album": "Mi álbum", "elegir_memotest": "Elegí un memotest.", "elegir_modo": "¿Cómo querés jugar?", "carta": "Carta", "carta_tapada": "Carta tapada", "figurita_nueva": "Una figurita nueva para tu álbum.", "persona_adulta": "Persona adulta"}

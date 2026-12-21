@@ -1413,6 +1413,22 @@
   "excluidos": {},
   "formas": {}
  },
+ "parecidos_boceto_facil": {
+  "_fuente": "RT-MEM-001-R v1.1, B3: se parecen en los bocetos (en grises); no van juntos en Fácil hasta las láminas finales. En Intermedio y Difícil pueden ir juntos.",
+  "profesiones": [
+   [
+    "profesiones.chef",
+    "profesiones.panadero"
+   ]
+  ],
+  "comidas": [
+   [
+    "comidas.pan",
+    "comidas.papa"
+   ]
+  ]
+ },
+ "colores_dL_min_facil": 10,
  "colores_prohibidos_juntos": [
   [
    "colores.rojo",
@@ -1523,6 +1539,10 @@
    "texto": "Por hoy jugamos un montón. ¡Hasta la próxima!",
    "terminar": "Terminar",
    "tablero_a_medias": "Terminemos este tablero y después descansamos."
+  },
+  "sugerencia_celular": {
+   "_fuente": "RT-MEM-001-R v1.1, B1 (4).",
+   "texto": "En el celular de costado entran palabras más largas."
   },
   "lector_pantalla": {
    "_fuente": "RT-MEM-001-R T13.",

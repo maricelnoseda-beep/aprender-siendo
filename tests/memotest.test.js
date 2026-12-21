@@ -86,6 +86,27 @@ must(M.validarTablero(banco, modulo, malo).some((e) => e.startsWith('REQ-15')), 
 must(!/postMessage\([^)]*["']\*["']/.test(html) && /function avisarMarco/.test(html), 'O10: sin postMessage con destino «*»; solo al portal de mismo origen');
 must(banco.textos.cierre.animales.startsWith('¡Encontraste') && /Todos son animales/.test(banco.textos.cierre.animales) && !/estés listo/.test(JSON.stringify(banco.textos)), 'O1 y O2: concordancia y consigna sin género');
 must(!!idx['animales.oso'] && M.grupoDe(banco, 'animales', 'animales.oso', 'animales.mono'), 'O4: oso y mono declarados parecidos (no van juntos en Fácil)');
+// ---------- RT-MEM-001-R v1.1: B3 (parecidos de boceto en Fácil, ΔL* ≥ 10) y B1 (c) (filtro de palabras que entran) ----------
+must(M.grupoDe(banco, 'profesiones', 'profesiones.policia', 'profesiones.piloto'), 'B3: policía–piloto parecidos');
+must(M.bocetoFacil(banco, 'profesiones', 'profesiones.chef', 'profesiones.panadero') && M.bocetoFacil(banco, 'comidas', 'comidas.pan', 'comidas.papa'), 'B3: chef–panadero y pan–papa no van juntos en Fácil');
+{ const t = M.armarTablero(banco, modulo, { cat: 'comidas', modo: 'ii', grado: 'facil', ruta: '6-8', letra: 'minuscula', semilla: 5 });
+  const malo = JSON.parse(JSON.stringify(t)); malo.pares[0].el = 'comidas.pan'; malo.pares[1].el = 'comidas.papa';
+  must(M.validarTablero(banco, modulo, malo).some((e) => /parecidos/.test(e)), 'B3: pan y papa juntos en Fácil se rechaza'); }
+must(banco.colores_dL_min_facil === 10, 'B3: ΔL* mínimo 10 en Fácil');
+{ const fac = banco.elementos.filter((e) => e.cat === 'colores' && e.grado === 'facil');
+  let min = 99; for (const a of fac) for (const b of fac) if (a !== b) min = Math.min(min, Math.abs(M.Lstar(a.color) - M.Lstar(b.color)));
+  must(min >= 10, 'B3: los colores de Fácil cumplen ΔL* ≥ 10 (' + min.toFixed(1) + ')');
+  const t = M.armarTablero(banco, modulo, { cat: 'colores', modo: 'ii', grado: 'facil', ruta: '6-8', letra: 'minuscula', semilla: 3 });
+  const malo = JSON.parse(JSON.stringify(t)); const otro = { ...banco, elementos: banco.elementos.map((e) => (e.id === malo.pares[1].el ? { ...e, color: banco.elementos.find((x) => x.id === malo.pares[0].el).color } : e)) };
+  must(M.validarTablero(otro, modulo, malo).some((e) => /ΔL\*/.test(e)), 'B3: un tono que rompe ΔL* ≥ 10 se rechaza'); }
+{ const cabe = (w) => w.length <= 11; let ok = true, lim = true;
+  for (let s = 1; s <= 60; s++) { const t = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: s, cabe });
+    ok = ok && t.pares.every((p) => p.texto.length <= 11) && M.validarTablero(banco, modulo, t).length === 0; lim = lim && t.palabras_limitadas_por_pantalla; }
+  must(ok && lim, 'B1 (c): con pantalla angosta solo entran palabras que caben, y el tablero queda marcado');
+  let t7 = null; try { t7 = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: 2, cabe: (w) => w.length <= 8 }); } catch (e) { }
+  must(t7 && t7.pares.every((p) => p.texto.length <= 8) && t7.relleno.length > 0, 'B1 (c): en una pantalla muy angosta se completa con palabras que entran de otro grado y queda como relleno');
+  const t = M.armarTablero(banco, modulo, { cat: 'profesiones', modo: 'pp', grado: 'dificil', ruta: '9-12', letra: 'mayuscula', semilla: 3 });
+  must(!t.palabras_limitadas_por_pantalla && M.registro(M.nuevoJuego(t, modulo, banco), modulo, 1).palabras_limitadas_por_pantalla === false, 'B1 (c): sin límite de pantalla no se marca'); }
 // ---------- REQ-16: las palabras de color se escriben en la tinta del portal ----------
 must(/\.palabra\{color:#102F54!important/.test(html), 'REQ-16: la palabra se pinta siempre con la tinta #102F54');
 must(!/class="palabra[^"]*"[^>]*style="[^"]*color/.test(html), 'caso 10: ninguna palabra lleva un color propio');
