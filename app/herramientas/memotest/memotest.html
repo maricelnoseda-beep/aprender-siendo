@@ -456,6 +456,34 @@ const Dibujo = (() => {
   const sombra = (cx = 50, rx = 30, cy = 93) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="3.5" fill="${INK}" opacity=".13"/>`;
   const linea = (d, c, w = 6) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const svg = (inner, et = "") => `<svg viewBox="0 0 100 100" ${et ? `role="img" aria-label="${String(et).replace(/"/g, "&quot;")}"` : 'aria-hidden="true"'} focusable="false">${inner}</svg>`;
+  /* PAU-MEM-001 (estilo con volumen, decisión de la supervisora 2026-12-21). Con la versión «volumen» del archivo, cada lámina pasa por
+     volumen(): luz arriba a la izquierda con brillo (degradé radial), sombra apoyada suave y contorno fino un tono más oscuro que su relleno,
+     en lugar del contorno tinta grueso. Las formas y el objeto que identifica son los mismos que en los bocetos (B3).
+     Colores (regla 7): la gota no lleva degradé; color exacto del banco, brillo blanco chico y borde algo más oscuro. */
+  const VOLUMEN = "__ESTILO_LAMINAS__" === "volumen";
+  const rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  const mezcla = (h, a, t) => "#" + rgb(h).map((v, k) => Math.round(v + (rgb(a)[k] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+  const oscuro = (h) => mezcla(h, "#102F54", 0.42);
+  let nVol = 0;
+  function volumen(inner) {
+    const u = "v" + (++nVol).toString(36), defs = new Map();
+    const grad = (h) => { h = h.toUpperCase(); if (!defs.has(h)) defs.set(h, `<radialGradient id="${u}${h.slice(1)}" cx="34%" cy="28%" r="78%" fx="30%" fy="24%">`
+      + `<stop offset="0" stop-color="${mezcla(h, "#FFFFFF", 0.55)}"/><stop offset=".38" stop-color="${mezcla(h, "#FFFFFF", 0.12)}"/><stop offset=".8" stop-color="${h}"/>`
+      + `<stop offset="1" stop-color="${mezcla(h, "#000000", 0.2)}"/></radialGradient>`); return `url(#${u}${h.slice(1)})`; };
+    // líneas dobles (brazos, mangos): el trazo de abajo pasa de tinta gruesa a un tono más oscuro que la línea, apenas más ancho
+    inner = inner.replace(/<path d="([^"]+)" fill="none" stroke="#102F54" stroke-width="([\d.]+)"([^>]*)\/><path d="\1" fill="none" stroke="(#[0-9A-Fa-f]{6})" stroke-width="([\d.]+)"/g,
+      (m, d, w, resto, c, w2) => `<path d="${d}" fill="none" stroke="${oscuro(c)}" stroke-width="${+w2 + 1.4}"${resto}/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w2}"`);
+    inner = inner.replace(/<(path|rect|circle|ellipse)\b([^>]*?)\/>/g, (m, tag, at) => {
+      const f = (at.match(/fill="(#[0-9A-Fa-f]{6})"/) || [])[1], tinta = /stroke="#102F54"/.test(at);
+      if (/opacity="\.13"/.test(at) && /fill="#102F54"/.test(at)) return `<${tag}${at.replace(/fill="#102F54"/, `fill="url(#${u}s)"`).replace(/opacity="\.13"/, "")}/>`;
+      const ancho = (x) => at.replace(/stroke-width="([\d.]+)"/, (q, n) => `stroke-width="${Math.max(0.9, +n * x).toFixed(2)}"`);
+      if (f && f.toUpperCase() !== INK && tinta) { let a = ancho(0.5); if (!/stroke-width=/.test(a)) a += ` stroke-width="1.25"`;
+        return `<${tag}${a.replace(/stroke="#102F54"/, `stroke="${oscuro(f)}"`).replace(/fill="#[0-9A-Fa-f]{6}"/, `fill="${grad(f)}"`)}/>`; }
+      if (tinta) return `<${tag}${ancho(0.7)}/>`;
+      return m;
+    });
+    return `<defs><radialGradient id="${u}s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#102F54" stop-opacity=".26"/><stop offset="1" stop-color="#102F54" stop-opacity="0"/></radialGradient>${[...defs.values()].join("")}</defs>` + inner;
+  }
   const ojo = (x, y, r = 2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
   const ojoP = (x, y) => `<circle cx="${x}" cy="${y}" r="2.3" fill="#FFFFFF"/><circle cx="${x}" cy="${y + 0.3}" r="1.4" fill="${INK}"/>`;
 
@@ -630,22 +658,28 @@ const Dibujo = (() => {
     humita: `<path d="M20 40 C30 30 70 30 80 40 L74 80 C64 88 36 88 26 80Z" fill="#C5D86D" ${T}/><path d="M50 30 V86 M36 32 L32 84 M64 32 L68 84" stroke="#8FA43A" stroke-width="2"/><path d="M20 58 H80" stroke="#7A4A24" stroke-width="4"/><path d="M40 30 C44 20 56 20 60 30" fill="#F3D9A4" ${T}/>`,
   };
   /* Colores (5.9): misma mancha para todos; la única diferencia es el color. */
-  const mancha = (hex) => sombra(50, 26) + `<path d="M50 10 C70 34 82 50 82 64 C82 82 68 92 50 92 C32 92 18 82 18 64 C18 50 30 34 50 10Z" fill="${hex}" ${T}/>`;
+  const GOTA = "M50 10 C70 34 82 50 82 64 C82 82 68 92 50 92 C32 92 18 82 18 64 C18 50 30 34 50 10Z";
+  const mancha = (hex) => sombra(50, 26) + `<path d="${GOTA}" fill="${hex}" ${T}/>`;
+  // regla 7 de PAU-MEM-001: color exacto del banco en casi toda la gota; solo un brillo blanco chico y un borde algo más oscuro
+  const manchaVol = (hex) => `<defs><radialGradient id="gs${hex.slice(1)}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#102F54" stop-opacity=".26"/><stop offset="1" stop-color="#102F54" stop-opacity="0"/></radialGradient></defs>`
+    + `<ellipse cx="50" cy="93" rx="30" ry="4" fill="url(#gs${hex.slice(1)})"/><path d="${GOTA}" fill="${hex}" stroke="${oscuro(hex)}" stroke-width="1.6" stroke-linejoin="round"/>`
+    + `<ellipse cx="37" cy="55" rx="4.2" ry="7.5" transform="rotate(28 37 55)" fill="#FFFFFF" opacity=".75"/><circle cx="40.5" cy="45" r="1.8" fill="#FFFFFF" opacity=".75"/>`;
 
   function lamina(banco, par, et = "") {
     const e = (banco._idx || {})[par.el] || banco.elementos.find((x) => x.id === par.el);
     if (!e) return svg("", et);
-    if (e.cat === "colores") return svg(mancha(e.color), et);
-    if (e.cat === "animales") return svg(sombra(50, 34) + (A[e.dib] || ""), et);
-    if (e.cat === "comidas") return svg(sombra(50, 34) + (C[e.dib] || ""), et);
+    const v = VOLUMEN ? volumen : (x) => x;
+    if (e.cat === "colores") return svg(VOLUMEN ? manchaVol(e.color) : mancha(e.color), et);
+    if (e.cat === "animales") return svg(v(sombra(50, 34) + (A[e.dib] || "")), et);
+    if (e.cat === "comidas") return svg(v(sombra(50, 34) + (C[e.dib] || "")), et);
     const def = (e.cat === "profesiones" ? PROF : DEP)[e.dib] || {};
     const o = { ...par.ilus }; if (def.silla) o.disc = "silla";
-    return svg(persona(o, def), et);
+    return svg(v(persona(o, def)), et);
   }
   const dorso = `<span class="dorso" aria-hidden="true"></span>`;
   const parlante = svg(`<path d="M14 38 H32 L54 18 V82 L32 62 H14Z" fill="#fff" ${T}/><path d="M66 34 C74 42 74 58 66 66 M74 24 C88 38 88 62 74 76" fill="none" ${T}/>`, "");
   const tiene = (e) => (e.cat === "colores" ? !!e.color : !!(({ profesiones: PROF, deportes: DEP, animales: A, comidas: C })[e.cat] || {})[e.dib]);
-  return { lamina, dorso, parlante, svg, tiene, INK };
+  return { lamina, dorso, parlante, svg, tiene, INK, VOLUMEN };
 })();
 if (typeof module !== "undefined") module.exports = { Dibujo };
 </script>

@@ -215,5 +215,19 @@ for (const k of ['proposito', 'edad', 'nivel_evidencia', 'rotulo_evidencia', 'de
 must(modulo.ficha.limitaciones.ceguera && modulo.ficha.limitaciones.daltonismo, 'REQ-24: limitaciones para personas ciegas y con daltonismo');
 must(Object.keys(banco.textos.idea).length === 6, 'R9: idea fuera de la pantalla por categoría y para todas');
 
+// ---------- PAU-MEM-001: estilo con volumen (archivo de prueba aparte) ----------
+{ const ctx = { module: { exports: {} } }; vm.runInNewContext(html.match(/<script id="dibujos">([\s\S]*?)<\/script>/)[1].replace('"__ESTILO_LAMINAS__"', '"volumen"'), ctx);
+  const V = ctx.module.exports.Dibujo, ilus = { genero: 'f', piel: '#8D5524', pelo: '#3B2A1E' };
+  must(V.VOLUMEN && !D.VOLUMEN, 'PAU-MEM-001: el estilo con volumen solo rige en el archivo aparte; la versión aprobada sigue con los bocetos');
+  let ok = true, gota = true, ids = new Set(), repetidos = 0, peso = 0;
+  for (const e of banco.elementos) { const s = V.lamina(banco, { el: e.id, palabra: e.palabra, ilus });
+    ok = ok && !/<text|<image|href=|<script|url\((?!#)/.test(s); peso = Math.max(peso, s.length);
+    (s.match(/ id="([^"]+)"/g) || []).forEach((x) => { if (ids.has(x)) repetidos++; ids.add(x); });
+    if (e.cat === 'colores') gota = gota && s.includes(`fill="${e.color}"`) && !/<(linear|radial)Gradient[^>]*>(?:(?!<\/radialGradient>).)*stop-color="(?!#102F54)/.test(s);
+    else ok = ok && /radialGradient/.test(s) && !/stroke="#102F54" stroke-width="2.5"/.test(s); }
+  must(ok, 'PAU-MEM-001 reglas 1 y 2: volumen con degradé y contorno fino; sin texto, imágenes ni recursos externos');
+  must(gota, 'PAU-MEM-001 regla 7: la gota tiene el color exacto del banco y ningún degradé de color');
+  must(repetidos === 0, 'PAU-MEM-001: cada lámina usa ids propios (no chocan entre cartas)');
+  must(peso < 12000, `PAU-MEM-001: cada lámina pesa menos de 12 KB (${peso})`); }
 console.log(`memotest: ${casos - fallas}/${casos} verificaciones correctas`);
 if (fallas) process.exit(1);

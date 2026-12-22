@@ -4,7 +4,7 @@
 // palabra en tinta (REQ-16), figurita por jugar (REQ-17), vista de la familia (REQ-20), letra desde el tablero siguiente (caso 3) y móvil sin scroll lateral.
 const path = require('path');
 const { chromium } = require('playwright');
-const archivo = 'file://' + path.resolve(__dirname, '..', 'app', 'dist-memotest', 'Memotest_cinco_categorias.html');
+const archivo = 'file://' + path.resolve(__dirname, '..', 'app', 'dist-memotest', process.env.MEMOTEST_ARCHIVO || 'Memotest_cinco_categorias.html');
 const CAP = process.env.CAPTURAS || null;
 let fallas = 0, casos = 0;
 const must = (c, m) => { casos++; if (!c) { fallas++; console.error('FALLA:', m); } };

@@ -128,9 +128,17 @@ if "--memotest" in sys.argv:
     html = (html.replace("__BANCO__", js(json.dumps(json.loads(read("herramientas/memotest/banco.json")), ensure_ascii=False)), 1)
                 .replace("__MODULO__", js(json.dumps(json.loads(read("herramientas/memotest/modulo.json")), ensure_ascii=False)), 1)
                 .replace("__INICIO__", "{}", 1))
+    # --volumen: archivo de prueba aparte con las láminas en el estilo con volumen (PAU-MEM-001); sin la bandera, los bocetos
+    volumen = "--volumen" in sys.argv
+    html = html.replace('"__ESTILO_LAMINAS__"', '"volumen"' if volumen else '"boceto"', 1)
+    nombre = "Memotest_cinco_categorias_volumen.html" if volumen else "Memotest_cinco_categorias.html"
+    if volumen:
+        mod = json.loads(read("herramientas/memotest/modulo.json"))
+        html = html.replace(js(json.dumps(mod, ensure_ascii=False)), js(json.dumps({**mod, "version": mod["version"].replace("-prueba", "") + "-volumen-prueba",
+                            "laminas_estilo": "PAU-MEM-001 v1.0: estilo con volumen, hecho en código por DEV-IA para mirar; no son las láminas finales"}, ensure_ascii=False)), 1)
     out = root / "dist-memotest"; out.mkdir(exist_ok=True)
-    (out / "Memotest_cinco_categorias.html").write_text(html)
-    print("ok memotest", (out / "Memotest_cinco_categorias.html").stat().st_size, "bytes")
+    (out / nombre).write_text(html)
+    print("ok memotest", nombre, (out / nombre).stat().st_size, "bytes")
     sys.exit()
 
 if "--exploradores" in sys.argv:

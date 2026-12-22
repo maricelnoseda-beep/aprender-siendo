@@ -49,5 +49,5 @@ Las muestras de referencia (gato, bombero, médica, pan, fútbol, rojo) son guí
 ## 5. Preguntas
 
 1. **Silla de ruedas** (para PSP-SR). [Seguro] Hoy cualquier persona del tablero puede salir en silla. Con láminas finales, eso duplica el trabajo de las 60 personas (de pie y sentada, en las dos versiones). ¿Va en todas, o definís un grupo de profesiones y deportes donde rota la silla (por ejemplo, la mitad), y en las otras rotan audífono, prótesis y bastón?
-2. **IA generativa** (para la supervisora y PSP-SR). ¿Se admite como ayuda de quien ilustre? Si sí, queda registrada por lámina y con revisión de parecido por otra persona, como en Chef en Acción.
+2. **IA generativa. Respondida.** [Seguro] La supervisora la admite como ayuda de quien ilustre (2026-12-21). Condiciones técnicas: la herramienta queda registrada por lámina en `laminas.json` y en los créditos, con revisión de parecido por otra persona, como en Chef en Acción; sin generación en vivo dentro del juego.
 3. **Contrato y cesión de derechos** (para el responsable del proyecto). Falta definir quién ilustra y el contrato.
