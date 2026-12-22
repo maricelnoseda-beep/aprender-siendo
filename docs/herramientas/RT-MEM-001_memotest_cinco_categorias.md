@@ -2,12 +2,14 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-MEM-001 v1.5
-FECHA: 2026-12-21
-REFIERE A: RT-MEM-001-R v1.3 (sobre la v0.1.4-prueba); RT-MEM-001-R v1.2 (sobre la v0.1.3-prueba); RT-MEM-001-R v1.1; RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
+ID: RT-MEM-001 v1.6
+FECHA: 2026-12-22
+REFIERE A: APR-MEM-002 (v0.1.5-volumen-prueba); PAU-MEM-001 v1.0; RT-MEM-001-R v1.3 (sobre la v0.1.4-prueba); RT-MEM-001-R v1.2 (sobre la v0.1.3-prueba); RT-MEM-001-R v1.1; RT-MEM-001-R v1.0 y su Anexo A (control clínico 2); FEC-017 v0.2 (Memotest de las cinco categorías); D1 de la supervisora (2026-12-01, 3 a 12 años); FEC-014 v0.2 (D4, escala 0–3); FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-016 v0.3 (5.13)
 ```
 
 # RT-MEM-001 · Memotest de las cinco categorías (nombre de trabajo)
+
+**Estado (v1.6).** APR-MEM-002 (2026-12-22): aprobación clínica de la v0.1.5-volumen-prueba, que reemplaza a la v0.1.5 como única versión en uso. Aprobación técnica pendiente: ver la Parte H.
 
 **Estado (v1.5).** Prototipo v0.1.5-prueba con B5 de RT-MEM-001-R v1.3 corregido: ver la Parte G.
 
@@ -291,4 +293,23 @@ La causa en 375 × 667: con 8 parejas, las dos columnas de cartas apaisadas (las
 ### G.3 Preguntas para PSP-SR
 
 1. [Seguro] En 375 × 667, profesiones de Difícil no se ofrece ni en minúscula, así que la sugerencia «De costado o en minúscula entran estas palabras.» promete algo que en minúscula no pasa (de costado sí). ¿Mantenemos ese texto, o querés uno para cuando tampoco entra en minúscula (por ejemplo, solo «De costado entran estas palabras.»)? El texto es tuyo; yo solo lo muestro.
+
+---
+
+## Parte H · APR-MEM-002: versión con volumen en uso
+
+**Para la supervisora, en una línea.** [Seguro] Aprobaste en lo clínico la versión con las láminas con volumen. Desde el 2026-12-22 es la única versión en uso y reemplaza a la v0.1.5. Falta la aprobación técnica; hasta entonces sigue solo en el entorno de prueba, con datos sintéticos.
+
+| Qué | Dónde | Verificación |
+| --- | --- | --- |
+| Registro | `docs/herramientas/APR-MEM-002_memotest_v0.1.5-volumen.md` y `propuestas/APR-MEM-002_…` | Copia sin cambios |
+| Archivo aprobado | `propuestas/AprenderSiendo_Memotest_cinco_categorias_v0.1.5-volumen-prueba.html`; en descargas, `AprenderSiendo_Memotest_cinco_categorias_prueba.html` (el nombre de la versión en uso); `Históricos/…_v0.1.5-volumen-prueba_2026-12-22.html` | [Seguro] SHA-256 `249ba0bec147a5c1705eaf5676ed0dd84dcbbda657740dd3022028e7574352d4` en las tres copias y en el adjunto del registro |
+| Cómo se rearma | `python3 app/build.py --memotest --volumen` sobre el commit a388c32 o posteriores sin cambios en el memotest | [Seguro] Rearmado hoy: da el mismo SHA-256 |
+| v0.1.5 (APR-MEM-001) | `Históricos/…_v0.1.5-prueba_2026-12-21.html` | Queda como registro; no está en uso |
+
+El archivo aprobado no se modifica: el registro vale solo para esa huella. Cualquier cambio, incluido el de la sección 4 (tomate y manzana, láminas finales), es una versión nueva con registro nuevo.
+
+**Limitaciones que registra APR-MEM-002 (sección 4), sin cambio pedido.** Láminas hechas en código, con el objeto que identifica a veces más chico que un tercio de la carta; tomate y manzana pueden salir juntos en Intermedio sin estar declarados parecidos; las de APR-MEM-001.
+
+**Lo que falta.** Aprobación técnica sobre el SHA-256 `249ba0be…` (responsable técnico, a designar). Láminas finales y contrato de cesión (responsable del proyecto).
 
