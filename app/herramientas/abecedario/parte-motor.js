@@ -13,8 +13,12 @@ const Motor = (() => {
   const rutaAlcanza = (ruta, desde) => !desde || RUTAS.indexOf(ruta) >= RUTAS.indexOf(desde);
 
   /* Cómo se escribe la letra y el nombre en el tipo elegido (REQ-CLI-ABC-03 y 18). Las tildes se conservan en mayúscula (§5.2). */
-  const glifo = (letra, tipo) => (tipo === "mayuscula" ? letra : letra.toLocaleLowerCase("es-AR"));
-  const nombreEn = (nombre, tipo) => (tipo === "mayuscula" ? nombre.toLocaleUpperCase("es-AR") : nombre);
+  // Cursiva mayúscula (P4, supervisora 2026-12-26): la letra con mayúscula inicial (CH → Ch, LL → Ll, como se escribe a mano)
+  // y el nombre con mayúscula inicial, para que la pieza y el comienzo del nombre se vean iguales.
+  const capital = (t) => t.charAt(0).toLocaleUpperCase("es-AR") + t.slice(1).toLocaleLowerCase("es-AR");
+  const glifo = (letra, tipo) => (tipo === "mayuscula" ? letra : tipo === "cursiva_mayuscula" ? capital(letra) : letra.toLocaleLowerCase("es-AR"));
+  const nombreEn = (nombre, tipo) => (tipo === "mayuscula" ? nombre.toLocaleUpperCase("es-AR") : tipo === "cursiva_mayuscula" ? capital(nombre) : nombre);
+  const esCursiva = (tipo) => tipo === "cursiva" || tipo === "cursiva_mayuscula";
   /* La A de águila se acepta como pareja de la A (§5.2): la comparación de iniciales no mira la tilde. */
   const sinTilde = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
   const empiezaCon = (nombre, letra) => {
@@ -38,9 +42,11 @@ const Motor = (() => {
   const laminasParecidas = (banco, a, b) => banco.parecidos_lamina.pares.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 
   /* Animales que puede usar una letra en este grado y ruta (§5.4, §5.5 y REQ-CLI-ABC-15). */
-  function animalesPosibles(banco, mod, letra, { ruta, grado }) {
+  // En «Escuchar el sonido» los animales B y C entran solo desde Difícil (FEC-018 v0.3 §5.5 regla a): oir_conoc del grado.
+  function animalesPosibles(banco, mod, letra, { ruta, grado, modo = "ver" }) {
     const l = porLetra(banco)[letra], G = mod.grados[grado], R = mod.rutas[ruta];
-    return l.animales.filter((a) => G.conoc.includes(a.conoc) && (!R.solo_conoc || R.solo_conoc.includes(a.conoc)) && rutaAlcanza(ruta, a.desde_ruta));
+    const conoc = modo === "oir" && G.oir_conoc ? G.oir_conoc : G.conoc;
+    return l.animales.filter((a) => conoc.includes(a.conoc) && (!R.solo_conoc || R.solo_conoc.includes(a.conoc)) && rutaAlcanza(ruta, a.desde_ruta));
   }
   /* Letras que pueden entrar a un tablero. Fácil: solo letras cuyo animal principal es muy conocido (A). */
   function letrasPosibles(banco, mod, { ruta, modo, grado, elegidas = null }) {
@@ -51,7 +57,7 @@ const Motor = (() => {
       if (grado === "facil" && l.animales[0].conoc !== "A") return false;    // REQ-CLI-ABC-15
       if (modo === "oir" && G.oir_excluye.includes(l.letra) && !(elegidas && elegidas.includes(l.letra) && grado !== "facil")) return false;
       if (elegidas && elegidas.length && !elegidas.includes(l.letra)) return false;
-      return animalesPosibles(banco, mod, l.letra, { ruta, grado }).length > 0;
+      return animalesPosibles(banco, mod, l.letra, { ruta, grado, modo }).length > 0;
     }).map((l) => l.letra);
   }
 
@@ -98,7 +104,7 @@ const Motor = (() => {
     const G = mod.grados[grado], r = rng(hash(semilla + "|" + ruta + modo + grado + tipo));
     const posibles = letrasPosibles(banco, mod, { ruta, modo, grado, elegidas });
     if (posibles.length < G.parejas) return { error: `no hay ${G.parejas} letras posibles con esta elección (${posibles.length})` };
-    const animalPara = (letra) => { const as = animalesPosibles(banco, mod, letra, { ruta, grado }); return variar ? as[Math.floor(r() * as.length)] : as[0]; };
+    const animalPara = (letra) => { const as = animalesPosibles(banco, mod, letra, { ruta, grado, modo }); return variar ? as[Math.floor(r() * as.length)] : as[0]; };
     for (let intento = 0; intento < 400; intento++) {
       const orden = mezclar(posibles, r).sort((a, b) => (jugadas[a] || 0) - (jugadas[b] || 0) + (intento > 40 ? r() * 4 - 2 : 0));
       let elegidasT = [];
@@ -110,8 +116,19 @@ const Motor = (() => {
         }
         if (pares.length) elegidasT = pares[Math.floor(r() * pares.length)].slice();
       }
-      for (const l of orden) if (elegidasT.length < G.parejas && !elegidasT.includes(l)) elegidasT.push(l);
-      const t = { ruta, modo, grado, tipo, elegidas, parejas: elegidasT.map((l) => ({ letra: l, dib: animalPara(l).dib })), sobra: null };
+      // Se suman letras compatibles con las ya elegidas (formas, láminas y sonidos), así las menos jugadas no traban el armado
+      const dibDe = Object.fromEntries(elegidasT.map((l) => [l, animalPara(l).dib]));
+      const choca = (l, d) => elegidasT.some((x) => {
+        const k = parecidas(banco, x, l, tipo);
+        return (k && !G.parecidos_forma) || (k === "digrafo" && modo !== "ver") || laminasParecidas(banco, dibDe[x], d)
+          || (modo === "oir" && animalDe(banco, dibDe[x]).fonema === animalDe(banco, d).fonema);
+      });
+      for (const l of orden) {
+        if (elegidasT.length >= G.parejas || elegidasT.includes(l)) continue;
+        const d = animalPara(l).dib;
+        if (!choca(l, d)) { elegidasT.push(l); dibDe[l] = d; }
+      }
+      const t = { ruta, modo, grado, tipo, elegidas, parejas: elegidasT.map((l) => ({ letra: l, dib: dibDe[l] })), sobra: null };
       if ((G.letra_que_sobra || []).includes(ruta)) {
         const resto = mezclar(posibles.filter((l) => !elegidasT.includes(l)), r).concat(mezclar(banco.letras.filter((l) => !l.sin_pieza).map((l) => l.letra), r));
         t.sobra = resto.find((s) => validar(banco, mod, { ...t, sobra: s }).length === 0) || null;
@@ -146,9 +163,12 @@ const Motor = (() => {
     });
   }
 
-  /* Tipo de un intento que no encajó (§5.13, taxonomía cerrada): forma, sonido u otro. */
+  /* Tipo de un intento que no encajó (§5.13, taxonomía cerrada): nombre_distinto, forma, sonido u otro.
+     nombre_distinto va primero: si la letra es la inicial de otro nombre del animal (5.5 regla c), no se cuenta como forma ni sonido. */
+  const otrosNombres = (banco, dib) => animalDe(banco, dib).otros_nombres || [];
   function tipoError(banco, t, letra, dibAnimal) {
     const correcta = t.parejas.find((p) => p.dib === dibAnimal).letra;
+    if (otrosNombres(banco, dibAnimal).some((n) => empiezaCon(n, letra))) return "nombre_distinto";
     if (parecidas(banco, letra, correcta, t.tipo)) return "forma";
     if (sonidosDe(banco, letra).includes(animalDe(banco, dibAnimal).fonema)) return "sonido";
     return "otro";
@@ -159,7 +179,7 @@ const Motor = (() => {
   /* Registro de un tablero (§8). Solo datos de uso del juego; nada de voz, texto, imagen ni ubicación. */
   function registro(J, mod, ms) {
     const t = J.t, M = mod.modos[t.modo];
-    const fallos = J.no_encajo.forma + J.no_encajo.sonido + J.no_encajo.otro;
+    const fallos = J.no_encajo.forma + J.no_encajo.sonido + J.no_encajo.otro;   // nombre_distinto no cuenta como fallo de letra (5.5) [Suposición DEV-IA, pregunta a PSP-SR]
     const logrado = J.terminado && J.apoyo_max === 0 && fallos <= mod.m10.logrado_max_fallos_cada_3 * Math.floor(t.parejas.length / 3);
     return {
       modo: t.modo, estacion: M.estacion, habilidad: M.habilidad, grado: t.grado, ruta: t.ruta,
@@ -183,7 +203,7 @@ const Motor = (() => {
     return { grado };
   }
 
-  return { GR, RUTAS, hash, rng, mezclar, glifo, nombreEn, empiezaCon, sinTilde, sonidosDe, parecidas, laminasParecidas, animalDe,
+  return { GR, RUTAS, hash, rng, mezclar, glifo, nombreEn, esCursiva, otrosNombres, empiezaCon, sinTilde, sonidosDe, parecidas, laminasParecidas, animalDe,
     animalesPosibles, letrasPosibles, validar, armar, partir, tipoError, nivelPorIntentos, registro, ajustar, porLetra };
 })();
 if (typeof module !== "undefined") module.exports = { Motor };

@@ -1,15 +1,15 @@
 {
  "id": "abecedario",
- "nombre": "El encastre del abecedario",
- "nombre_estado": "nombre de trabajo (FEC-018 P8)",
+ "nombre": "Letras que encajan",
+ "nombre_estado": "decidido por la supervisora (FEC-018 P8, 2026-12-26)",
  "tipo": "herramienta",
- "version": "0.1.0-prueba",
+ "version": "0.1.1-prueba",
  "fecha": "2026-12-26",
- "fec": "FEC-018 v0.2",
- "revision_tecnica": "RT-ABC-001 v1.0",
+ "fec": "FEC-018 v0.3",
+ "revision_tecnica": "RT-ABC-001 v1.1 (responde a RT-ABC-001-R v1.0)",
  "estado": "borrador: sin registro de aprobación · solo entorno de prueba con datos sintéticos",
  "activo": true,
- "_nota": "Ficha técnica. Estaciones, habilidades, grados, apoyos, textos y números salen de la FEC-018 v0.2 (contenido clínico de PSP-SR, nivel C). DEV-IA solo traduce a parámetros de código lo que la ficha dice. Lo marcado «propuesta» rige mientras la supervisora no decida P4, P5, P6 y P8.",
+ "_nota": "Ficha técnica. Estaciones, habilidades, grados, apoyos, textos y números salen de la FEC-018 v0.3 (contenido clínico de PSP-SR, nivel C). DEV-IA solo traduce a parámetros de código lo que la ficha dice. Decisiones de la supervisora (2026-12-26): P4 cursiva en mayúscula o en minúscula; P5 el parlante dice el sonido; P6 en «Escuchar el sonido» el nombre aparece al encajar; P8 nombre «Letras que encajan».",
  "ficha": {
   "proposito": "Practicar el conocimiento de las letras y el sonido inicial de las palabras con un encastre letra–animal.",
   "edad": "3 a 12 años (rutas 3–5, 6–8 y 9–12). Ruta 13–18 excluida (D1, 2026-12-26)",
@@ -26,7 +26,7 @@
   ],
   "autor": "PSP-SR (FEC-018) · pedido de la Lic. M. G. Noseda, Mat. 101",
   "revisor_clinico": "Lic. M. G. Noseda (pendiente)",
-  "audio_provisorio": "El sonido de cada letra lo dice la voz sintética del dispositivo, identificada como tal (R8). En las oclusivas no puede decir el fonema solo y dice la sílaba más corta. La versión final usa grabaciones revisadas por PSP-SR (§5.9)."
+  "audio_provisorio": "El sonido de cada letra lo dice la voz sintética del dispositivo, identificada como tal (R8). En las oclusivas no puede decir el fonema solo y dice la sílaba más corta. La versión final usa grabaciones revisadas por PSP-SR (§5.9). Condición para producción (REQ-CLI-ABC-19): la voz sintética solo se admite en el entorno de prueba."
  },
  "modos": {
   "ver": {"estacion": "E1 Explorar", "habilidad": "letra-forma"},
@@ -39,9 +39,9 @@
  },
  "rutas_excluidas": ["13-18"],
  "grados": {
-  "facil": {"parejas": 3, "conoc": ["A"], "parecidos_forma": false, "digrafos": false, "oir_excluye": ["H", "C", "G", "K", "Q", "Y"], "inicial_resaltada_ver": true},
-  "intermedio": {"parejas": 5, "conoc": ["A", "B", "C"], "parecidos_forma": false, "digrafos": true, "oir_excluye": ["H"], "_h": "Suposición DEV-IA sobre «la H solo con apoyo» (§5.2): en Intermedio la H no entra a «Escuchar el sonido» salvo que el profesional la elija; pregunta a PSP-SR."},
-  "dificil": {"parejas": 6, "conoc": ["A", "B", "C"], "parecidos_forma": true, "digrafos": true, "oir_excluye": [], "letra_que_sobra": ["9-12"]}
+  "facil": {"parejas": 3, "conoc": ["A"], "parecidos_forma": false, "digrafos": false, "oir_excluye": ["H", "C", "G", "K", "Q", "Y"], "oir_conoc": ["A"], "inicial_resaltada_ver": true},
+  "intermedio": {"parejas": 5, "conoc": ["A", "B", "C"], "parecidos_forma": false, "digrafos": true, "oir_excluye": ["H"], "oir_conoc": ["A"], "_h": "Confirmado por PSP-SR (RT-ABC-001-R, respuesta 1): en «Escuchar el sonido» Intermedio la H no entra al armar el tablero; sí si el profesional la elige.", "_oir_conoc": "FEC-018 v0.3 §5.5 regla a: en «Escuchar el sonido» los animales B y C entran solo desde Difícil."},
+  "dificil": {"parejas": 6, "conoc": ["A", "B", "C"], "parecidos_forma": true, "digrafos": true, "oir_excluye": [], "oir_conoc": ["A", "B", "C"], "letra_que_sobra": ["9-12"]}
  },
  "apoyos_escala": {"0": "Sin apoyo de aprendizaje", "1": "Pista general", "2": "Ayuda específica: forma de encastre propia para esa pareja", "3": "Demostración y se devuelve el turno"},
  "apoyos_por_intento": {"_nota": "§5.3: primer intento que no encaja → mensaje; segundo con la misma letra → 1; tercero → 2; cuarto → 3.", "1": 0, "2": 1, "3": 2, "4": 3},

@@ -14,7 +14,7 @@
                                        (los ocho retos de «Los cuatro exploradores», para probar con doble clic)
   python3 app/build.py --memotest    → app/dist-memotest/Memotest_cinco_categorias.html
                                        (los cinco memotest de la FEC-017, prototipo, para probar con doble clic)
-  python3 app/build.py --abecedario  → app/dist-abecedario/El_encastre_del_abecedario.html
+  python3 app/build.py --abecedario  → app/dist-abecedario/Letras_que_encajan.html
                                        (el encastre letra–animal de la FEC-018, prototipo, para probar con doble clic)
   python3 app/build.py --chef        → app/dist-chef/Chef_en_Accion.html
                                        (los ocho rincones de «Chef en Acción», prototipo, para probar con doble clic)
@@ -154,7 +154,7 @@ def animales_memotest(dibs):
     return "\n".join(f"    {d}: {entradas[d]}," for d in dibs)
 
 if "--abecedario" in sys.argv:
-    # «El encastre del abecedario» solo, en un archivo: identidad, tipografías, banco y ficha adentro (RT-ABC-001).
+    # «Letras que encajan» (el encastre del abecedario) solo, en un archivo: identidad, tipografías, banco y ficha adentro (RT-ABC-001).
     datauri = lambda rel: "data:%s;base64,%s" % (MIME[pathlib.Path(rel).suffix], base64.b64encode((root / rel).read_bytes()).decode())
     js = lambda t: t.replace("<", "\\u003c")
     banco = json.loads(read("herramientas/abecedario/banco.json"))
@@ -171,8 +171,8 @@ if "--abecedario" in sys.argv:
                 .replace("__MODULO__", js(json.dumps(json.loads(read("herramientas/abecedario/modulo.json")), ensure_ascii=False)), 1)
                 .replace("__INICIO__", "{}", 1))
     out = root / "dist-abecedario"; out.mkdir(exist_ok=True)
-    (out / "El_encastre_del_abecedario.html").write_text(html)
-    print("ok abecedario", (out / "El_encastre_del_abecedario.html").stat().st_size, "bytes")
+    (out / "Letras_que_encajan.html").write_text(html)
+    print("ok abecedario", (out / "Letras_que_encajan.html").stat().st_size, "bytes")
     sys.exit()
 
 if "--exploradores" in sys.argv:

@@ -2,14 +2,79 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-ABC-001 v1.0
+ID: RT-ABC-001 v1.1 (v1.0 + Parte C)
 FECHA: 2026-12-26
-REFIERE A: FEC-018 v0.2 (El encastre del abecedario); decisiones D1 a D4 de la supervisora (2026-12-26); PAU-MEM-001 v1.0; APR-MEM-002; FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-017 v0.2 (REQ-CLI-MEM-26 y 27)
+REFIERE A: FEC-018 v0.2 y v0.3 (Letras que encajan, antes «El encastre del abecedario»); RT-ABC-001-R v1.0; decisiones D1 a D4 de la supervisora (2026-12-26); PAU-MEM-001 v1.0; APR-MEM-002; FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-017 v0.2 (REQ-CLI-MEM-26 y 27)
 ```
 
-# RT-ABC-001 · El encastre del abecedario (nombre de trabajo)
+# RT-ABC-001 · Letras que encajan (antes «El encastre del abecedario»)
 
-**Estado.** Prototipo **v0.1.0-prueba** (huella SHA-256 del archivo de prueba: `d3509e3cfc9b21edf9dff95b5fd089c48e48bb2b175b8f93842ada297216f0dc`) armado en el entorno de prueba, con datos sintéticos y el banco de la FEC-018 v0.2 sin validar. Este documento no es un registro de aprobación (Contexto §4). Nada sale del entorno de prueba sin las dos aprobaciones sobre la misma versión.
+**Estado v1.1.** Prototipo **v0.1.1-prueba** (huella SHA-256: `560eaabdebe68422a6ab0a0a926e68be655f680295cf83adaee20abb47ad9c57`), con la FEC-018 v0.3 y las observaciones de RT-ABC-001-R v1.0 aplicadas. Lo nuevo está en la **Parte C**, al principio. Las Partes A y B son la v1.0 sin cambios, como historia: donde dicen «botón de riesgo», «hornero» o «tres tipos de letra», manda la Parte C. Este documento no es un registro de aprobación (Contexto §4).
+
+## Parte C · v1.1: respuesta a RT-ABC-001-R v1.0 y decisiones de la supervisora (2026-12-26)
+
+```
+TIPO: Revisión técnica
+DE: DEV-IA
+PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
+ID: RT-ABC-001 v1.1
+FECHA: 2026-12-26
+REFIERE A: RT-ABC-001-R v1.0 (B1, B2, O1 a O8, §4, §5); FEC-018 v0.3; decisiones de la supervisora P4, P5, P6 y P8 (2026-12-26); prototipo v0.1.1-prueba (SHA-256 560eaabdebe68422a6ab0a0a926e68be655f680295cf83adaee20abb47ad9c57)
+```
+
+### C.1 Para la supervisora (sin lenguaje técnico)
+
+- **El juego ahora se llama «Letras que encajan»** (tu elección de P8). El archivo para probar es `descargas/AprenderSiendo_Letras_que_encajan_prueba.html`. La versión anterior quedó en `descargas/Históricos/`.
+- **Ya no está el botón «Pasó algo que me preocupa»** en ninguna pantalla, tampoco en «Contar» (lo pidió PSP-SR por la regla de la Beta 2).
+- **Las letras entran enteras en su pieza** en los cuatro tipos de letra, también las que bajan de la línea, como la j, la g o la y en cursiva.
+- **Cursiva en mayúscula o en minúscula** (tu respuesta a P4): la persona adulta elige entre MAYÚSCULA, minúscula, cursiva minúscula y Cursiva mayúscula. En cursiva mayúscula la pieza muestra la letra grande de cursiva (por ejemplo, «Ch») y el nombre empieza con mayúscula («Ballena»). [Suposición] Leí tu respuesta como «las dos opciones». Si quisiste decir otra cosa, se cambia en un paso.
+- **El parlante dice el sonido** (P5) y **en «Escuchar el sonido» el nombre aparece al encajar** (P6). Las dos cosas ya funcionaban así; ahora están anotadas como decisión tuya.
+- **El parlante del animal sigue a la vista después de encajar.** Ahora está siempre debajo del dibujo del animal, antes y después de encajar.
+- Sigue siendo una prueba: voz del dispositivo, datos inventados y nada publicado. Para usarlo con personas hacen falta las dos aprobaciones sobre esta misma versión, y que los sonidos de las letras estén grabados.
+
+### C.2 Observaciones de RT-ABC-001-R
+
+| Obs. | Qué hice | Cómo se prueba |
+| --- | --- | --- |
+| **B1** | [Seguro] Saqué el botón de inicio y el de «Contar», la pantalla de recursos, el registro de eventos de riesgo y la línea «Eventos de riesgo registrados» de la vista profesional. El banco ya no trae `textos.riesgo`. El protocolo de riesgo del portal no vive dentro de este juego | Caso 16 nuevo, en las dos pruebas: ninguna pantalla (inicio, tablero, cierre, «Contar») muestra un botón de ayuda ni recursos de emergencia, y la función no existe |
+| **B2** | [Seguro] La medida de cada letra sale de la tinta real que dibuja la tipografía, no del cuadro del texto. Cursiva minúscula al 40 % de la pieza y cursiva mayúscula al 38 %, con la misma línea de base para todas las letras; CH y LL de imprenta un poco más chicas. Los nombres en cursiva tienen más alto de renglón y más margen a los costados | Caso 19 en la prueba de pantalla: las 27 piezas (29 letras; W y X no tienen pieza, D4) en los cuatro tipos, a 360 × 640, con 6 px o más entre la tinta y el borde. Peor caso: Ñ mayúscula de imprenta 6,1 px; g, j, p, q de cursiva 8 px; G, J, Y, Z de cursiva mayúscula 6,3 px. En cada tablero jugado, cada letra a 4 px o más y cada nombre a 2 px o más del borde |
+| **O1** (REQ-21) | [Seguro] El parlante del animal va debajo de su pieza, siempre en el mismo lugar. Al encajar, la letra ocupa el lugar de arriba y el parlante no se toca | En cada tablero, después de cada encaje: el parlante se ve entero (44 × 44 px o más, arriba de la barra) y, al tocarlo, dice el nombre |
+| **O2** (REQ-21) | [Seguro] En «Escuchar el sonido» todas las piezas de animal tienen el mismo ancho, que nunca es menor que el que necesita «¿Cómo se llama?» en dos renglones. La franja y el nombre que la reemplaza tienen el mismo alto: al encajar nada se mueve ni cambia de tamaño | En cada pantalla: franja en 2 renglones o menos, mismo ancho, y la posición y el tamaño de cada pieza de animal iguales antes y después de cada encaje |
+| **O3** | [Seguro] En «Escuchar el sonido» los animales de conocimiento B y C entran solo desde Difícil (`oir_conoc` por grado). Cada animal de la tabla de 5.5 tiene sus otros nombres. Si la letra elegida es la inicial de uno de ellos, el intento es `nombre_distinto` (se mira antes que `forma` y `sonido`). Si el animal donde se puso la letra es B o C, la pista de nivel 1 es «Tocá el parlante para escuchar cómo se llama.». Cocodrilo no está en el banco | Caso 20 en las dos pruebas (yacaré con la C: `nombre_distinto` y la pista nueva en el 2.º intento); P en urraca y R en sapo son `nombre_distinto`; 24 000 tableros sin B ni C en `oir` Fácil e Intermedio |
+| **O4** | [Seguro] iguana–yacaré en `parecidos_lamina` | Ningún tablero los junta (24 000 armados) |
+| **O5** | Sin cambios, como acordamos | — |
+| **O6** | [Seguro] Hornero fuera del banco del encastre. La lámina del Memotest no se tocó | La prueba busca «hornero» en el banco y da cero; la lámina del Memotest sigue idéntica |
+| **O7** | [Seguro] u–v sumado a los pares parecidos de cursiva | Prueba del banco |
+| **O8** | Pendiente: el registro por lámina de las 13 nuevas, con revisión de parecido por otra persona, va antes del registro de aprobación | — |
+| §4 | [Seguro] Saqué la marca «PROPUESTA DEV-IA» de los textos aceptados (pista 2, turno de la demostración, «Contar», cierre suave). Urraca anotada como la común de la Argentina | Prueba de textos |
+| REQ-19 | [Seguro] Anotado en la ficha: la voz sintética solo se admite en el entorno de prueba; para producción, las oclusivas grabadas según 5.9 | — |
+
+**Un arreglo que salió al probar.** [Seguro] Con muchas partidas jugadas, el armado podía trabarse: si las letras menos jugadas eran la I y la Y, siempre traía iguana y yacaré juntos y no encontraba tablero. Ahora suma solo letras compatibles con las que ya eligió. Se prueba con 3 600 historias de letras jugadas al azar.
+
+### C.3 Decisiones de la supervisora (2026-12-26)
+
+| | Decisión | Cómo quedó |
+| --- | --- | --- |
+| P4 | «cursiva mayuscula o minuscula» | Cuatro tipos de letra: MAYÚSCULA, minúscula, cursiva minúscula y Cursiva mayúscula. **Cambia lo que dice la FEC-018 v0.3 (solo minúscula cursiva).** Ver C.4, preguntas 1 y 2 |
+| P5 | El parlante dice el sonido | Ya era así; el nombre de la letra sigue como opción del adulto |
+| P6 | El nombre del animal aparece al encajar | Ya era así en «Escuchar el sonido» |
+| P8 | «Letras que encajan» | Nombre en la ficha, el título, el encabezado y los archivos |
+
+### C.4 Preguntas concretas para PSP-SR
+
+1. **Cursiva mayúscula (P4).** [Suposición] La pieza muestra la mayúscula de cursiva con la segunda letra en minúscula en los dígrafos («Ch», «Ll»), y el nombre del animal empieza con mayúscula y sigue en minúscula («Ballena»), para que la pieza y el comienzo del nombre se vean iguales. ¿Lo confirmás, o el nombre va todo en mayúscula cursiva?
+2. **Pares parecidos en cursiva mayúscula.** Propuesta de DEV-IA mirando la tipografía: M–N, U–V, P–R, O–Q, I–J y T–F. Rige solo para que no salgan juntas fuera de Difícil. ¿Confirmás la lista?
+3. **`nombre_distinto` y el «logrado».** Hoy no cuenta como intento que no encajó para decidir si el tablero salió logrado (M10), porque la FEC dice que no es un error de letra y sonido. ¿Es así, o tiene que contar?
+4. **Pista de nivel 1 para animales B y C.** La escala de apoyos sigue los intentos con la misma letra. Uso la pista nueva cuando el animal donde se puso la letra es B o C. ¿Está bien?
+5. **Caso 19.** Dice «las 29 piezas». Son 27, porque W y X no tienen pieza (D4). ¿Corregís el caso en la FEC?
+
+### C.5 Paquete
+
+`descargas/Encastre_paquete_PSP-SR_v0.1.1/` (y su .zip): el archivo de prueba, esta RT, el banco, y las capturas a 360 × 640: las 27 piezas en los cuatro tipos de letra (09 a 12), «Escuchar el sonido» con 3 parejas antes y después de encajar una (02 y 03), cursiva minúscula con letras que bajan (04), cursiva mayúscula (05 y 06), caso 20 (07) y «Contar» sin botón de ayuda (08). Pruebas: reglas y banco 38 537 de 38 537 verificaciones; pantalla de celular 1 573 de 1 573 (60 tableros jugados con toques y arrastres, en los cuatro tipos de letra). El Memotest aprobado no cambió (huella 249ba0be…).
+
+---
+
+**Estado v1.0.** Prototipo **v0.1.0-prueba** (huella SHA-256 del archivo de prueba: `d3509e3cfc9b21edf9dff95b5fd089c48e48bb2b175b8f93842ada297216f0dc`) armado en el entorno de prueba, con datos sintéticos y el banco de la FEC-018 v0.2 sin validar. Este documento no es un registro de aprobación (Contexto §4). Nada sale del entorno de prueba sin las dos aprobaciones sobre la misma versión.
 
 **Dictamen técnico: viable.** [Seguro] Todo lo que pide la FEC se resuelve con reglas en código, sin modelo de lenguaje (T11, regla 6 de DEV-IA). Hay un límite técnico que no depende de DEV-IA: la voz sintética del dispositivo no puede decir una consonante oclusiva sola (/p/, /t/, /k/); la versión final necesita grabaciones (§5.9). Ver B.4.
 

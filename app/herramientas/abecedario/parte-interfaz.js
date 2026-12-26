@@ -13,7 +13,7 @@ const S = {
   ruta: MODULO.rutas[INICIO.ruta] ? INICIO.ruta : "6-8", tipo: null, tipoProx: null, grande: false, contraste: false, sinMov: false,
   audioLetra: "sonido", variar: false, juntos: false, gradoDe: { ver: "facil", oir: "facil" }, fijo: false, elegidas: null,
   registros: [], hist: { ver: [], oir: [] }, movio: {}, album: {}, jugadas: {}, anterior: null, vioEjemplo: false, t0Sesion: null,
-  alertas: [], eventos: [], J: null, ultimoReg: null, ofrecerModo: null
+  alertas: [], J: null, ultimoReg: null, ofrecerModo: null
 };
 const tipoDeRuta = () => MODULO.rutas[S.ruta].tipo_letra;
 S.tipo = tipoDeRuta();
@@ -52,7 +52,7 @@ function aplicarCuerpo() {
   document.documentElement.style.setProperty("--pz", Math.round(pz) + "px");
   document.body.classList.toggle("contraste", S.contraste);
   document.body.classList.toggle("sin-mov", S.sinMov);
-  document.body.classList.toggle("cursiva", S.tipo === "cursiva");
+  document.body.classList.toggle("cursiva", M.esCursiva(S.tipo)); document.body.classList.toggle("cursiva-may", S.tipo === "cursiva_mayuscula");
 }
 function encabezado() {
   $("#hd").innerHTML = `<span class="marca" aria-hidden="true"></span><span class="nm">${esc(T.nombre_trabajo)}</span>`;
@@ -71,7 +71,7 @@ function inicio() {
     <details class="prof"><summary>Para profesionales</summary><p class="small">Nivel de evidencia C.</p><p class="small">${esc(T.texto_profesional)}</p><p class="small">${esc(MODULO.ficha.no_es)}</p>
       <p class="small">${esc(MODULO.ficha.audio_provisorio)}</p><ul class="small">${MODULO.ficha.fuentes.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></details>
     <div class="grupo"><h2>Edad de quien juega</h2><div class="elige">${Object.keys(MODULO.rutas).map((r) => `<button data-ruta="${r}" aria-pressed="${S.ruta === r}">${r.replace("-", " a ")} años</button>`).join("")}</div></div>
-    <div class="grupo"><h2>${esc(T.ajustes_lectura)}</h2><div class="elige">${["mayuscula", "minuscula", "cursiva"].map((t) => `<button data-tipo="${t}" aria-pressed="${prox === t}" class="${t === "cursiva" ? "muestra-cursiva" : ""}">${esc(T.tipos_letra[t])}</button>`).join("")}</div>
+    <div class="grupo"><h2>${esc(T.ajustes_lectura)}</h2><div class="elige">${["mayuscula", "minuscula", "cursiva", "cursiva_mayuscula"].map((t) => `<button data-tipo="${t}" aria-pressed="${prox === t}" class="${M.esCursiva(t) ? "muestra-cursiva" : ""}">${esc(T.tipos_letra[t])}</button>`).join("")}</div>
       ${S.tipoProx && S.J ? `<p class="small">Rige desde el tablero siguiente.</p>` : ""}</div>
     <div class="grupo casillas"><h2>Comodidad</h2>
       <label><input type="checkbox" id="a-grande" ${S.grande ? "checked" : ""}> Piezas más grandes</label>
@@ -79,7 +79,7 @@ function inicio() {
       <label><input type="checkbox" id="a-mov" ${S.sinMov ? "checked" : ""}> Reducir movimiento</label></div>
     <div class="grupo"><h2>El parlante de la letra dice</h2><div class="elige">
       <button data-audio="sonido" aria-pressed="${S.audioLetra === "sonido"}">El sonido (/p/)</button><button data-audio="nombre" aria-pressed="${S.audioLetra === "nombre"}">El nombre (pe)</button></div>
-      <p class="small">Propuesta P5: el sonido. En esta prueba lo dice la voz del dispositivo; en las letras como P, T o K dice la sílaba más corta.</p></div>
+      <p class="small">Decisión P5: el sonido. En esta prueba lo dice la voz del dispositivo; en las letras como P, T o K dice la sílaba más corta.</p></div>
     <div class="grupo casillas"><h2>Más opciones</h2>
       <label><input type="checkbox" id="a-variar" ${S.variar ? "checked" : ""}> Variar los animales entre sesiones (usa los alternativos de la ficha)</label>
       <label><input type="checkbox" id="a-juntos" ${S.juntos ? "checked" : ""}> ${esc(T.juntos)}: se turnan en el mismo dispositivo, sin ganador; no se registra el desempeño</label></div>
@@ -92,7 +92,7 @@ function inicio() {
     <div class="modos" style="margin-top:8px">${Object.keys(R.modos).map((m) => `<button class="modo ${S.ofrecerModo === m ? "btn ofrecida" : ""}" data-modo="${m}"><span class="t">${esc(T.modos[m])}</span>
       <span class="d">${esc(MODULO.modos[m].estacion)} · ${m === "ver" ? "con el nombre escrito debajo" : "con el nombre tapado hasta encajar"}</span></button>`).join("")}</div>
     <div class="acciones"><button class="btn sec" id="a-album">${esc(T.album)}</button><button class="btn sec" id="a-familia">Vista de la familia</button>
-      <button class="btn sec" id="a-registro">Vista profesional</button><button class="btn sec" id="a-riesgo">${esc(T.riesgo.boton.replace("PROPUESTA DEV-IA: ", ""))}</button></div>
+      <button class="btn sec" id="a-registro">Vista profesional</button></div>
   </section>`;
   const v = (s) => $(s).checked;
   const guardar = () => {
@@ -107,7 +107,7 @@ function inicio() {
   $$("[data-tipo]").forEach((b) => (b.onclick = () => { S.tipoProx = b.dataset.tipo; inicio(); }));
   $$("[data-audio]").forEach((b) => (b.onclick = () => { S.audioLetra = b.dataset.audio; inicio(); }));
   $$("[data-modo]").forEach((b) => (b.onclick = () => { guardar(); S.ofrecerModo = null; S.vioEjemplo ? empezar(b.dataset.modo) : ejemplo(b.dataset.modo); }));
-  $("#a-album").onclick = album; $("#a-familia").onclick = vistaFamilia; $("#a-registro").onclick = vistaProfesional; $("#a-riesgo").onclick = riesgo;
+  $("#a-album").onclick = album; $("#a-familia").onclick = vistaFamilia; $("#a-registro").onclick = vistaProfesional;
 }
 
 /* ---------- Ver cómo se juega (R10): ejemplo resuelto con una pareja, la primera vez y después a pedido ---------- */
@@ -130,7 +130,7 @@ function nombreHTML(dib, { ini = false } = {}) {
 function piezaLetra(l, { forma = "comun", puesta = false, sel = false } = {}) {
   const g = M.glifo(l, S.tipo);
   return `<button class="pieza letra ${puesta ? "puesta hallada" : ""}" data-letra="${l}" aria-pressed="${sel}" aria-label="Letra ${esc(g)}" ${puesta ? 'tabindex="-1"' : ""}>`
-    + `<span class="glifo" aria-hidden="true">${esc(g)}</span>${corte(forma, "pestana")}</button>`;
+    + `<span class="glifo${g.length > 1 ? " doble" : ""}" aria-hidden="true">${esc(g)}</span>${corte(forma, "pestana")}</button>`;
 }
 function corte(forma, clase) {
   const d = D.CORTES[forma] || D.CORTES.comun, x0 = d.match(/^M([\d.]+)/)[1];
@@ -151,20 +151,24 @@ function empezar(modo) {
   if (t.error) { $("#app").innerHTML = `<section class="panel"><p>${esc("Con las letras elegidas no se puede armar este tablero: " + t.error)}</p><button class="btn" id="x-v">${esc(B.volver)}</button></section>`; $("#x-v").onclick = inicio; return; }
   if (!S.t0Sesion) S.t0Sesion = Date.now();
   S.anterior = t.firma;
-  S.J = { t, pantallas: [], p: 0, hallada: {}, fallos: {}, nivel: {}, forma: {}, apoyos: [], apoyo_max: 0, no_encajo: { forma: 0, sonido: 0, otro: 0 },
+  S.J = { t, pantallas: [], p: 0, hallada: {}, fallos: {}, nivel: {}, forma: {}, apoyos: [], apoyo_max: 0, no_encajo: { nombre_distinto: 0, forma: 0, sonido: 0, otro: 0 },
     forma_juntar: { arrastre: 0, toque: 0 }, parlantes: 0, audio_letra: false, sel: null, msj: "", t0: Date.now(), terminado: false, demo: null };
   // Cuántas parejas entran por pantalla sin desplazar (§5.6, REQ-CLI-ABC-12): se prueba de mayor a menor, antes de que la persona toque nada.
   const n = t.parejas.length;
-  for (let k = n; k >= 1; k--) {
+  // Para cada cantidad se prueba primero el nombre más grande (20 px) y después más chico, nunca menos de 16 px (REQ-CLI-ABC-12).
+  fuera: for (let k = n; k >= 1; k--) {
     S.J.pantallas = M.partir(BANCO, t, k);
-    const ok = S.J.pantallas.every((_, i) => { S.J.p = i; dibujarPantalla(); return entra(); });
-    if (ok || k === 1) break;
+    for (let fs = 20; fs >= MODULO.nombre_px_min; fs -= 2) {
+      S.J.fsMax = fs;
+      if (S.J.pantallas.every((_, i) => { S.J.p = i; dibujarPantalla(); return entra(); })) break fuera;
+    }
+    if (k === 1) break;
   }
   S.J.p = 0; dibujarPantalla();
   S.J.pantallas_k = S.J.pantallas.map((p) => p.animales.length);
 }
 const ancho = (() => { const c = document.createElement("canvas").getContext("2d");
-  return (t, px) => { c.font = (S.tipo === "cursiva" ? `400 ${px}px "Playwrite AR"` : `800 ${px}px Nunito`); return c.measureText(t).width; }; })();
+  return (t, px) => { c.font = (M.esCursiva(S.tipo) ? `400 ${px}px "Playwrite AR"` : `800 ${px}px Nunito`); return c.measureText(t).width; }; })();
 /* Ancho de cada pieza de animal: el de su nombre entero a 16 px o más (REQ-CLI-ABC-12, como REQ-CLI-MEM-26), nunca menos que la
    pieza mínima. Se elige el tamaño de letra que deja menos filas; si todas entran iguales, van iguales. */
 function calcularGrilla(dibs) {
@@ -172,8 +176,10 @@ function calcularGrilla(dibs) {
   const pz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 72;
   const filas = (ws) => { let f = 1, x = 0; for (const w of ws) { if (x && x + GAP + w > cont) { f++; x = w; } else x += (x ? GAP : 0) + w; } return f; };
   let mejor = null;
-  for (let fs = 20; fs >= MODULO.nombre_px_min; fs--) {
-    const ws = dibs.map((d) => Math.max(pz, Math.ceil(ancho(M.nombreEn(animal(d).nombre, S.tipo), fs)) + 14));
+  // en «Escuchar el sonido», la pieza deja que «¿Cómo se llama?» entre en dos renglones como máximo (REQ-CLI-ABC-21)
+  const minimo = S.J.t.modo === "oir" ? Math.max(pz, anchoFranja() + 20) : pz;
+  for (let fs = S.J.fsMax || 20; fs >= MODULO.nombre_px_min; fs--) {
+    const ws = dibs.map((d) => Math.max(minimo, Math.ceil(ancho(M.nombreEn(animal(d).nombre, S.tipo), fs)) + (M.esCursiva(S.tipo) ? 22 : 14)))   // la cursiva se sale unos px de su ancho a cada lado;
     if (Math.max(...ws) > cont) continue;
     const max = Math.max(...ws), f = filas(ws), porFila = Math.ceil(dibs.length / f);
     const igual = Math.min(Math.floor((cont - GAP * (porFila - 1)) / porFila), Math.max(max, pz * 1.9));
@@ -183,10 +189,21 @@ function calcularGrilla(dibs) {
   }
   return mejor || { fs: MODULO.nombre_px_min, anchos: dibs.map(() => cont), f: dibs.length };
 }
+/* Ancho de «¿Cómo se llama?» partido en dos renglones parejos, con la letra de la franja (Nunito 800). */
+function anchoFranja() {
+  const c = document.createElement("canvas").getContext("2d"), px = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.72;
+  c.font = `800 ${px}px Nunito`; const w = (t) => c.measureText(t).width, p = T.franja.split(" ");
+  let mejor = w(T.franja);
+  for (let i = 1; i < p.length; i++) mejor = Math.min(mejor, Math.max(w(p.slice(0, i).join(" ")), w(p.slice(i).join(" "))));
+  return Math.ceil(mejor);
+}
+const renglones = (el) => { const lh = parseFloat(getComputedStyle(el).lineHeight) || 12, cs = getComputedStyle(el);
+  return Math.round((el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh); };
 function entra() {
   const el = document.documentElement;
   const nombresOk = $$(".nombre").every((n) => n.scrollWidth <= n.clientWidth + 1);
-  return el.scrollHeight <= innerHeight + 1 && el.scrollWidth <= innerWidth + 1 && nombresOk;
+  const franjaOk = $$(".franja").every((f) => renglones(f) <= 2);
+  return el.scrollHeight <= innerHeight + 1 && el.scrollWidth <= innerWidth + 1 && nombresOk && franjaOk;
 }
 function dibujarPantalla() {
   const J = S.J, t = J.t, P = J.pantallas[J.p];
@@ -200,12 +217,19 @@ function dibujarPantalla() {
     ${S.juntos ? `<p><span class="rotulo">${esc(T.juntos)}</span></p>` : ""}
     <div class="animales">${P.animales.map((dib, i) => {
       const l = letraDe[dib], h = J.hallada[l];
-      return `<div class="celda" data-animal="${dib}" style="width:${g.anchos[i]}px"><div class="zona" data-zona="${dib}">${h ? piezaLetra(l, { puesta: true, forma: J.forma[l] }) : `<button class="parlante" data-decir-animal="${dib}" aria-label="Escuchar el nombre">${D.parlante}</button>`}</div>`
-        + piezaAnimal(dib, { mostrar: t.modo === "ver" || !!h, ini: iniVer || (t.modo === "oir" && !!h), hallada: !!h, forma: J.forma[l] || "comun", modo: t.modo }) + `</div>`;
+      return `<div class="celda" data-animal="${dib}" style="width:${g.anchos[i]}px"><div class="zona" data-zona="${dib}">${h ? piezaLetra(l, { puesta: true, forma: J.forma[l] }) : ""}</div>`
+        + piezaAnimal(dib, { mostrar: t.modo === "ver" || !!h, ini: iniVer || (t.modo === "oir" && !!h), hallada: !!h, forma: J.forma[l] || "comun", modo: t.modo })
+        // el parlante del animal va debajo de su pieza y queda a la vista y se puede tocar también después de encajar (REQ-CLI-ABC-21)
+        + `<button class="parlante" data-decir-animal="${dib}" aria-label="Escuchar el nombre">${D.parlante}</button></div>`;
     }).join("")}</div>
     <div class="bandeja" aria-label="Letras">${P.letras.map((l) => `<div class="lugar" data-lugar="${l}">${J.hallada[l] ? `<span style="width:var(--pz);height:var(--pz)"></span>` : piezaLetra(l, { forma: J.forma[l], sel: J.sel === l })}`
       + `<button class="parlante ${J.hallada[l] ? "oculto" : ""}" data-decir-letra="${l}" aria-label="Escuchar la letra">${D.parlante}</button></div>`).join("")}</div>
   </section>`;
+  $(".panel.nino").classList.toggle("oir", t.modo === "oir");
+  if (t.modo === "oir") {   // alto común de la franja y del nombre (el más alto de los dos), para que al encajar nada se mueva
+    const lh = M.esCursiva(S.tipo) ? 1.85 : 1.15, fr = Math.max(0, ...$$(".franja").map((f) => { f.style.minHeight = "0"; const h = f.offsetHeight; f.style.minHeight = ""; return h; }));
+    $(".panel.nino").style.setProperty("--fila-nombre", Math.ceil(Math.max(fr, g.fs * lh)) + "px");
+  }
   barra();
   conectarTablero();
 }
@@ -281,7 +305,7 @@ function intentar(l, dib, forma, fantasma = null) {
   J.fallos[l] = (J.fallos[l] || 0) + 1;
   J.sel = null; $$(".bandeja .pieza.letra").forEach((x) => x.setAttribute("aria-pressed", "false"));
   const nivel = M.nivelPorIntentos(MODULO, J.fallos[l]);
-  if (nivel > (J.nivel[l] || 0)) apoyo(l, nivel); else mensaje(T.no_encaja);
+  if (nivel > (J.nivel[l] || 0)) apoyo(l, nivel, dib); else mensaje(T.no_encaja);
   return false;
 }
 function encajar(l, dib, fantasma) {
@@ -293,7 +317,7 @@ function encajar(l, dib, fantasma) {
   const lugar = pieza.parentElement, hueco = document.createElement("span"); hueco.style.cssText = "width:var(--pz);height:var(--pz)";
   lugar.replaceChild(hueco, pieza); $(`[data-decir-letra="${l}"]`).classList.add("oculto");
   pieza.classList.remove("levantada"); pieza.classList.add("puesta", "hallada"); pieza.setAttribute("aria-pressed", "false"); pieza.tabIndex = -1;
-  const zona = $(`[data-zona="${dib}"]`); zona.innerHTML = ""; zona.appendChild(pieza);
+  const zona = $(`[data-zona="${dib}"]`); zona.appendChild(pieza);
   const pa = $(`.pieza.animal[data-dest="${dib}"]`); pa.classList.add("hallada"); pa.classList.remove("demo", "apoyo2"); pieza.classList.remove("demo", "apoyo2");
   if (t.modo === "oir") {   // el nombre aparece debajo de la imagen, con la inicial resaltada (REQ-CLI-ABC-08)
     pa.querySelector(".franja").outerHTML = `<span class="nombre">${nombreHTML(dib, { ini: true })}</span>`;
@@ -311,17 +335,18 @@ function encajar(l, dib, fantasma) {
   if (pantallaCompleta()) barra();
 }
 /* Apoyos 0–3 (§5.3). Nivel 1: pista general. Nivel 2: forma de encastre propia solo para esa pareja. Nivel 3: demostración. */
-function apoyo(l, nivel) {
+function apoyo(l, nivel, dibIntento = null) {
   const J = S.J, t = J.t, par = t.parejas.find((p) => p.letra === l);
   J.nivel[l] = nivel; J.apoyos.push({ letra: l, nivel }); J.apoyo_max = Math.max(J.apoyo_max, nivel);
   if (!par) { mensaje(T.no_encaja); return; }            // la letra que sobra no tiene pareja: solo el mensaje neutro
-  if (nivel === 1) mensaje(T.pista1[t.modo]);
+  // En «Escuchar el sonido», si el animal donde la puso es de conocimiento B o C, la pista invita a escuchar su nombre (5.5 regla b)
+  if (nivel === 1) mensaje(t.modo === "oir" && dibIntento && animal(dibIntento).conoc !== "A" ? T.pista1.oir_otros_nombres : T.pista1[t.modo]);
   if (nivel >= 2 && !J.forma[l]) {
     const usadas = Object.values(J.forma); J.forma[l] = D.PROPIAS.find((f) => !usadas.includes(f)) || D.PROPIAS[Object.keys(J.forma).length % D.PROPIAS.length];
     const pl = $(`.pieza.letra[data-letra="${l}"]`), pa = $(`.pieza.animal[data-dest="${par.dib}"]`);
     if (pl) { pl.querySelector("svg.pestana").outerHTML = corte(J.forma[l], "pestana"); pl.classList.add("apoyo2"); }
     if (pa) { pa.querySelector("svg.hueco").outerHTML = corte(J.forma[l], "hueco"); pa.classList.add("apoyo2"); }
-    if (nivel === 2) mensaje(T.pista2.replace("PROPUESTA DEV-IA: ", ""));
+    if (nivel === 2) mensaje(T.pista2);
   }
   if (nivel === 3) demostrar(l, par.dib);
 }
@@ -414,25 +439,15 @@ function contar() {
     <div class="elige">${Object.entries(C.ayudas).map(([k, v]) => `<span class="fila-texto"><button data-ayudo="${k}" aria-pressed="false">${esc(v)}</button>${escuchar(v)}</span>`).join("")}</div>
     <div class="consigna" style="margin-top:12px"><p>${esc(C.como_resulto)}</p>${escuchar(C.como_resulto)}</div>
     <div class="elige" role="radiogroup">${Object.entries(C.resultados).map(([k, v]) => `<span class="fila-texto"><button role="radio" data-resulto="${k}" aria-checked="false" aria-pressed="false">${esc(v)}</button>${escuchar(v)}</span>`).join("")}</div>
-    <div class="acciones"><button class="btn" id="c-listo">${esc(B.seguir)}</button><button class="btn sec" id="c-riesgo">${esc(T.riesgo.boton.replace("PROPUESTA DEV-IA: ", ""))}</button></div></section>`;
+    <div class="acciones"><button class="btn" id="c-listo">${esc(B.seguir)}</button></div></section>`;
   const guardar = () => { if (!S.ultimoReg) return;
     S.ultimoReg.contar = { ayudo: $$("[data-ayudo][aria-pressed=true]").map((b) => b.dataset.ayudo), resultado: ($("[data-resulto][aria-checked=true]") || {}).dataset?.resulto || null }; };
   $$("[data-ayudo]").forEach((b) => (b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); guardar(); }));
   $$("[data-resulto]").forEach((b) => (b.onclick = () => { $$("[data-resulto]").forEach((x) => { x.setAttribute("aria-checked", x === b); x.setAttribute("aria-pressed", x === b); }); guardar(); }));
-  $("#c-listo").onclick = inicio; $("#c-riesgo").onclick = riesgo;
+  $("#c-listo").onclick = inicio;
 }
-/* Protocolo de riesgo (PSP-SR §9.2): se interrumpe lo que se estaba haciendo, se muestran los recursos, se avisa al profesional
-   vinculado y se registra el evento con datos mínimos. Sin preguntas orientadoras. */
-function riesgo() {
-  if (S.J && !S.J.cerrado) terminar(false);
-  cerrarBarra();
-  S.eventos.push({ tipo: "riesgo_9_2", cuando: new Date().toISOString(), aviso_profesional: "simulado (entorno de prueba)" });
-  $("#app").innerHTML = `<section class="panel" role="alert"><h1>Recursos de ayuda</h1>
-    <ul>${T.riesgo.recursos.map((r) => `<li><strong>${esc(r)}</strong></li>`).join("")}</ul>
-    <p class="small">En el portal, este paso avisa al profesional vinculado y queda registrado para auditoría. En esta prueba el aviso es simulado.</p>
-    <div class="acciones"><button class="btn" id="r-volver">${esc(B.volver)}</button></div></section>`;
-  $("#r-volver").onclick = inicio;
-}
+/* Sin botón de ayuda ni recursos de emergencia en la experiencia de quien juega (Beta 2, regla 2; FEC-018 v0.3 caso 16):
+   el protocolo de riesgo del portal no vive dentro de este juego. */
 
 /* ---------- Vistas de la familia y del profesional (§8, REQ-CLI-ABC-14) ---------- */
 function vistaFamilia() {
@@ -450,10 +465,9 @@ function vistaProfesional() {
   $("#app").innerHTML = `<section class="panel"><h1>Vista profesional</h1><p class="leyenda">${esc(T.leyenda_profesional)}</p>
     <p><strong>Letras que más piden apoyo:</strong> ${piden.length ? piden.map(([l, n]) => `${esc(l)} (nivel ${n})`).join(", ") : "ninguna todavía"}</p>
     ${S.alertas.length ? `<p class="leyenda">Alertas: ${S.alertas.map((a) => `tres tableros seguidos con demostración en Fácil (${esc(T.modos[a.modo])}); se ofreció el otro modo`).join("; ")}</p>` : ""}
-    ${S.eventos.length ? `<p class="leyenda">Eventos de riesgo registrados: ${S.eventos.length}</p>` : ""}
-    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Modo", "Estación", "Grado", "Tipo de letra", "Letras", "Sobra", "Arrastre/toque", "No encajó (forma/sonido/otro)", "Apoyos", "Máx.", "Parlantes", "Audio de la letra", "Pantallas", "Terminado", "Ajuste", "Contó", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
+    <h3>Detalle por tablero (datos sintéticos de prueba)</h3><div class="tabla-scroll"><table class="reg"><thead><tr>${["Modo", "Estación", "Grado", "Tipo de letra", "Letras", "Sobra", "Arrastre/toque", "No encajó (forma/sonido/otro nombre/otro)", "Apoyos", "Máx.", "Parlantes", "Audio de la letra", "Pantallas", "Terminado", "Ajuste", "Contó", "s"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>
     ${S.registros.map((r) => `<tr><td>${esc(T.modos[r.modo])}</td><td>${esc(r.estacion)}</td><td>${esc(r.grado)}</td><td>${esc(r.tipo_letra)}</td><td>${esc(r.letras.join(" "))}</td><td>${esc(r.sobra || "–")}</td>
-      <td>${r.forma_juntar.arrastre}/${r.forma_juntar.toque}</td><td>${r.no_encajo.forma}/${r.no_encajo.sonido}/${r.no_encajo.otro}</td><td>${esc(r.apoyos.map((a) => a.letra + a.nivel).join(", ") || "–")}</td><td>${r.apoyo_max}</td>
+      <td>${r.forma_juntar.arrastre}/${r.forma_juntar.toque}</td><td>${r.no_encajo.forma}/${r.no_encajo.sonido}/${r.no_encajo.nombre_distinto}/${r.no_encajo.otro}</td><td>${esc(r.apoyos.map((a) => a.letra + a.nivel).join(", ") || "–")}</td><td>${r.apoyo_max}</td>
       <td>${r.parlantes}</td><td>${r.resuelto_con_audio_letra ? "sí" : "no"}</td><td>${r.pantallas}</td><td>${r.terminado ? "sí" : "abandonado"}</td><td>${esc(r.ajuste || (r.piso ? "piso" : "–"))}</td>
       <td>${r.contar ? esc([...r.contar.ayudo.map((k) => T.contar.ayudas[k]), r.contar.resultado ? T.contar.resultados[r.contar.resultado] : ""].filter(Boolean).join(", ") || "–") : "–"}</td><td>${Math.round(r.ms / 1000)}</td></tr>`).join("")}</tbody></table></div>
     <div class="acciones"><button class="btn" id="p-volver">${esc(B.volver)}</button></div></section>`;

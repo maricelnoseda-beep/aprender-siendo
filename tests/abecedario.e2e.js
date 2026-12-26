@@ -1,12 +1,13 @@
-// «El encastre del abecedario» (FEC-018 v0.2, RT-ABC-001 v1.0): prueba de punta a punta sobre el archivo suelto
+// «Letras que encajan» (FEC-018 v0.3, RT-ABC-001 v1.1): prueba de punta a punta sobre el archivo suelto
 // (python3 app/build.py --abecedario). Recorre las tres rutas, los modos y grados de cada una y los tres tipos de letra en un celular
 // de 360 × 640, juega cada tablero con toques y arrastres reales y verifica los casos de la sección 10 que pasan por la pantalla.
 const path = require('path');
 const { chromium } = require('playwright');
-const archivo = 'file://' + path.resolve(__dirname, '..', 'app', 'dist-abecedario', 'El_encastre_del_abecedario.html');
+const archivo = 'file://' + path.resolve(__dirname, '..', 'app', 'dist-abecedario', 'Letras_que_encajan.html');
 const CAP = process.env.CAPTURAS || null;
 let fallas = 0, casos = 0;
 const must = (c, m) => { casos++; if (!c) { fallas++; console.error('FALLA:', m); } };
+const TINTA = require('./abecedario.tinta.js');
 const VISTA_NINO = /E1|E2|Explorar|Reconocer|Fácil|Intermedio|Difícil|nivel|Estación|paciente/i;
 
 async function inicio(page) { if (!(await page.$('[data-modo]'))) { await page.evaluate(() => inicio()); } }
@@ -41,8 +42,25 @@ async function jugarTablero(page, { arrastre = false, etiqueta = '' } = {}) {
     must(fs >= 16, `REQ-12 ${etiqueta}: nombre a menos de 16 px`);
     const texto = await page.$eval('#app', (e) => e.innerText);
     must(!VISTA_NINO.test(texto), `REQ-02 ${etiqueta}: quien juega ve Estación o grado`);
+    // REQ-20: cada letra entra entera, con margen, en su pieza; los nombres a la vista no tocan el borde
+    const mg = await page.evaluate(() => ({ letras: [...document.querySelectorAll('.pieza.letra .glifo')].map((g) => window.__margen(g, g.closest('.pieza'))),
+      nombres: [...document.querySelectorAll('.pieza.animal .nombre')].map((n) => window.__margen(n, n.closest('.pieza'))),
+      franjas: [...document.querySelectorAll('.franja')].map((f) => renglones(f)) }));
+    must(Math.min(...mg.letras) >= 4, `REQ-20 ${etiqueta}: una letra queda a ${Math.min(...mg.letras).toFixed(1)} px del borde`);
+    if (mg.nombres.length) must(Math.min(...mg.nombres) >= 2, `REQ-20 ${etiqueta}: un nombre se sale de su pieza (${Math.min(...mg.nombres).toFixed(1)} px)`);
+    if (mg.franjas.length) must(Math.max(...mg.franjas) <= 2, `REQ-21 ${etiqueta}: «¿Cómo se llama?» en ${Math.max(...mg.franjas)} renglones`);
     const ps = await pantalla(page);
-    for (const [i, p] of ps.entries()) { if (arrastre && i % 2 === 0) await arrastrar(page, p.letra, p.dib); else await tocar(page, p.letra, p.dib); }
+    const caja = () => page.evaluate(() => [...document.querySelectorAll('.celda')].map((c) => { const r = c.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(); }).join('|'));
+    const antes = await caja();
+    for (const [i, p] of ps.entries()) {
+      if (arrastre && i % 2 === 0) await arrastrar(page, p.letra, p.dib); else await tocar(page, p.letra, p.dib);
+      // REQ-21: después de encajar, el parlante del animal sigue a la vista y se puede tocar
+      const pa = await page.$(`[data-decir-animal="${p.dib}"]`), bb = pa && await pa.boundingBox();
+      must(bb && bb.width >= 44 && bb.height >= 44 && bb.y + bb.height <= (await page.evaluate(() => innerHeight - (document.querySelector('#barra') || { offsetHeight: 0 }).offsetHeight)) + 1, `REQ-21 ${etiqueta}: el parlante de ${p.dib} no está a la vista después de encajar`);
+      if (i === 0) { const n = await page.evaluate(() => DICHOS.length); await pa.click(); must((await page.evaluate(() => DICHOS.length)) === n + 1, `REQ-21 ${etiqueta}: el parlante de ${p.dib} suena después de encajar`); await page.evaluate(() => DICHOS.pop()); }
+    }
+    const despues = await caja();
+    must(despues === antes, `§5.6 ${etiqueta}: al encajar, ninguna pieza de animal se movió ni cambió de tamaño (${antes} → ${despues}; scrollY ${await page.evaluate(() => scrollY)})`);
     must(!!(await page.$('#t-seguir')), `${etiqueta}: al completar la pantalla aparece «Seguir»`);
     await page.click('#t-seguir');
     if (await page.$('.parejas')) break;
@@ -55,6 +73,7 @@ async function jugarTablero(page, { arrastre = false, etiqueta = '' } = {}) {
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(archivo);
+  await page.addScriptTag({ content: TINTA });
   await page.waitForSelector('[data-modo]');
   must((await page.evaluate(() => DICHOS.length)) === 0, 'REQ-10: al abrir no suena nada');
 
@@ -62,12 +81,13 @@ async function jugarTablero(page, { arrastre = false, etiqueta = '' } = {}) {
   let tableros = 0, partidos = 0;
   for (const ruta of ['3-5', '6-8', '9-12']) {
     const disp = await page.evaluate((r) => MODULO.rutas[r].modos, ruta);
-    for (const tipo of ['mayuscula', 'minuscula', 'cursiva']) for (const [modo, grados] of Object.entries(disp)) for (const grado of grados) {
+    for (const tipo of ['mayuscula', 'minuscula', 'cursiva', 'cursiva_mayuscula']) for (const [modo, grados] of Object.entries(disp)) for (const grado of grados) {
       await preparar(page, { ruta, tipo, grado: { [modo]: grado } });
       await empezar(page, modo);
+      if (!(await page.evaluate(() => !!S.J))) { must(false, `${ruta}/${modo}/${grado}/${tipo}: no se armó el tablero: ${await page.$eval('#app', (e) => e.innerText.slice(0, 200))}`); await page.evaluate(() => inicio()); continue; }
       const t = await page.evaluate(() => ({ grado: S.J.t.grado, tipo: S.J.t.tipo, k: S.J.pantallas_k, cursiva: document.body.classList.contains('cursiva') }));
       must(t.grado === grado && t.tipo === tipo, `${ruta}/${modo}/${grado}/${tipo}: armó ${t.grado}/${t.tipo}`);
-      must(t.cursiva === (tipo === 'cursiva'), 'REQ-03: la cursiva se aplica a letras y nombres');
+      must(t.cursiva === tipo.startsWith('cursiva'), 'REQ-03: la cursiva se aplica a letras y nombres');
       if (t.k.length > 1) partidos++;
       if (modo === 'oir') must((await page.$$('.franja')).length > 0 && (await page.$$('.pieza.animal .nombre')).length === 0, 'REQ-08: en «Escuchar el sonido» el nombre está tapado');
       if (modo === 'oir') must(new Set(await page.$$eval('.celda', (x) => x.map((e) => e.style.width))).size === 1, 'REQ-08: con el nombre tapado, todas las piezas del mismo ancho');
@@ -195,14 +215,41 @@ async function jugarTablero(page, { arrastre = false, etiqueta = '' } = {}) {
   must(await page.$('#f-otro'), 'caso 15: se ofrece «Escuchar el sonido»');
   must((await page.evaluate(() => S.alertas.length)) === 1 && (await page.evaluate(() => S.ultimoReg.piso)), 'caso 15: alerta para el profesional');
 
-  // ---------- caso 16: riesgo en «Contar» con la persona adulta ----------
+  // ---------- caso 16 (FEC-018 v0.3): ninguna pantalla, incluido «Contar», muestra un botón de ayuda ni recursos de emergencia ----------
   await page.click('#f-contar');
   await page.click('[data-ayudo="pista"]'); await page.click('[data-resulto="dificil"]');
   must((await page.evaluate(() => S.ultimoReg.contar.resultado)) === 'dificil', 'M07-1: «Contar» con opciones cerradas');
-  await page.click('#c-riesgo');
-  const r16 = await page.evaluate(() => ({ t: document.querySelector('#app').innerText, ev: S.eventos.length }));
-  must(/911/.test(r16.t) && /135/.test(r16.t) && /102/.test(r16.t) && r16.ev === 1, 'caso 16: se interrumpe y se muestran los recursos de 9.2');
-  must(!/\?/.test(r16.t), 'caso 16: sin preguntas orientadoras');
+  const sinAyuda = (t) => !/preocupa|recursos de ayuda|911|\b135\b|\b102\b|emergencia/i.test(t);
+  must(sinAyuda(await page.$eval('body', (e) => e.innerText)) && !(await page.$('#c-riesgo')), 'caso 16: «Contar» sin botón de ayuda ni recursos');
+  await page.evaluate(() => inicio());
+  must(sinAyuda(await page.$eval('body', (e) => e.innerText)) && !(await page.$('#a-riesgo')), 'caso 16: el inicio sin botón de ayuda ni recursos');
+  must((await page.evaluate(() => typeof riesgo)) === 'undefined', 'caso 16: no existe la pantalla de riesgo');
+
+  // ---------- caso 19 y REQ-20: las 27 piezas (29 letras; W y X sin pieza) en los cuatro tipos de letra, enteras y con margen, en 360 × 640 ----------
+  for (const tipo of ['mayuscula', 'minuscula', 'cursiva', 'cursiva_mayuscula']) {
+    const r = await page.evaluate(async (tipo) => { S.tipo = tipo; S.ruta = '6-8'; aplicarCuerpo(); cerrarBarra();
+      const ls = BANCO.letras.filter((l) => !l.sin_pieza).map((l) => l.letra);
+      document.querySelector('#app').innerHTML = `<section class="panel"><h2 style="margin:0 0 6px">${T.tipos_letra[tipo]} · 27 piezas (W y X no tienen pieza)</h2><div id="pz29" style="display:flex;flex-wrap:wrap;gap:14px 8px;justify-content:center">${ls.map((l) => piezaLetra(l)).join('')}</div></section>`;
+      await document.fonts.ready;
+      return [...document.querySelectorAll('#pz29 .pieza.letra')].map((el) => [el.textContent, window.__margen(el.querySelector('.glifo'), el)]); }, tipo);
+    const peor = r.reduce((a, b) => (b[1] < a[1] ? b : a));
+    must(r.length === 27, `caso 19 (${tipo}): ${r.length} piezas y no 27 (29 letras menos W y X, sin pieza por D4)`);
+    must(peor[1] >= 6, `caso 19 (${tipo}): la ${peor[0]} queda a ${peor[1].toFixed(1)} px del borde`);
+    if (CAP) await page.screenshot({ path: path.join(CAP, `piezas_29_${tipo}.png`), fullPage: true });
+  }
+  await page.evaluate(() => { S.ruta = '6-8'; S.tipo = 'mayuscula'; inicio(); });
+
+  // ---------- caso 20: «Escuchar el sonido» Difícil con yacaré; la C («cocodrilo») es nombre_distinto y la pista invita a escuchar ----------
+  await page.setViewportSize({ width: 800, height: 1100 });
+  await preparar(page, { ruta: '6-8', tipo: 'mayuscula', grado: { oir: 'dificil' }, elegidas: ['Y', 'C', 'A', 'M', 'S', 'T'] });
+  await empezar(page, 'oir');
+  must((await pantalla(page)).some((p) => p.dib === 'yacare') && !!(await page.$('.bandeja .pieza.letra[data-letra="C"]')), 'caso 20: yacaré y la C en la misma pantalla');
+  await tocar(page, 'C', 'yacare'); await tocar(page, 'C', 'yacare');
+  const c20 = await page.evaluate(() => ({ nd: S.J.no_encajo.nombre_distinto, son: S.J.no_encajo.sonido, msj: S.J.msj }));
+  must(c20.nd === 2 && c20.son === 0, 'caso 20: los intentos se registran como nombre_distinto');
+  must(c20.msj === 'Tocá el parlante para escuchar cómo se llama.', 'caso 20: pista de nivel 1 «' + c20.msj + '»');
+  await page.evaluate(() => { terminar(false); inicio(); S.elegidas = null; });
+  await page.setViewportSize({ width: 360, height: 640 });
 
   // ---------- caso 11 y REQ-14: familia sin grados, intentos, apoyos ni tiempos; ninguna pantalla dice Estación, nivel ni paciente ----------
   await page.evaluate(() => inicio());

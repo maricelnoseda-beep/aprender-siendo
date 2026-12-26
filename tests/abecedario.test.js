@@ -1,8 +1,8 @@
-// «El encastre del abecedario» (FEC-018 v0.2, RT-ABC-001 v1.0): prueba del motor, del banco, de las láminas y de los textos, sin
+// «Letras que encajan» (FEC-018 v0.3, RT-ABC-001 v1.1): prueba del motor, del banco, de las láminas y de los textos, sin
 // navegador. Corre sobre el archivo armado (python3 app/build.py --abecedario). Cada bloque cita el requisito o el caso de la FEC.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const raiz = path.join(__dirname, '..', 'app');
-const html = fs.readFileSync(path.join(raiz, 'dist-abecedario', 'El_encastre_del_abecedario.html'), 'utf8');
+const html = fs.readFileSync(path.join(raiz, 'dist-abecedario', 'Letras_que_encajan.html'), 'utf8');
 const memotest = fs.readFileSync(path.join(raiz, 'herramientas', 'memotest', 'memotest.html'), 'utf8');
 const banco = JSON.parse(fs.readFileSync(path.join(raiz, 'herramientas', 'abecedario', 'banco.json'), 'utf8'));
 const mod = JSON.parse(fs.readFileSync(path.join(raiz, 'herramientas', 'abecedario', 'modulo.json'), 'utf8'));
@@ -30,6 +30,16 @@ must(M.empiezaCon('águila', 'A'), '§5.2: la A de águila es pareja de la A');
 // caso 13: búsqueda en el banco
 const nombres = banco.letras.flatMap((l) => l.animales.map((a) => a.nombre));
 for (const p of ['burro', 'rata', 'kiwi', 'cebra', 'unicornio', 'dinosaurio']) must(!nombres.includes(p), `caso 13: «${p}» en el banco`);
+// O6 y 5.5 regla d: sin hornero (hasta tener lámina sin nido) y sin cocodrilo mientras esté yacaré
+must(!nombres.includes('hornero') && !nombres.includes('cocodrilo'), 'O6 / 5.5 d: ni hornero ni cocodrilo en el banco');
+const OTROS = { iguana: ['lagartija', 'lagarto'], yacare: ['cocodrilo'], quirquincho: ['mulita', 'peludo'], nutria: ['castor'], urraca: ['pájaro'], sapo: ['rana'], nandu: ['avestruz'] };
+for (const [d, o] of Object.entries(OTROS)) must(JSON.stringify(M.animalDe(banco, d).otros_nombres) === JSON.stringify(o), `5.5: otros nombres de ${d}`);
+must(banco.parecidos_forma.cursiva.some(([a, b]) => a === 'u' && b === 'v'), 'O7: u–v parecidas en cursiva');
+must(banco.parecidos_lamina.pares.some(([a, b]) => a === 'iguana' && b === 'yacare'), 'O4: iguana–yacaré no van juntas');
+must(banco.textos.pista1.oir_otros_nombres === 'Tocá el parlante para escuchar cómo se llama.', '5.5 regla b: pista de nivel 1 para B y C');
+// P4: cursiva también en mayúscula; la pieza y el comienzo del nombre se ven iguales
+must(M.glifo('CH', 'cursiva_mayuscula') === 'Ch' && M.glifo('B', 'cursiva_mayuscula') === 'B' && M.nombreEn('ballena', 'cursiva_mayuscula') === 'Ballena', 'P4: cursiva mayúscula');
+for (const l of banco.letras) for (const a of l.animales) for (const tipo of ['mayuscula', 'minuscula', 'cursiva', 'cursiva_mayuscula']) must(M.nombreEn(a.nombre, tipo).startsWith(M.glifo(l.letra, tipo)) || l.letra === 'A' && a.nombre.startsWith('á'), `REQ-03: ${a.nombre} empieza como la pieza ${M.glifo(l.letra, tipo)} en ${tipo}`);
 const dibsTodos = banco.letras.flatMap((l) => l.animales.map((a) => a.dib));
 must(new Set(dibsTodos).size === dibsTodos.length, 'un animal por letra');
 
@@ -55,7 +65,12 @@ must(/SIL Open Font License/.test(fs.readFileSync(path.join(raiz, 'nucleo', 'fue
 must(!/dislexia/i.test(sinComentarios.replace(/<script id="(motor|dibujos)">[\s\S]*?<\/script>/g, '')), '00c: ninguna tipografía se rotula «para dislexia»');
 
 // ---------- Textos (§5.8, REQ-04, REQ-10) ----------
-const { texto_profesional, leyenda_profesional, rotulo_nivel, riesgo, ...paraNino } = banco.textos;
+const { texto_profesional, leyenda_profesional, rotulo_nivel, ...paraNino } = banco.textos;
+// caso 16 (FEC-018 v0.3): ningún botón de ayuda ni recursos de emergencia en la experiencia de quien juega (Beta 2, regla 2)
+must(!('riesgo' in banco.textos) && !/911|\b135\b|\b102\b|preocupa/.test(JSON.stringify(banco.textos)), 'caso 16: el banco no trae botón de riesgo ni recursos');
+must(!/function riesgo|c-riesgo|a-riesgo|eventos de riesgo/i.test(bloque(html, 'interfaz')), 'caso 16: la interfaz no tiene pantalla ni botón de riesgo');
+must(!/PROPUESTA DEV-IA/.test(JSON.stringify(paraNino)), 'RT-ABC-001-R §4: los textos aceptados ya no llevan la marca de propuesta');
+must(banco.textos.nombre_trabajo === 'Letras que encajan' && mod.nombre === 'Letras que encajan', 'P8: nombre «Letras que encajan»');
 const tn = JSON.stringify(paraNino).toLowerCase();
 for (const p of ['qué inteligente', 'genio', 'qué rápido', 'fallaste', '¡mal', 'error', 'estrella', 'puntaje', 'medalla', 'misión', 'nivel', 'completá'])
   must(!tn.includes(p), `§5.8: un texto para quien juega dice «${p}»`);
@@ -69,7 +84,7 @@ must(!Object.values(mod.rutas).some((r) => r.tipo_letra === 'cursiva'), 'REQ-03:
 must(!mod.rutas['13-18'], 'D1: ruta 13–18 excluida');
 
 // ---------- Tableros: 18.000 armados en todas las combinaciones, todos válidos ----------
-const TIPOS = ['mayuscula', 'minuscula', 'cursiva'];
+const TIPOS = ['mayuscula', 'minuscula', 'cursiva', 'cursiva_mayuscula'];
 let total = 0, conPar = 0, dificiles = 0, repetidos = 0;
 for (const ruta of M.RUTAS) for (const [modo, grados] of Object.entries(mod.rutas[ruta].modos)) for (const grado of grados) for (const tipo of TIPOS) {
   let anterior = null;
@@ -83,10 +98,21 @@ for (const ruta of M.RUTAS) for (const [modo, grados] of Object.entries(mod.ruta
     if (grado === 'facil') must(t.parejas.every((p) => M.animalDe(banco, p.dib).conoc === 'A') && !ls.includes('CH') && !ls.includes('LL'), 'REQ-15: Fácil solo A y sin dígrafos');
     if (grado === 'facil' && modo === 'oir') must(!ls.some((l) => ['H', 'C', 'G', 'K', 'Q', 'Y'].includes(l)), 'REQ-15: Fácil «Escuchar el sonido» sin H, C, G, K, Q ni Y');
     if (ls.includes('W') || ls.includes('X') || t.sobra === 'W' || t.sobra === 'X') must(false, 'D4: W o X en un tablero');
+    if (modo === 'oir' && grado !== 'dificil') must(t.parejas.every((p) => M.animalDe(banco, p.dib).conoc === 'A'), '5.5 regla a: en «Escuchar el sonido» los animales B y C solo desde Difícil');
+    if (t.parejas.some((p) => p.dib === 'sapo') && t.parejas.some((p) => p.dib === 'rana')) must(false, '5.5 regla e: sapo y rana juntos');
+    if (t.parejas.some((p) => p.dib === 'iguana') && t.parejas.some((p) => p.dib === 'yacare')) must(false, 'O4: iguana y yacaré juntos');
     if (ruta === '3-5') must(t.parejas.every((p) => M.animalDe(banco, p.dib).conoc === 'A'), '§5.4 [Suposición]: en 3–5 solo animales muy conocidos');
     if (grado === 'dificil') { dificiles++; const todas = ls.concat(t.sobra ? [t.sobra] : []); if (todas.some((a, i) => todas.some((b, j) => j > i && M.parecidas(banco, a, b, tipo)))) conPar++; }
   }
 }
+// Recorrido del abecedario (§5.2): con cualquier historia de letras jugadas el tablero se arma igual (antes iguana y yacaré lo trababan)
+{ const rr = M.rng(77); let fallos = 0, n = 0;
+  for (const ruta of M.RUTAS) for (const [modo, grados] of Object.entries(mod.rutas[ruta].modos)) for (const grado of grados) for (const tipo of TIPOS) for (let s = 0; s < 60; s++) {
+    const jugadas = Object.fromEntries(banco.letras.map((l) => [l.letra, Math.floor(rr() * 12)])); n++;
+    const t = M.armar(banco, mod, { ruta, modo, grado, tipo, semilla: s, jugadas });
+    if (t.error || M.validar(banco, mod, t).length) fallos++;
+  }
+  must(fallos === 0, `§5.2: ${fallos} de ${n} tableros no se armaron con letras ya jugadas`); }
 must(repetidos === 0, `§5.2: el mismo tablero dos veces seguidas (${repetidos})`);
 must(conPar / dificiles > 0.9, `§5.2: Difícil trae un par parecido de forma en ${Math.round(100 * conPar / dificiles)} % de los tableros`);
 console.log(`  ${total} tableros armados; Difícil con par parecido: ${Math.round(100 * conPar / dificiles)} %`);
@@ -107,6 +133,13 @@ must(M.tipoError(banco, { ...t, parejas: [{ letra: 'V', dib: 'vaca' }] }, 'B', '
 for (let s = 0; s < 800; s++) { t = M.armar(banco, mod, { ruta: '6-8', modo: 'oir', grado: 'dificil', tipo: 'mayuscula', semilla: s }); const ds = t.parejas.map((p) => p.dib); must(!(ds.includes('hipopotamo') && ds.includes('iguana')), 'caso 7: hipopótamo e iguana juntos'); }
 must(!M.letrasPosibles(banco, mod, { ruta: '6-8', modo: 'oir', grado: 'intermedio' }).includes('H'), '§5.2 [Suposición]: la H no entra sola a «Escuchar el sonido» Intermedio');
 must(M.letrasPosibles(banco, mod, { ruta: '6-8', modo: 'oir', grado: 'dificil' }).includes('H'), '§5.2: la H sí en Difícil');
+// caso 20: «Escuchar el sonido» Difícil con yacaré: la C («cocodrilo») es nombre_distinto, no sonido ni forma
+t = M.armar(banco, mod, { ruta: '6-8', modo: 'oir', grado: 'dificil', tipo: 'mayuscula', elegidas: ['Y', 'C', 'A', 'M', 'S', 'T'], semilla: 20 });
+must(!t.error && t.parejas.some((p) => p.dib === 'yacare') && t.parejas.some((p) => p.letra === 'C'), 'caso 20: yacaré y la C en el tablero');
+must(M.tipoError(banco, t, 'C', 'yacare') === 'nombre_distinto', 'caso 20: C en yacaré es nombre_distinto');
+must(M.tipoError(banco, { tipo: 'minuscula', parejas: [{ letra: 'U', dib: 'urraca' }] }, 'P', 'urraca') === 'nombre_distinto', '5.5 c: P («pájaro») en urraca es nombre_distinto');
+must(M.tipoError(banco, { tipo: 'mayuscula', parejas: [{ letra: 'S', dib: 'sapo' }] }, 'R', 'sapo') === 'nombre_distinto', '5.5 c: R («rana») en sapo es nombre_distinto');
+must(M.tipoError(banco, { tipo: 'mayuscula', parejas: [{ letra: 'Y', dib: 'yacare' }] }, 'M', 'yacare') === 'otro', '5.5 c: M en yacaré es otro');
 // caso 17: «Mirar la letra» Difícil con CH y C: la C en chancho es «forma»
 must(M.tipoError(banco, { tipo: 'mayuscula', parejas: [{ letra: 'CH', dib: 'chancho' }, { letra: 'C', dib: 'caballo' }] }, 'C', 'chancho') === 'forma', 'caso 17: C en chancho es «forma»');
 for (let s = 0; s < 400; s++) for (const g of ['intermedio', 'dificil']) {
