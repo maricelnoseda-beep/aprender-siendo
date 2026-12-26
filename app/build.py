@@ -14,6 +14,8 @@
                                        (los ocho retos de «Los cuatro exploradores», para probar con doble clic)
   python3 app/build.py --memotest    → app/dist-memotest/Memotest_cinco_categorias.html
                                        (los cinco memotest de la FEC-017, prototipo, para probar con doble clic)
+  python3 app/build.py --abecedario  → app/dist-abecedario/El_encastre_del_abecedario.html
+                                       (el encastre letra–animal de la FEC-018, prototipo, para probar con doble clic)
   python3 app/build.py --chef        → app/dist-chef/Chef_en_Accion.html
                                        (los ocho rincones de «Chef en Acción», prototipo, para probar con doble clic)
 
@@ -139,6 +141,38 @@ if "--memotest" in sys.argv:
     out = root / "dist-memotest"; out.mkdir(exist_ok=True)
     (out / nombre).write_text(html)
     print("ok memotest", nombre, (out / nombre).stat().st_size, "bytes")
+    sys.exit()
+
+def animales_memotest(dibs):
+    """Las láminas de animales que ya están en el Memotest (APR-MEM-002), tomadas tal cual de su bloque «dibujos»: un solo dibujo
+    por animal en el portal (FEC-018 REQ-CLI-ABC-00a). Si falta alguno, el armado se detiene."""
+    mem = read("herramientas/memotest/memotest.html")
+    bloque = re.search(r"\n  const A = \{\n(.*?)\n  \};\n", mem, re.S).group(1)
+    entradas = dict(re.findall(r"^    (\w+): (`.*`),$", bloque, re.M))
+    faltan = [d for d in dibs if d not in entradas]
+    if faltan: sys.exit("faltan en el Memotest: " + ", ".join(faltan))
+    return "\n".join(f"    {d}: {entradas[d]}," for d in dibs)
+
+if "--abecedario" in sys.argv:
+    # «El encastre del abecedario» solo, en un archivo: identidad, tipografías, banco y ficha adentro (RT-ABC-001).
+    datauri = lambda rel: "data:%s;base64,%s" % (MIME[pathlib.Path(rel).suffix], base64.b64encode((root / rel).read_bytes()).decode())
+    js = lambda t: t.replace("<", "\\u003c")
+    banco = json.loads(read("herramientas/abecedario/banco.json"))
+    dibs = sorted({a["dib"] for l in banco["letras"] for a in l["animales"] if a["lamina"] == "memotest"})
+    partes = {k: read(f"herramientas/abecedario/parte-{k}.js") for k in ("motor", "dibujos", "interfaz")}
+    partes["dibujos"] = partes["dibujos"].replace("/*__ANIMALES_MEMOTEST__*/", animales_memotest(dibs), 1)
+    html = read("herramientas/abecedario/abecedario.html")
+    for k in ("motor", "dibujos", "interfaz"):
+        if "</script" in partes[k].lower(): sys.exit("una parte trae </script>")
+        html = html.replace(f"__{k.upper()}__", partes[k], 1)
+    html = html.replace("__BRAND_FONT__", read("nucleo/estilos/identidad.css"), 1)
+    html = TOKEN.sub(lambda m: datauri(m.group(1)), html)
+    html = (html.replace("__BANCO__", js(json.dumps(banco, ensure_ascii=False)), 1)
+                .replace("__MODULO__", js(json.dumps(json.loads(read("herramientas/abecedario/modulo.json")), ensure_ascii=False)), 1)
+                .replace("__INICIO__", "{}", 1))
+    out = root / "dist-abecedario"; out.mkdir(exist_ok=True)
+    (out / "El_encastre_del_abecedario.html").write_text(html)
+    print("ok abecedario", (out / "El_encastre_del_abecedario.html").stat().st_size, "bytes")
     sys.exit()
 
 if "--exploradores" in sys.argv:
