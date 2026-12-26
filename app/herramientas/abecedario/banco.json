@@ -1,0 +1,869 @@
+{
+ "_nota": "Banco de FEC-018 v0.3 §5.5 (contenido clínico de PSP-SR; prueba, no validado). Lo escribe scripts/abecedario_banco.py: no editar a mano. «lamina: memotest» = el mismo dibujo del Memotest aprobado en APR-MEM-002 (un solo dibujo por animal); «nueva» = lámina nueva de DEV-IA con la pauta PAU-MEM-001, a revisar.",
+ "fec": "FEC-018 v0.3",
+ "version": "0.1.1",
+ "fecha": "2026-12-26",
+ "letras": [
+  {
+   "letra": "A",
+   "id": "a",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "abeja",
+     "dib": "abeja",
+     "conoc": "A",
+     "fonema": "a",
+     "lamina": "nueva",
+     "nota": "Abeja sin flor"
+    },
+    {
+     "nombre": "águila",
+     "dib": "aguila",
+     "conoc": "B",
+     "fonema": "a",
+     "lamina": "memotest",
+     "nota": "Tilde inicial: solo desde 6–8",
+     "desde_ruta": "6-8"
+    }
+   ],
+   "sonido_tts": "aaa",
+   "sonido_provisorio": false,
+   "nombre_letra": "a"
+  },
+  {
+   "letra": "B",
+   "id": "b",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "ballena",
+     "dib": "ballena",
+     "conoc": "A",
+     "fonema": "b",
+     "lamina": "nueva"
+    }
+   ],
+   "sonido_tts": "ba",
+   "sonido_provisorio": true,
+   "nombre_letra": "be"
+  },
+  {
+   "letra": "C",
+   "id": "c",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "caballo",
+     "dib": "caballo",
+     "conoc": "A",
+     "fonema": "k",
+     "lamina": "memotest",
+     "nota": "C como en casa"
+    },
+    {
+     "nombre": "conejo",
+     "dib": "conejo",
+     "conoc": "A",
+     "fonema": "k",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "ca",
+   "sonido_provisorio": true,
+   "nombre_letra": "ce"
+  },
+  {
+   "letra": "CH",
+   "id": "ch",
+   "digrafo": true,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "chancho",
+     "dib": "chancho",
+     "conoc": "A",
+     "fonema": "ch",
+     "lamina": "memotest",
+     "nota": "Dígrafo: nunca la C sola"
+    }
+   ],
+   "sonido_tts": "cha",
+   "sonido_provisorio": true,
+   "nombre_letra": "che"
+  },
+  {
+   "letra": "D",
+   "id": "d",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "delfín",
+     "dib": "delfin",
+     "conoc": "A",
+     "fonema": "d",
+     "lamina": "nueva"
+    }
+   ],
+   "sonido_tts": "da",
+   "sonido_provisorio": true,
+   "nombre_letra": "de"
+  },
+  {
+   "letra": "E",
+   "id": "e",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "elefante",
+     "dib": "elefante",
+     "conoc": "A",
+     "fonema": "e",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "eee",
+   "sonido_provisorio": false,
+   "nombre_letra": "e"
+  },
+  {
+   "letra": "F",
+   "id": "f",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "foca",
+     "dib": "foca",
+     "conoc": "A",
+     "fonema": "f",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "fff",
+   "sonido_provisorio": false,
+   "nombre_letra": "efe"
+  },
+  {
+   "letra": "G",
+   "id": "g",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "gato",
+     "dib": "gato",
+     "conoc": "A",
+     "fonema": "g",
+     "lamina": "memotest",
+     "nota": "G como en gato"
+    },
+    {
+     "nombre": "gallina",
+     "dib": "gallina",
+     "conoc": "A",
+     "fonema": "g",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "ga",
+   "sonido_provisorio": true,
+   "nombre_letra": "ge"
+  },
+  {
+   "letra": "H",
+   "id": "h",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "hipopótamo",
+     "dib": "hipopotamo",
+     "conoc": "A",
+     "fonema": "i",
+     "lamina": "nueva",
+     "nota": "La H no suena"
+    }
+   ],
+   "sonido_tts": "",
+   "sonido_provisorio": false,
+   "nombre_letra": "hache"
+  },
+  {
+   "letra": "I",
+   "id": "i",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "iguana",
+     "dib": "iguana",
+     "conoc": "B",
+     "fonema": "i",
+     "lamina": "nueva",
+     "nota": "Confirmado D2",
+     "otros_nombres": [
+      "lagartija",
+      "lagarto"
+     ]
+    }
+   ],
+   "sonido_tts": "iii",
+   "sonido_provisorio": false,
+   "nombre_letra": "i"
+  },
+  {
+   "letra": "J",
+   "id": "j",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "jirafa",
+     "dib": "jirafa",
+     "conoc": "A",
+     "fonema": "j",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "jjj",
+   "sonido_provisorio": false,
+   "nombre_letra": "jota"
+  },
+  {
+   "letra": "K",
+   "id": "k",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "koala",
+     "dib": "koala",
+     "conoc": "A",
+     "fonema": "k",
+     "lamina": "nueva"
+    }
+   ],
+   "sonido_tts": "ko",
+   "sonido_provisorio": true,
+   "nombre_letra": "ka"
+  },
+  {
+   "letra": "L",
+   "id": "l",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "león",
+     "dib": "leon",
+     "conoc": "A",
+     "fonema": "l",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "loro",
+     "dib": "loro",
+     "conoc": "A",
+     "fonema": "l",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "lobo",
+     "dib": "lobo",
+     "conoc": "A",
+     "fonema": "l",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "lll",
+   "sonido_provisorio": false,
+   "nombre_letra": "ele"
+  },
+  {
+   "letra": "LL",
+   "id": "ll",
+   "digrafo": true,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "llama",
+     "dib": "llama",
+     "conoc": "A",
+     "fonema": "sh",
+     "lamina": "memotest",
+     "nota": "Dígrafo: nunca la L sola; suena como la Y"
+    }
+   ],
+   "sonido_tts": "shh",
+   "sonido_provisorio": false,
+   "nombre_letra": "doble ele"
+  },
+  {
+   "letra": "M",
+   "id": "m",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "mono",
+     "dib": "mono",
+     "conoc": "A",
+     "fonema": "m",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "mmm",
+   "sonido_provisorio": false,
+   "nombre_letra": "eme"
+  },
+  {
+   "letra": "N",
+   "id": "n",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "nutria",
+     "dib": "nutria",
+     "conoc": "C",
+     "fonema": "n",
+     "lamina": "nueva",
+     "nota": "Confirmado D2",
+     "otros_nombres": [
+      "castor"
+     ]
+    }
+   ],
+   "sonido_tts": "nnn",
+   "sonido_provisorio": false,
+   "nombre_letra": "ene"
+  },
+  {
+   "letra": "Ñ",
+   "id": "ñ",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "ñandú",
+     "dib": "nandu",
+     "conoc": "A",
+     "fonema": "ñ",
+     "lamina": "memotest",
+     "otros_nombres": [
+      "avestruz"
+     ]
+    }
+   ],
+   "sonido_tts": "ña",
+   "sonido_provisorio": true,
+   "nombre_letra": "eñe"
+  },
+  {
+   "letra": "O",
+   "id": "o",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "oso",
+     "dib": "oso",
+     "conoc": "A",
+     "fonema": "o",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "oveja",
+     "dib": "oveja",
+     "conoc": "A",
+     "fonema": "o",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "ooo",
+   "sonido_provisorio": false,
+   "nombre_letra": "o"
+  },
+  {
+   "letra": "P",
+   "id": "p",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "pato",
+     "dib": "pato",
+     "conoc": "A",
+     "fonema": "p",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "perro",
+     "dib": "perro",
+     "conoc": "A",
+     "fonema": "p",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "pingüino",
+     "dib": "pinguino",
+     "conoc": "A",
+     "fonema": "p",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "pa",
+   "sonido_provisorio": true,
+   "nombre_letra": "pe"
+  },
+  {
+   "letra": "Q",
+   "id": "q",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "quirquincho",
+     "dib": "quirquincho",
+     "conoc": "C",
+     "fonema": "k",
+     "lamina": "nueva",
+     "nota": "Confirmado D2; el sonido es /k/",
+     "otros_nombres": [
+      "mulita",
+      "peludo"
+     ]
+    }
+   ],
+   "sonido_tts": "ki",
+   "sonido_provisorio": true,
+   "nombre_letra": "cu"
+  },
+  {
+   "letra": "R",
+   "id": "r",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "ratón",
+     "dib": "raton",
+     "conoc": "A",
+     "fonema": "r",
+     "lamina": "nueva",
+     "nota": "Ratón sin queso"
+    },
+    {
+     "nombre": "rana",
+     "dib": "rana",
+     "conoc": "A",
+     "fonema": "r",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "rrr",
+   "sonido_provisorio": false,
+   "nombre_letra": "erre"
+  },
+  {
+   "letra": "S",
+   "id": "s",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "sapo",
+     "dib": "sapo",
+     "conoc": "A",
+     "fonema": "s",
+     "lamina": "nueva",
+     "otros_nombres": [
+      "rana"
+     ]
+    }
+   ],
+   "sonido_tts": "sss",
+   "sonido_provisorio": false,
+   "nombre_letra": "ese"
+  },
+  {
+   "letra": "T",
+   "id": "t",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "tortuga",
+     "dib": "tortuga",
+     "conoc": "A",
+     "fonema": "t",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "tigre",
+     "dib": "tigre",
+     "conoc": "A",
+     "fonema": "t",
+     "lamina": "memotest"
+    },
+    {
+     "nombre": "tucán",
+     "dib": "tucan",
+     "conoc": "B",
+     "fonema": "t",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "ta",
+   "sonido_provisorio": true,
+   "nombre_letra": "te"
+  },
+  {
+   "letra": "U",
+   "id": "u",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "urraca",
+     "dib": "urraca",
+     "conoc": "C",
+     "fonema": "u",
+     "lamina": "nueva",
+     "nota": "Confirmado D2; urraca común de la Argentina (RT-ABC-001-R, respuesta 3)",
+     "otros_nombres": [
+      "pájaro"
+     ]
+    }
+   ],
+   "sonido_tts": "uuu",
+   "sonido_provisorio": false,
+   "nombre_letra": "u"
+  },
+  {
+   "letra": "V",
+   "id": "v",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "vaca",
+     "dib": "vaca",
+     "conoc": "A",
+     "fonema": "b",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "ba",
+   "sonido_provisorio": true,
+   "nombre_letra": "ve"
+  },
+  {
+   "letra": "W",
+   "id": "w",
+   "digrafo": false,
+   "sin_pieza": true,
+   "animales": [],
+   "sonido_tts": "",
+   "sonido_provisorio": false,
+   "nombre_letra": "doble ve"
+  },
+  {
+   "letra": "X",
+   "id": "x",
+   "digrafo": false,
+   "sin_pieza": true,
+   "animales": [],
+   "sonido_tts": "",
+   "sonido_provisorio": false,
+   "nombre_letra": "equis"
+  },
+  {
+   "letra": "Y",
+   "id": "y",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "yacaré",
+     "dib": "yacare",
+     "conoc": "B",
+     "fonema": "sh",
+     "lamina": "nueva",
+     "nota": "Boca cerrada",
+     "otros_nombres": [
+      "cocodrilo"
+     ]
+    },
+    {
+     "nombre": "yaguareté",
+     "dib": "yaguarete",
+     "conoc": "B",
+     "fonema": "sh",
+     "lamina": "memotest"
+    }
+   ],
+   "sonido_tts": "shh",
+   "sonido_provisorio": false,
+   "nombre_letra": "ye"
+  },
+  {
+   "letra": "Z",
+   "id": "z",
+   "digrafo": false,
+   "sin_pieza": false,
+   "animales": [
+    {
+     "nombre": "zorro",
+     "dib": "zorro",
+     "conoc": "A",
+     "fonema": "s",
+     "lamina": "nueva"
+    }
+   ],
+   "sonido_tts": "sss",
+   "sonido_provisorio": false,
+   "nombre_letra": "zeta"
+  }
+ ],
+ "regla_sonido": "En «Escuchar el sonido» nunca van juntos dos animales con el mismo fonema inicial (campo «fonema», rioplatense: seseo y yeísmo; la H toma el de la vocal que sigue). Cubre B–V, C–K–Q, S–Z, Y–LL, H–vocal (REQ-CLI-ABC-07).",
+ "parecidos_forma": {
+  "_nota": "Solo juntas en Difícil (REQ-CLI-ABC-16). FEC-018 v0.3 §5.2 (cursiva confirmada por PSP-SR con u–v, RT-ABC-001-R O7). C–CH y L–LL: §5.5, solo en «Mirar la letra» Difícil.",
+  "mayuscula": [
+   [
+    "E",
+    "F"
+   ],
+   [
+    "O",
+    "Q"
+   ],
+   [
+    "M",
+    "N"
+   ],
+   [
+    "P",
+    "R"
+   ]
+  ],
+  "minuscula": [
+   [
+    "b",
+    "d"
+   ],
+   [
+    "p",
+    "q"
+   ],
+   [
+    "m",
+    "n"
+   ],
+   [
+    "n",
+    "u"
+   ],
+   [
+    "a",
+    "o"
+   ]
+  ],
+  "cursiva": [
+   [
+    "b",
+    "d"
+   ],
+   [
+    "p",
+    "q"
+   ],
+   [
+    "m",
+    "n"
+   ],
+   [
+    "n",
+    "u"
+   ],
+   [
+    "u",
+    "v"
+   ],
+   [
+    "a",
+    "o"
+   ],
+   [
+    "e",
+    "l"
+   ]
+  ],
+  "cursiva_mayuscula": [
+   [
+    "M",
+    "N"
+   ],
+   [
+    "U",
+    "V"
+   ],
+   [
+    "P",
+    "R"
+   ],
+   [
+    "O",
+    "Q"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "T",
+    "F"
+   ]
+  ],
+  "_cursiva_mayuscula": "PROPUESTA DEV-IA mirando Playwrite AR (P4: la supervisora pidió cursiva también en mayúscula, 2026-12-26). La define PSP-SR.",
+  "digrafos": [
+   [
+    "C",
+    "CH"
+   ],
+   [
+    "L",
+    "LL"
+   ]
+  ]
+ },
+ "parecidos_lamina": {
+  "_nota": "Láminas que se parecen en grises o en forma, o que se pueden confundir por el nombre: nunca en el mismo tablero (pauta §0; FEC-018 v0.3 §5.5 regla e; RT-ABC-001-R O4).",
+  "pares": [
+   [
+    "tigre",
+    "yaguarete"
+   ],
+   [
+    "sapo",
+    "rana"
+   ],
+   [
+    "lobo",
+    "zorro"
+   ],
+   [
+    "iguana",
+    "yacare"
+   ]
+  ]
+ },
+ "excluidas": {
+  "_nota": "FEC-018 §5.4 y caso 13: palabras fuera del banco.",
+  "palabras": [
+   "burro",
+   "rata",
+   "cerdo",
+   "bicho",
+   "kiwi",
+   "cebra",
+   "ciervo",
+   "unicornio",
+   "dinosaurio",
+   "araña",
+   "víbora",
+   "tiburón",
+   "murciélago"
+  ]
+ },
+ "textos": {
+  "_fuente": "FEC-018 v0.3 §2, §4, §5.5, §5.8, §5.10, §5.11 (PSP-SR). Banco cerrado (M18-2). Los textos que completó DEV-IA los aceptó PSP-SR (RT-ABC-001-R §4).",
+  "nombre_trabajo": "Letras que encajan",
+  "para_que_sirve": "Es un juego de encastre. Cada letra tiene su pareja: un animal que empieza con esa letra. Se junta la letra con su animal y las piezas encajan. Sirve para conocer las letras y escuchar con qué sonido empieza cada palabra.",
+  "texto_profesional": "Encastre letra–palabra clave con imagen. Dos modos: correspondencia visual entre la letra y la inicial escrita del nombre (Explorar) y asociación entre la letra y el sonido inicial del nombre (Reconocer). Tres tipos de letra (mayúscula y minúscula de imprenta, cursiva) como apoyo de acceso. Practica conocimiento de letras y conciencia del fonema inicial. No evalúa ni ubica a la persona en un nivel de lectura. Nivel C (práctica complementaria; la enseñanza explícita de la correspondencia grafema-fonema es la que tiene nivel A).",
+  "leyenda_profesional": "Estos datos describen el desempeño en esta actividad. No son una evaluación del conocimiento de letras ni un nivel de lectura.",
+  "ajustes_lectura": "Elegí cómo te resulta más cómodo leer",
+  "tipos_letra": {
+   "mayuscula": "MAYÚSCULA",
+   "minuscula": "minúscula",
+   "cursiva": "cursiva minúscula",
+   "cursiva_mayuscula": "Cursiva mayúscula"
+  },
+  "modos": {
+   "ver": "Mirar la letra",
+   "oir": "Escuchar el sonido"
+  },
+  "ejemplo": "Esta es la letra P. ¿Qué animal empieza con P? Pato. Las junto y encajan.",
+  "consigna": {
+   "ver": "Juntá cada letra con su animal.",
+   "oir": "¿Con qué letra empieza? Juntá la letra con su animal."
+  },
+  "franja": "¿Cómo se llama?",
+  "encajo": {
+   "ver": "Miraste la primera letra.",
+   "oir": "Escuchaste cómo empieza: ¡{L} de {animal}!"
+  },
+  "no_encaja": "Esa no encaja. Probá con otra.",
+  "h": "{Animal} empieza con H. La H no suena.",
+  "pista1": {
+   "ver": "Mirá la primera letra del nombre.",
+   "oir": "Decí el nombre despacito. ¿Cómo empieza?",
+   "oir_otros_nombres": "Tocá el parlante para escuchar cómo se llama."
+  },
+  "pista2": "Mirá la forma: esta letra y este animal encajan igual.",
+  "demostracion": "{L} de {animal}: {sonido}, {sonido}, {animal}.",
+  "demostracion_turno": "Ahora encajalas vos.",
+  "pareja_cierre": "{L} de {animal}",
+  "cierre": "¡Encajaste todas! Cada letra encontró su animal.",
+  "digrafo": {
+   "CH": "CH: dos letras juntas que suenan /ch/.",
+   "LL": "LL: dos letras juntas."
+  },
+  "album": "Mi álbum del abecedario",
+  "album_sin_pareja": "Letras que casi no se usan al principio de las palabras",
+  "idea_titulo": "Idea fuera de la pantalla",
+  "ideas": [
+   "Elijan una letra. Busquen en la casa cosas que empiecen con esa letra.",
+   "Uno dice un animal. El otro dice con qué sonido empieza.",
+   "Imiten un animal del juego. El otro adivina cuál es y con qué letra empieza."
+  ],
+  "juntos": "Jugamos juntos",
+  "cierre_suave": {
+   "_fuente": "Textos aprobados del Memotest (RT-MEM-001-R T12, T08, M11), aceptados por PSP-SR (RT-ABC-001-R §4).",
+   "texto": "Por hoy jugamos un montón. ¡Hasta la próxima!",
+   "terminar": "Terminar"
+  },
+  "botones": {
+   "_fuente": "Rótulos de botones ya usados en el Memotest aprobado (APR-MEM-002).",
+   "jugar": "Jugar",
+   "seguir": "Seguir",
+   "otra_vez": "Jugar otra vez",
+   "volver": "Volver",
+   "pista": "Pedir una pista",
+   "como_se_juega": "Ver cómo se juega",
+   "saltar": "Saltar"
+  },
+  "contar": {
+   "_fuente": "Textos aprobados del Memotest que aplican a «Contar» (M07-1); aceptados por PSP-SR (RT-ABC-001-R §4).",
+   "titulo": "Contar",
+   "que_ayudo": "¿Qué te ayudó?",
+   "ayudas": {
+    "nombre": "Decir el nombre en voz baja",
+    "pista": "Pedir una pista"
+   },
+   "como_resulto": "¿Cómo te resultó?",
+   "resultados": {
+    "facil": "Fácil",
+    "mas_o_menos": "Más o menos",
+    "dificil": "Difícil"
+   }
+  },
+  "rotulo_nivel": "Basada en práctica clínica, con evidencia limitada"
+ }
+}

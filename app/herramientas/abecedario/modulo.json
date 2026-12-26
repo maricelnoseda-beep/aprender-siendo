@@ -1,0 +1,53 @@
+{
+ "id": "abecedario",
+ "nombre": "Letras que encajan",
+ "nombre_estado": "decidido por la supervisora (FEC-018 P8, 2026-12-26)",
+ "tipo": "herramienta",
+ "version": "0.1.1-prueba",
+ "fecha": "2026-12-26",
+ "fec": "FEC-018 v0.3",
+ "revision_tecnica": "RT-ABC-001 v1.1 (responde a RT-ABC-001-R v1.0)",
+ "estado": "borrador: sin registro de aprobación · solo entorno de prueba con datos sintéticos",
+ "activo": true,
+ "_nota": "Ficha técnica. Estaciones, habilidades, grados, apoyos, textos y números salen de la FEC-018 v0.3 (contenido clínico de PSP-SR, nivel C). DEV-IA solo traduce a parámetros de código lo que la ficha dice. Decisiones de la supervisora (2026-12-26): P4 cursiva en mayúscula o en minúscula; P5 el parlante dice el sonido; P6 en «Escuchar el sonido» el nombre aparece al encajar; P8 nombre «Letras que encajan».",
+ "ficha": {
+  "proposito": "Practicar el conocimiento de las letras y el sonido inicial de las palabras con un encastre letra–animal.",
+  "edad": "3 a 12 años (rutas 3–5, 6–8 y 9–12). Ruta 13–18 excluida (D1, 2026-12-26)",
+  "nivel_evidencia": "C",
+  "rotulo_evidencia": "Basada en práctica clínica, con evidencia limitada",
+  "no_es": "No es una prueba de conocimiento de letras; no tiene baremos; no ubica a nadie en una Estación; no enseña a leer por sí sola.",
+  "fuentes": [
+   "Piasta y Wagner (2010). Reading Research Quarterly, 45(1), 8–38. DOI 10.1598/RRQ.45.1.2 (A)",
+   "Galuschka et al. (2014). PLoS ONE, 9(2), e89900. DOI 10.1371/journal.pone.0089900 (A)",
+   "Shmidman y Ehri (2010). Scientific Studies of Reading, 14(2), 159–182 (B; DOI pendiente: no se cita en pantallas)",
+   "Ehri (2014). Scientific Studies of Reading, 18(1), 5–21 (marco teórico)",
+   "RAE y ASALE (2010). Ortografía de la lengua española (referencia normativa)",
+   "Wood, Bruner y Ross (1976); Belland et al. (2017); Mueller y Dweck (1998); Deci, Koestner y Ryan (1999)"
+  ],
+  "autor": "PSP-SR (FEC-018) · pedido de la Lic. M. G. Noseda, Mat. 101",
+  "revisor_clinico": "Lic. M. G. Noseda (pendiente)",
+  "audio_provisorio": "El sonido de cada letra lo dice la voz sintética del dispositivo, identificada como tal (R8). En las oclusivas no puede decir el fonema solo y dice la sílaba más corta. La versión final usa grabaciones revisadas por PSP-SR (§5.9). Condición para producción (REQ-CLI-ABC-19): la voz sintética solo se admite en el entorno de prueba."
+ },
+ "modos": {
+  "ver": {"estacion": "E1 Explorar", "habilidad": "letra-forma"},
+  "oir": {"estacion": "E2 Reconocer", "habilidad": "letra-sonido"}
+ },
+ "rutas": {
+  "3-5": {"modos": {"ver": ["facil", "intermedio"], "oir": ["facil"]}, "tipo_letra": "mayuscula", "pieza_px": 96, "sesion_min": [10, 15], "adulto_presente": true, "solo_conoc": ["A"]},
+  "6-8": {"modos": {"ver": ["facil", "intermedio", "dificil"], "oir": ["facil", "intermedio", "dificil"]}, "tipo_letra": "mayuscula", "pieza_px": 72, "sesion_min": [20, 20]},
+  "9-12": {"modos": {"ver": ["facil", "intermedio", "dificil"], "oir": ["facil", "intermedio", "dificil"]}, "tipo_letra": "minuscula", "pieza_px": 72, "sesion_min": [25, 30], "menos_infantil": true}
+ },
+ "rutas_excluidas": ["13-18"],
+ "grados": {
+  "facil": {"parejas": 3, "conoc": ["A"], "parecidos_forma": false, "digrafos": false, "oir_excluye": ["H", "C", "G", "K", "Q", "Y"], "oir_conoc": ["A"], "inicial_resaltada_ver": true},
+  "intermedio": {"parejas": 5, "conoc": ["A", "B", "C"], "parecidos_forma": false, "digrafos": true, "oir_excluye": ["H"], "oir_conoc": ["A"], "_h": "Confirmado por PSP-SR (RT-ABC-001-R, respuesta 1): en «Escuchar el sonido» Intermedio la H no entra al armar el tablero; sí si el profesional la elige.", "_oir_conoc": "FEC-018 v0.3 §5.5 regla a: en «Escuchar el sonido» los animales B y C entran solo desde Difícil."},
+  "dificil": {"parejas": 6, "conoc": ["A", "B", "C"], "parecidos_forma": true, "digrafos": true, "oir_excluye": [], "oir_conoc": ["A", "B", "C"], "letra_que_sobra": ["9-12"]}
+ },
+ "apoyos_escala": {"0": "Sin apoyo de aprendizaje", "1": "Pista general", "2": "Ayuda específica: forma de encastre propia para esa pareja", "3": "Demostración y se devuelve el turno"},
+ "apoyos_por_intento": {"_nota": "§5.3: primer intento que no encaja → mensaje; segundo con la misma letra → 1; tercero → 2; cuarto → 3.", "1": 0, "2": 1, "3": 2, "4": 3},
+ "m10": {"_nota": "§5.13 [Suposición de PSP-SR: a calibrar con datos sintéticos].", "ventana": 5, "minimo": 3, "subir": 4, "bajar_seguidos_nivel3": 3, "max_pasos_sesion": 1, "logrado_max_fallos_cada_3": 1, "piso_seguidos_demostracion": 3},
+ "movimiento_ms": 280,
+ "nombre_px_min": 16,
+ "registro": {"_nota": "FEC-018 §8. Por tablero, calculado en código. Solo datos sintéticos fuera de producción. Nunca voz, texto, imagen, cámara ni ubicación. En «Jugamos juntos» no se guarda desempeño.",
+  "campos": ["modo", "estacion", "habilidad", "grado", "letras", "animales", "tipo_letra", "forma_juntar", "no_encajo", "apoyos", "apoyo_max", "parlantes", "resuelto_con_audio_letra", "pantallas", "terminado", "ms", "contar"]}
+}

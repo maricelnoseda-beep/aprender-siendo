@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- «Letras que encajan» (FEC-018 P8; antes «El encastre del abecedario»): encastre de una letra con un animal cuyo nombre empieza con esa letra, según la
+     FEC-018 v0.2 de PSP-SR (2026-12-26) y las decisiones D1 a D4 de la supervisora. Construido por DEV-IA como herramienta del portal
+     (ADR-009). Corre aislado y también como archivo suelto para probar con doble clic (python3 app/build.py --abecedario).
+     CONTENIDO DE PRUEBA NO VALIDADO: banco, textos y parámetros salen de la FEC-018 (propuesta de PSP-SR, nivel C) y los aprueba la
+     supervisora. Ningún modelo de lenguaje interviene: armado de tableros, errores, apoyos y ajuste de grado son reglas en código (T11).
+     Tipografías: Nunito (portal) y Playwrite AR (cursiva escolar argentina), las dos con licencia SIL OFL 1.1 (REQ-CLI-ABC-00c). -->
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letras que encajan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>__BRAND_FONT__
+/* Playwrite AR 400 (TypeTogether, Google Fonts · @fontsource/playwrite-ar 6.0.0 · SIL OFL 1.1; licencia en nucleo/fuentes/OFL-PlaywriteAR.txt) */
+@font-face{font-family:"Playwrite AR";font-style:normal;font-weight:400;font-display:block;src:url(@@asset:nucleo/fuentes/PlaywriteAR-400.woff2@@) format("woff2")}
+:root{color-scheme:light;--pz:72px;--fs:18px;--cols:3;--fondo:#fff;--pieza-letra:#fff1d7;--borde:3px}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}
+html,body{margin:0}
+body{background:var(--as-papel,#fcfaf7);color:var(--as-tinta,#102f54);font-family:var(--as-fuente,"Nunito",system-ui,sans-serif);
+  font-size:18px;line-height:1.45;padding:10px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--as-foco,#b95325);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{color:var(--as-tinta,#102f54);line-height:1.2;margin:0}
+h1{font-size:1.5rem;font-weight:800}h2{font-size:1.12rem;font-weight:800}h3{font-size:1rem;font-weight:800;margin:14px 0 6px}
+p{margin:.4em 0}
+.small{font-size:.95rem;color:var(--as-secundario,#526776)}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.marca{width:40px;height:40px;border-radius:12px;background:var(--as-marca) center/contain no-repeat;flex:none}
+.hd .nm{font-weight:800;font-size:1.15rem;margin-right:auto}
+.rotulo{display:inline-block;font-size:.85rem;font-weight:700;color:var(--as-aviso,#805024);background:var(--as-arena,#fff1d7);border-radius:999px;padding:4px 12px}
+.panel{background:var(--as-superficie,#fff);border:1px solid var(--as-borde,#dae3e1);border-radius:var(--as-radio,22px);box-shadow:var(--as-sombra,0 2px 10px rgb(16 47 84 / 6%));padding:16px}
+.btn{min-height:48px;border-radius:999px;border:2px solid var(--as-tinta,#102f54);background:var(--as-tinta,#102f54);color:var(--as-superficie,#fff);
+  font-weight:800;font-size:1.05rem;padding:8px 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--as-superficie,#fff);color:var(--as-tinta,#102f54)}
+.btn.suave{background:var(--as-menta,#e0f2eb);color:var(--as-tinta,#102f54);border-color:var(--as-borde-verde,#75b8a8)}
+.btn.chico{min-height:44px;font-size:.95rem;padding:6px 16px}
+.btn.ofrecida{box-shadow:0 0 0 4px var(--as-sol,#ffb82e)}
+.btn[disabled]{opacity:.55;cursor:default}
+.parlante{min-width:44px;min-height:44px;width:44px;height:44px;border-radius:999px;border:2px solid var(--as-tinta,#102f54);background:var(--as-superficie,#fff);display:inline-grid;place-items:center;flex:none;padding:0}
+.parlante svg{width:24px;height:24px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.grupo{margin:14px 0}.grupo>h2{margin-bottom:8px}
+.elige{display:flex;flex-wrap:wrap;gap:8px}
+.elige button{min-height:48px;min-width:64px;border:2px solid var(--as-borde-verde,#75b8a8);border-radius:var(--as-radio-control,14px);background:#fff;font-weight:800;padding:6px 14px}
+.elige button[aria-pressed="true"]{background:var(--as-menta,#e0f2eb);border-color:var(--as-verde,#196b6a);box-shadow:inset 0 0 0 2px var(--as-verde,#196b6a)}
+.casillas label{display:flex;align-items:center;gap:8px;min-height:44px}
+.casillas input{width:22px;height:22px;flex:none}
+select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--as-borde-verde,#75b8a8);background:#fff;padding:4px 8px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.modos{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.modo{border:2px solid var(--as-borde-verde,#75b8a8);border-radius:var(--as-radio,22px);background:#fff;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+.modo:hover{background:var(--as-suave,#f4f6f4)}
+.modo .t{font-weight:800;font-size:1.15rem}.modo .d{font-size:.92rem;color:var(--as-texto,#354e60)}
+.letras-prof{display:flex;flex-wrap:wrap;gap:4px}.letras-prof label{min-width:58px;min-height:44px;display:flex;align-items:center;gap:4px;font-weight:800}
+.leyenda{font-size:.92rem;padding:8px 12px;border-left:4px solid var(--as-borde-verde,#75b8a8);background:var(--as-suave,#f4f6f4);margin:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+table.reg{border-collapse:collapse;width:100%;font-size:.88rem}table.reg th,table.reg td{border-bottom:1px solid var(--as-borde,#dae3e1);padding:5px;text-align:left;vertical-align:top}
+.tabla-scroll{overflow-x:auto}
+.consigna{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.consigna p{flex:1 1 auto;margin:0;font-weight:800;font-size:clamp(.95rem,3.8vw,1.25rem);line-height:1.1}
+.arriba{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:-2px 0 8px;flex-wrap:wrap}
+/* ---------- Tipo de letra (REQ-CLI-ABC-03): la letra y los nombres del tablero van en el mismo tipo ---------- */
+.cursiva .glifo,.cursiva .nombre,.cursiva .ini,.muestra-cursiva{font-family:"Playwrite AR",cursive;font-weight:400!important}
+.glifo{font-weight:800;line-height:1;color:#102F54;font-size:calc(var(--pz)*.58)}
+/* Cursiva (REQ-CLI-ABC-20, caso 19): Playwrite AR sube 1,11 em y baja 0,61 em desde la línea de base. A .40 de la pieza (con la tilde de la Ñ mayúscula), la letra más alta
+   y la que más baja entran enteras con unos 7 px de margen; la línea de base es la misma para todas y queda centrada la caja de tinta. */
+.cursiva .glifo{font-size:calc(var(--pz)*.4);transform:translateY(-.16em)}
+.glifo.doble{font-size:calc(var(--pz)*.48)}.cursiva .glifo.doble{font-size:calc(var(--pz)*.4)}
+.cursiva-may .glifo,.cursiva-may .glifo.doble{font-size:calc(var(--pz)*.38);transform:translateY(-.06em)}
+.nombre{color:#102F54!important;font-weight:800;font-size:var(--fs);line-height:1.15;white-space:nowrap;word-break:keep-all;hyphens:none;text-align:center;display:block;min-height:1.3em}
+/* Nombres en cursiva: la tinta sube 1,11 em y baja 0,61 em; con 1,85 de interlínea y la línea subida 0,22 em entra entera en su renglón */
+.cursiva .nombre{line-height:1.85}.cursiva .pieza.animal .nombre{position:relative;top:-.22em}
+/* En «Escuchar el sonido» la franja y el nombre que la reemplaza ocupan el mismo alto: al encajar nada se mueve (§5.6) */
+.oir .pieza.animal .nombre{min-height:max(calc(var(--fs)*1.3),var(--fila-nombre,0px));display:flex;align-items:center;justify-content:center}
+/* Inicial resaltada: subrayado grueso y tinta más pesada, no solo color (§5.2, REQ-CLI-ABC-08) */
+.ini{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:900}
+.franja{display:grid;place-items:center;width:100%;min-height:max(calc(var(--fs)*1.3),var(--fila-nombre,0px));background:var(--as-suave,#f4f6f4);border:2px dashed var(--as-borde-verde,#75b8a8);border-radius:8px;font-weight:800;font-size:.72rem;line-height:1.05;padding:1px 3px;color:var(--as-texto,#354e60);text-align:center}
+/* ---------- Tablero (§4 y §5.6). Las piezas no se mueven solas ni se reacomodan (como REQ-CLI-MEM-27). ---------- */
+.animales{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;margin-bottom:12px}
+.celda{display:flex;flex-direction:column;align-items:center;min-width:0;flex:none}
+.zona{height:var(--pz);width:100%;display:grid;place-items:center;position:relative;z-index:2}
+.celda>.parlante{margin-top:2px}
+.pieza{position:relative;border:var(--borde) solid var(--as-tinta,#102f54);border-radius:14px;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+.pieza svg.pestana,.pieza svg.hueco{position:absolute;left:50%;width:calc(var(--pz)*.5);height:calc(var(--pz)*.5*30/54);overflow:visible;pointer-events:none}
+.pieza svg path.borde{fill:none;stroke:#102F54;stroke-width:var(--borde);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pieza.letra{width:var(--pz);height:var(--pz);background:var(--pieza-letra);display:grid;place-items:center;flex:none}
+.pieza.letra svg.pestana{top:calc(100% - var(--borde)/2 - var(--pz)*.5*30/54*.1);transform:translateX(-50%)}
+.pieza.letra svg.pestana path.relleno{fill:var(--pieza-letra)}
+.pieza.animal{width:100%;min-width:var(--pz);min-height:var(--pz);background:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(var(--pz)*.17) 3px 3px}
+.pieza.animal svg.hueco{top:calc(var(--borde)/-2 - var(--pz)*.5*30/54*.1);transform:translateX(-50%)}
+.pieza.animal svg.hueco path.relleno{fill:var(--fondo)}
+.pieza.animal .lam{width:calc(var(--pz)*.8);height:calc(var(--pz)*.8);display:block}.pieza.animal .lam svg{width:100%;height:100%}
+.lugar{display:flex;flex-direction:column;align-items:center;gap:calc(var(--pz)*.27 + 2px)}
+.lugar .parlante.oculto{visibility:hidden}
+.bandeja{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;padding-top:6px;border-top:2px dashed var(--as-borde,#dae3e1)}
+.pieza.letra[aria-pressed="true"]{box-shadow:0 0 0 5px var(--as-sol,#ffb82e)}
+.pieza.letra.levantada{opacity:.3}
+.pieza.letra.fantasma{position:fixed;z-index:20;pointer-events:none;margin:0;box-shadow:0 8px 20px rgb(16 47 84 / 25%)}
+.pieza.letra.puesta{cursor:default}
+/* Encontrada: borde doble y tilde, no solo color */
+.pieza.hallada{border-color:var(--as-verde,#196b6a)}
+.pieza.animal.hallada{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--as-verde,#196b6a)}
+.pieza.animal.hallada::after{content:"✓";position:absolute;top:4px;right:4px;font-weight:900;font-size:1rem;color:var(--as-verde,#196b6a);background:#fff;border-radius:999px;width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--as-verde,#196b6a)}
+.pieza.hallada svg path.borde{stroke:var(--as-verde,#196b6a)}
+.pieza.apoyo2{box-shadow:0 0 0 4px var(--as-lila,#bd89c4)}
+.pieza.demo{box-shadow:0 0 0 6px var(--as-coral,#f58060)}
+.mueve{transition:transform .28s ease}.vuelve{transition:left .45s ease,top .45s ease}
+/* Barra fija abajo: mensaje con su parlante y botones, siempre a la vista (lección B4/B5 del Memotest) */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:4px;background:var(--as-superficie,#fff);
+  border-top:1px solid var(--as-borde,#dae3e1);box-shadow:0 -2px 10px rgb(16 47 84 / 8%);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+.barra .msj-caja{display:flex;gap:8px;align-items:center;width:100%;max-width:760px;margin:0 auto;min-height:44px}
+.barra .msj{flex:1;height:2.5em;line-height:1.25;font-size:1rem;font-weight:700;overflow:hidden;display:flex;align-items:center}
+.barra .msj-caja .parlante.oculto{visibility:hidden}
+.barra-botones{display:flex;gap:8px;justify-content:center}
+.barra .btn{flex:1 1 0;max-width:240px;min-width:0;white-space:normal;line-height:1.1;padding:4px 8px;font-size:clamp(.85rem,3.6vw,1rem)}
+body:has(.barra) #app{padding-bottom:calc(var(--alto-barra,112px) + 4px)}
+/* En el tablero, la marca del encabezado se oculta en pantallas bajas para que entren todas las piezas sin desplazar (§5.6) */
+@media (max-height:820px){body.en-juego #hd{display:none}}
+body.en-juego{padding-bottom:0;padding-top:2px}
+@media (max-width:480px){body.en-juego .panel.nino{padding:4px 4px}body.en-juego{padding-left:6px;padding-right:6px}.animales{gap:8px 6px;margin-bottom:6px}.bandeja{padding-top:4px}.consigna{margin-bottom:4px}}
+/* Ejemplo, cierre y álbum */
+.par-fijo{display:inline-flex;flex-direction:column;align-items:center;width:calc(var(--pz)*1.6)}
+.parejas .nombre{font-size:16px}
+.parejas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.pj{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pj .fila{display:flex;align-items:center;gap:6px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:10px 0}
+.fig{border:2px solid var(--as-borde,#dae3e1);border-radius:12px;background:#fff;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.fig .glifo{font-size:30px}.fig svg{width:52px;height:52px}
+.fig.on{border:3px solid var(--as-sol,#ffb82e);background:var(--as-arena,#fff1d7)}
+.fig.vacia .glifo{color:#526776}
+.sin-pareja{border:2px dashed var(--as-borde-verde,#75b8a8);border-radius:14px;padding:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sin-pareja .glifo{font-size:32px}
+.idea{margin:14px auto;max-width:760px;background:var(--as-suave,#f4f6f4);border-radius:var(--as-radio,22px);padding:12px 14px}
+.idea p{font-weight:700}
+.fila-texto{display:flex;align-items:center;gap:8px}.fila-texto p{flex:1}
+.dialogo{position:fixed;inset:0;background:rgb(16 47 84 / 45%);display:grid;place-items:center;padding:12px;z-index:30;overflow:auto}
+.dialogo .panel{max-width:720px;width:100%}
+/* Accesibilidad elegida por la persona adulta */
+body.contraste{--borde:4px}body.contraste .small{color:#102f54}
+body.sin-mov *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="wrap">
+  <header class="hd" id="hd"></header>
+  <main id="app" aria-live="off"></main>
+  <p class="sr" id="anuncio" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="datos-banco">__BANCO__</script>
+<script type="application/json" id="datos-modulo">__MODULO__</script>
+<script type="application/json" id="datos-inicio">__INICIO__</script>
+<script id="motor">
+__MOTOR__
+</script>
+<script id="dibujos">
+__DIBUJOS__
+</script>
+<script id="interfaz">
+__INTERFAZ__
+</script>
+</body></html>
