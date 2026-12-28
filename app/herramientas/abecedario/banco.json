@@ -1,8 +1,8 @@
 {
- "_nota": "Banco de FEC-018 v0.3 §5.5 (contenido clínico de PSP-SR; prueba, no validado). Lo escribe scripts/abecedario_banco.py: no editar a mano. «lamina: memotest» = el mismo dibujo del Memotest aprobado en APR-MEM-002 (un solo dibujo por animal); «nueva» = lámina nueva de DEV-IA con la pauta PAU-MEM-001, a revisar.",
- "fec": "FEC-018 v0.3",
- "version": "0.1.1",
- "fecha": "2026-12-26",
+ "_nota": "Banco de FEC-018 v0.4 §5.5 (contenido clínico de PSP-SR; prueba, no validado). Lo escribe scripts/abecedario_banco.py: no editar a mano. «lamina: memotest» = el mismo dibujo del Memotest aprobado en APR-MEM-002 (un solo dibujo por animal); «nueva» = lámina nueva de DEV-IA con la pauta PAU-MEM-001, a revisar.",
+ "fec": "FEC-018 v0.4",
+ "version": "0.1.2",
+ "fecha": "2026-12-28",
  "letras": [
   {
    "letra": "A",
@@ -634,7 +634,7 @@
  ],
  "regla_sonido": "En «Escuchar el sonido» nunca van juntos dos animales con el mismo fonema inicial (campo «fonema», rioplatense: seseo y yeísmo; la H toma el de la vocal que sigue). Cubre B–V, C–K–Q, S–Z, Y–LL, H–vocal (REQ-CLI-ABC-07).",
  "parecidos_forma": {
-  "_nota": "Solo juntas en Difícil (REQ-CLI-ABC-16). FEC-018 v0.3 §5.2 (cursiva confirmada por PSP-SR con u–v, RT-ABC-001-R O7). C–CH y L–LL: §5.5, solo en «Mirar la letra» Difícil.",
+  "_nota": "Solo juntas en Difícil (REQ-CLI-ABC-16). FEC-018 v0.4 §5.2 (cursiva minúscula con u–v, RT-ABC-001-R O7, y g–y, RT-ABC-001-R v1.1 O10). C–CH y L–LL: §5.5, solo en «Mirar la letra» Difícil.",
   "mayuscula": [
    [
     "E",
@@ -703,6 +703,10 @@
    [
     "e",
     "l"
+   ],
+   [
+    "g",
+    "y"
    ]
   ],
   "cursiva_mayuscula": [
@@ -729,9 +733,13 @@
    [
     "T",
     "F"
+   ],
+   [
+    "G",
+    "J"
    ]
   ],
-  "_cursiva_mayuscula": "PROPUESTA DEV-IA mirando Playwrite AR (P4: la supervisora pidió cursiva también en mayúscula, 2026-12-26). La define PSP-SR.",
+  "_cursiva_mayuscula": "FEC-018 v0.4 §5.2 (D6; lista de DEV-IA confirmada por PSP-SR en RT-ABC-001-R v1.1, con G–J de O10).",
   "digrafos": [
    [
     "C",
@@ -783,7 +791,7 @@
   ]
  },
  "textos": {
-  "_fuente": "FEC-018 v0.3 §2, §4, §5.5, §5.8, §5.10, §5.11 (PSP-SR). Banco cerrado (M18-2). Los textos que completó DEV-IA los aceptó PSP-SR (RT-ABC-001-R §4).",
+  "_fuente": "FEC-018 v0.4 §2, §4, §5.5, §5.8, §5.10, §5.11 (PSP-SR). Banco cerrado (M18-2). Los textos que completó DEV-IA los aceptó PSP-SR (RT-ABC-001-R §4).",
   "nombre_trabajo": "Letras que encajan",
   "para_que_sirve": "Es un juego de encastre. Cada letra tiene su pareja: un animal que empieza con esa letra. Se junta la letra con su animal y las piezas encajan. Sirve para conocer las letras y escuchar con qué sonido empieza cada palabra.",
   "texto_profesional": "Encastre letra–palabra clave con imagen. Dos modos: correspondencia visual entre la letra y la inicial escrita del nombre (Explorar) y asociación entre la letra y el sonido inicial del nombre (Reconocer). Tres tipos de letra (mayúscula y minúscula de imprenta, cursiva) como apoyo de acceso. Practica conocimiento de letras y conciencia del fonema inicial. No evalúa ni ubica a la persona en un nivel de lectura. Nivel C (práctica complementaria; la enseñanza explícita de la correspondencia grafema-fonema es la que tiene nivel A).",

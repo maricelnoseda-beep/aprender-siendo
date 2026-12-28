@@ -1,4 +1,4 @@
-// «Letras que encajan» (FEC-018 v0.3, RT-ABC-001 v1.1): prueba del motor, del banco, de las láminas y de los textos, sin
+// «Letras que encajan» (FEC-018 v0.4, RT-ABC-001 v1.2): prueba del motor, del banco, de las láminas y de los textos, sin
 // navegador. Corre sobre el archivo armado (python3 app/build.py --abecedario). Cada bloque cita el requisito o el caso de la FEC.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const raiz = path.join(__dirname, '..', 'app');
@@ -35,6 +35,9 @@ must(!nombres.includes('hornero') && !nombres.includes('cocodrilo'), 'O6 / 5.5 d
 const OTROS = { iguana: ['lagartija', 'lagarto'], yacare: ['cocodrilo'], quirquincho: ['mulita', 'peludo'], nutria: ['castor'], urraca: ['pájaro'], sapo: ['rana'], nandu: ['avestruz'] };
 for (const [d, o] of Object.entries(OTROS)) must(JSON.stringify(M.animalDe(banco, d).otros_nombres) === JSON.stringify(o), `5.5: otros nombres de ${d}`);
 must(banco.parecidos_forma.cursiva.some(([a, b]) => a === 'u' && b === 'v'), 'O7: u–v parecidas en cursiva');
+must(M.parecidas(banco, 'G', 'Y', 'cursiva') === 'forma' && M.parecidas(banco, 'G', 'J', 'cursiva_mayuscula') === 'forma', 'O10: g–y en cursiva minúscula y G–J en Cursiva mayúscula');
+for (const [x, y] of [['M', 'N'], ['U', 'V'], ['P', 'R'], ['O', 'Q'], ['I', 'J'], ['T', 'F'], ['G', 'J']]) must(M.parecidas(banco, x, y, 'cursiva_mayuscula') === 'forma', `D6: ${x}–${y} parecidas en Cursiva mayúscula`);
+must(M.registro({ t: { modo: 'oir', grado: 'facil', ruta: '6-8', tipo: 'mayuscula', parejas: [{ letra: 'S', dib: 'sapo' }, { letra: 'M', dib: 'mono' }, { letra: 'T', dib: 'tortuga' }] }, terminado: true, apoyo_max: 0, no_encajo: { nombre_distinto: 3, forma: 0, sonido: 0, otro: 0 }, forma_juntar: { arrastre: 0, toque: 6 }, apoyos: [], parlantes: 0, audio_letra: false, pantallas: [{}] }, mod, 1).logrado === true, '5.5 c: nombre_distinto no cuenta para el «logrado»');
 must(banco.parecidos_lamina.pares.some(([a, b]) => a === 'iguana' && b === 'yacare'), 'O4: iguana–yacaré no van juntas');
 must(banco.textos.pista1.oir_otros_nombres === 'Tocá el parlante para escuchar cómo se llama.', '5.5 regla b: pista de nivel 1 para B y C');
 // P4: cursiva también en mayúscula; la pieza y el comienzo del nombre se ven iguales

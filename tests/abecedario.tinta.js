@@ -10,6 +10,13 @@ module.exports = `window.__tinta = function (el) {
   const x0 = rr.left + (rr.width - m.width) / 2;
   return { top: base - m.actualBoundingBoxAscent, bottom: base + m.actualBoundingBoxDescent, left: Math.min(rr.left, x0 - m.actualBoundingBoxLeft), right: Math.max(rr.right, x0 + m.actualBoundingBoxRight) };
 };
+// Solo la tinta, sin sumar la caja de avance (para el subrayado de la inicial, REQ-CLI-ABC-22)
+window.__tintaPura = function (el) {
+  const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+  const c = document.createElement('canvas').getContext('2d'); c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+  const m = c.measureText(el.textContent), x0 = r.left + (r.width - m.width) / 2;
+  return { left: x0 - m.actualBoundingBoxLeft, right: x0 + m.actualBoundingBoxRight };
+};
 window.__margen = function (el, pieza) {
   const k = window.__tinta(el), p = pieza.getBoundingClientRect(), b = parseFloat(getComputedStyle(pieza).borderTopWidth) || 0;
   return Math.min(k.top - (p.top + b), (p.bottom - b) - k.bottom, k.left - (p.left + b), (p.right - b) - k.right);

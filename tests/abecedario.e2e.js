@@ -1,4 +1,4 @@
-// «Letras que encajan» (FEC-018 v0.3, RT-ABC-001 v1.1): prueba de punta a punta sobre el archivo suelto
+// «Letras que encajan» (FEC-018 v0.4, RT-ABC-001 v1.2): prueba de punta a punta sobre el archivo suelto
 // (python3 app/build.py --abecedario). Recorre las tres rutas, los modos y grados de cada una y los tres tipos de letra en un celular
 // de 360 × 640, juega cada tablero con toques y arrastres reales y verifica los casos de la sección 10 que pasan por la pantalla.
 const path = require('path');
@@ -45,7 +45,15 @@ async function jugarTablero(page, { arrastre = false, etiqueta = '' } = {}) {
     // REQ-20: cada letra entra entera, con margen, en su pieza; los nombres a la vista no tocan el borde
     const mg = await page.evaluate(() => ({ letras: [...document.querySelectorAll('.pieza.letra .glifo')].map((g) => window.__margen(g, g.closest('.pieza'))),
       nombres: [...document.querySelectorAll('.pieza.animal .nombre')].map((n) => window.__margen(n, n.closest('.pieza'))),
-      franjas: [...document.querySelectorAll('.franja')].map((f) => renglones(f)) }));
+      franjas: [...document.querySelectorAll('.franja')].map((f) => renglones(f)),
+      // REQ-22: el subrayado de la inicial queda debajo de toda su tinta y no se corre como un guion
+      subrayado: [...document.querySelectorAll('.ini')].filter((e) => e.getClientRects().length).map((e) => {
+        const k = window.__tintaPura(e), r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
+        const l = r.left + parseFloat(a.left), w = parseFloat(a.width), t = r.top + parseFloat(a.top);
+        return { txt: e.textContent, ok: l <= k.left + 1 && l + w >= k.right - 1 && w <= k.right - k.left + 2 };
+      }) }));
+    const malSub = mg.subrayado.filter((x) => !x.ok).map((x) => x.txt);
+    must(!malSub.length, `REQ-22 ${etiqueta}: subrayado corrido en ${malSub}`);
     must(Math.min(...mg.letras) >= 4, `REQ-20 ${etiqueta}: una letra queda a ${Math.min(...mg.letras).toFixed(1)} px del borde`);
     if (mg.nombres.length) must(Math.min(...mg.nombres) >= 2, `REQ-20 ${etiqueta}: un nombre se sale de su pieza (${Math.min(...mg.nombres).toFixed(1)} px)`);
     if (mg.franjas.length) must(Math.max(...mg.franjas) <= 2, `REQ-21 ${etiqueta}: «¿Cómo se llama?» en ${Math.max(...mg.franjas)} renglones`);
@@ -248,6 +256,14 @@ async function jugarTablero(page, { arrastre = false, etiqueta = '' } = {}) {
   const c20 = await page.evaluate(() => ({ nd: S.J.no_encajo.nombre_distinto, son: S.J.no_encajo.sonido, msj: S.J.msj }));
   must(c20.nd === 2 && c20.son === 0, 'caso 20: los intentos se registran como nombre_distinto');
   must(c20.msj === 'Tocá el parlante para escuchar cómo se llama.', 'caso 20: pista de nivel 1 «' + c20.msj + '»');
+  // FEC-018 v0.4, 5.5 b: la misma pista después de un nombre_distinto aunque el animal sea A (sapo, R de «rana»)
+  await page.evaluate(() => { terminar(false); S.elegidas = ['S', 'R', 'M', 'T', 'O']; S.gradoDe.oir = 'intermedio'; inicio(); });
+  await empezar(page, 'oir');
+  if ((await pantalla(page)).some((p) => p.dib === 'sapo') && await page.$('.bandeja .pieza.letra[data-letra="R"]')) {
+    await tocar(page, 'R', 'sapo'); await tocar(page, 'R', 'sapo');
+    const c20b = await page.evaluate(() => ({ nd: S.J.no_encajo.nombre_distinto, msj: S.J.msj }));
+    must(c20b.nd === 2 && c20b.msj === 'Tocá el parlante para escuchar cómo se llama.', '5.5 b (v0.4): pista de escuchar tras nombre_distinto con sapo (A): «' + c20b.msj + '»');
+  } else must(false, '5.5 b (v0.4): sapo y la R no quedaron en la misma pantalla');
   await page.evaluate(() => { terminar(false); inicio(); S.elegidas = null; });
   await page.setViewportSize({ width: 360, height: 640 });
 

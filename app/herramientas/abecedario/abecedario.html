@@ -72,7 +72,11 @@ table.reg{border-collapse:collapse;width:100%;font-size:.88rem}table.reg th,tabl
 /* En «Escuchar el sonido» la franja y el nombre que la reemplaza ocupan el mismo alto: al encajar nada se mueve (§5.6) */
 .oir .pieza.animal .nombre{min-height:max(calc(var(--fs)*1.3),var(--fila-nombre,0px));display:flex;align-items:center;justify-content:center}
 /* Inicial resaltada: subrayado grueso y tinta más pesada, no solo color (§5.2, REQ-CLI-ABC-08) */
-.ini{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:900}
+/* Subrayado de la inicial (REQ-CLI-ABC-22, O9): no es text-decoration, porque en cursiva la tinta de la letra se sale de su caja y el
+   subrayado quedaba corrido como un guion. Se dibuja debajo de la tinta real de la inicial (o de las dos letras de CH y LL);
+   subrayarIniciales() mide la letra y pone --ini-l, --ini-w y --ini-t. */
+.ini{font-weight:900;position:relative}
+.ini::after{content:"";position:absolute;left:var(--ini-l,0);width:var(--ini-w,100%);top:var(--ini-t,100%);height:3px;border-radius:2px;background:currentColor;pointer-events:none}
 .franja{display:grid;place-items:center;width:100%;min-height:max(calc(var(--fs)*1.3),var(--fila-nombre,0px));background:var(--as-suave,#f4f6f4);border:2px dashed var(--as-borde-verde,#75b8a8);border-radius:8px;font-weight:800;font-size:.72rem;line-height:1.05;padding:1px 3px;color:var(--as-texto,#354e60);text-align:center}
 /* ---------- Tablero (§4 y §5.6). Las piezas no se mueven solas ni se reacomodan (como REQ-CLI-MEM-27). ---------- */
 .animales{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;margin-bottom:12px}

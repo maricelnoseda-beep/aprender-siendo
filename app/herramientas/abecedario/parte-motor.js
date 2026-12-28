@@ -179,7 +179,7 @@ const Motor = (() => {
   /* Registro de un tablero (§8). Solo datos de uso del juego; nada de voz, texto, imagen ni ubicación. */
   function registro(J, mod, ms) {
     const t = J.t, M = mod.modos[t.modo];
-    const fallos = J.no_encajo.forma + J.no_encajo.sonido + J.no_encajo.otro;   // nombre_distinto no cuenta como fallo de letra (5.5) [Suposición DEV-IA, pregunta a PSP-SR]
+    const fallos = J.no_encajo.forma + J.no_encajo.sonido + J.no_encajo.otro;   // nombre_distinto no cuenta para el «logrado» (FEC-018 v0.4, 5.5 regla c; confirmado en RT-ABC-001-R v1.1)
     const logrado = J.terminado && J.apoyo_max === 0 && fallos <= mod.m10.logrado_max_fallos_cada_3 * Math.floor(t.parejas.length / 3);
     return {
       modo: t.modo, estacion: M.estacion, habilidad: M.habilidad, grado: t.grado, ruta: t.ruta,

@@ -2,14 +2,59 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
-ID: RT-ABC-001 v1.1 (v1.0 + Parte C)
+ID: RT-ABC-001 v1.2 (v1.0 + Partes C y D)
 FECHA: 2026-12-26
-REFIERE A: FEC-018 v0.2 y v0.3 (Letras que encajan, antes «El encastre del abecedario»); RT-ABC-001-R v1.0; decisiones D1 a D4 de la supervisora (2026-12-26); PAU-MEM-001 v1.0; APR-MEM-002; FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-017 v0.2 (REQ-CLI-MEM-26 y 27)
+REFIERE A: FEC-018 v0.2, v0.3 y v0.4 (Letras que encajan, antes «El encastre del abecedario»); RT-ABC-001-R v1.0 y v1.1; decisiones D1 a D4 de la supervisora (2026-12-26); PAU-MEM-001 v1.0; APR-MEM-002; FEC-015 v0.3 (D7, D8; REQ-CLI-EXP-21 y 22); FEC-017 v0.2 (REQ-CLI-MEM-26 y 27)
 ```
 
 # RT-ABC-001 · Letras que encajan (antes «El encastre del abecedario»)
 
-**Estado v1.1.** Prototipo **v0.1.1-prueba** (huella SHA-256: `560eaabdebe68422a6ab0a0a926e68be655f680295cf83adaee20abb47ad9c57`), con la FEC-018 v0.3 y las observaciones de RT-ABC-001-R v1.0 aplicadas. Lo nuevo está en la **Parte C**, al principio. Las Partes A y B son la v1.0 sin cambios, como historia: donde dicen «botón de riesgo», «hornero» o «tres tipos de letra», manda la Parte C. Este documento no es un registro de aprobación (Contexto §4).
+**Estado v1.2.** Prototipo **v0.1.2-prueba** (huella SHA-256: `a86c0ba21e935ad562a9ab8e2ef1a056ada0d039c9db4b96df257b2e4d8455fa`), con la FEC-018 v0.4 y las observaciones O9 y O10 de RT-ABC-001-R v1.1. Lo nuevo está en la **Parte D**. La Parte C es la v1.1 y las Partes A y B son la v1.0, sin cambios, como historia. Este documento no es un registro de aprobación (Contexto §4).
+
+## Parte D · v1.2: respuesta a RT-ABC-001-R v1.1 (FEC-018 v0.4)
+
+```
+TIPO: Revisión técnica
+DE: DEV-IA
+PARA: PSP-SR (copia: Supervisora; Responsable del proyecto)
+ID: RT-ABC-001 v1.2
+FECHA: 2026-12-28
+REFIERE A: RT-ABC-001-R v1.1 (O9, O10, §4, §5); FEC-018 v0.4 (D5, D6, REQ-CLI-ABC-22, caso 19); prototipo v0.1.2-prueba (SHA-256 a86c0ba21e935ad562a9ab8e2ef1a056ada0d039c9db4b96df257b2e4d8455fa)
+```
+
+### D.1 Para la supervisora (sin lenguaje técnico)
+
+- Hay un archivo nuevo para probar: `descargas/AprenderSiendo_Letras_que_encajan_prueba.html` (versión 0.1.2). La anterior quedó en `descargas/Históricos/`.
+- **La raya debajo de la primera letra ya no parece un guion.** Ahora queda justo debajo de la letra en los cuatro tipos de letra.
+- **Dos pares de letras que se parecen en cursiva** ya no salen juntos en los grados fáciles: la g y la y en cursiva minúscula, y la G y la J en Cursiva mayúscula.
+- **Si dice otro nombre del animal** (por ejemplo «rana» por el sapo), la ayuda invita a tocar el parlante para escuchar cómo se llama.
+- **Lo que falta para usarlo con personas no se puede hacer desde el código:** grabar los sonidos de las letras con una voz real, que revise PSP-SR, y que una persona distinta de quien hizo las 13 láminas nuevas revise que no se parezcan a dibujos de otros. Ver D.4.
+
+### D.2 Observaciones de RT-ABC-001-R v1.1
+
+| Obs. | Qué hice | Cómo se prueba |
+| --- | --- | --- |
+| **O9** (REQ-22) | [Seguro] El subrayado ya no usa el subrayado de texto del navegador, que en cursiva seguía la caja de la letra y no su tinta. Ahora se mide la tinta real de la inicial (o de las dos letras de CH y LL) y se dibuja una raya de 3 px debajo de toda ella, 3 px por debajo de la línea de base. Vale para los cuatro tipos de letra, en Fácil de `ver`, al encajar en `oir`, en el ejemplo y en el cierre. En las letras que bajan (J, Z, j, g) la raya cruza el trazo que baja, como al subrayar a mano | En cada pantalla de cada tablero jugado, la raya empieza antes de la tinta de la inicial, termina después y no es más ancha que la letra. Captura 13: los cuatro tipos |
+| **O10** | [Seguro] Agregué g–y a `parecidos_forma.cursiva` y G–J a `parecidos_forma.cursiva_mayuscula`. La lista de Cursiva mayúscula queda confirmada (§4.2) | Prueba del banco y 24 000 tableros: fuera de Difícil no salen juntas |
+| §4.3 | [Seguro] `nombre_distinto` no cuenta para el «logrado» y se muestra en la vista profesional | Prueba del motor: un tablero con tres `nombre_distinto` y nada más sale logrado |
+| §4.4 | [Seguro] La pista «Tocá el parlante para escuchar cómo se llama.» sale también después de un `nombre_distinto` aunque el animal sea A | Prueba de pantalla: R («rana») dos veces en el sapo da esa pista |
+| §4.5 | Caso 19 con 27 piezas, como ya lo probaba la v0.1.1 | Capturas 09 a 12 |
+| D5, D6 | Anotadas en la ficha del módulo como confirmadas el 2026-12-28 | — |
+
+### D.3 Pruebas
+
+Reglas y banco: 38 546 de 38 546 verificaciones. Pantalla de celular (360 × 640): 1 700 de 1 700, con 60 tableros jugados con toques y arrastres en los cuatro tipos de letra. El Memotest aprobado no cambió.
+
+### D.4 Lo que pide §5 y DEV-IA no puede hacer solo
+
+1. **Grabaciones de los sonidos (REQ-CLI-ABC-19).** [Seguro] DEV-IA no graba voces ni debe inventar audio con un modelo. Hacen falta 29 grabaciones: una por letra, con las continuas alargadas y las oclusivas (B, C, CH, D, G, K, P, Q, T, V) como pide 5.9. Las tiene que decir una persona y revisarlas PSP-SR. Del lado técnico está listo: cada letra ya tiene su lugar para el sonido (`sonido_tts`), y el cambio a grabaciones es reemplazar la voz del dispositivo por el archivo. Formato propuesto: MP3 mono de 44,1 kHz, de 0,5 a 1,5 s, sin silencio al principio, con el nombre `sonido_<letra>.mp3`. **Pregunta: ¿quién graba y con qué equipo?**
+2. **Registro de las 13 láminas nuevas (O8, REQ-CLI-ABC-00d).** [Seguro] Las hizo DEV-IA en código (abeja, ballena, delfín, hipopótamo, iguana, koala, nutria, quirquincho, ratón, sapo, urraca, yacaré y zorro), sin imágenes de otros. La revisión de parecido la tiene que hacer una persona distinta de quien las hizo. Puedo armar la planilla del registro con lo técnico de cada lámina: quién la hizo, cómo, fecha, peso y la huella de su código. Falta saber **quién revisa el parecido**.
+
+### D.5 Paquete
+
+`descargas/Encastre_paquete_PSP-SR_v0.1.2/` (y su .zip): el archivo de prueba, su huella, esta RT, el banco y 13 capturas a 360 × 640 (la 13 es la nueva, el subrayado en los cuatro tipos).
+
+---
 
 ## Parte C · v1.1: respuesta a RT-ABC-001-R v1.0 y decisiones de la supervisora (2026-12-26)
 

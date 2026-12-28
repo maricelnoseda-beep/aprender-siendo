@@ -305,7 +305,7 @@ function intentar(l, dib, forma, fantasma = null) {
   J.fallos[l] = (J.fallos[l] || 0) + 1;
   J.sel = null; $$(".bandeja .pieza.letra").forEach((x) => x.setAttribute("aria-pressed", "false"));
   const nivel = M.nivelPorIntentos(MODULO, J.fallos[l]);
-  if (nivel > (J.nivel[l] || 0)) apoyo(l, nivel, dib); else mensaje(T.no_encaja);
+  if (nivel > (J.nivel[l] || 0)) apoyo(l, nivel, dib, tipo); else mensaje(T.no_encaja);
   return false;
 }
 function encajar(l, dib, fantasma) {
@@ -335,12 +335,14 @@ function encajar(l, dib, fantasma) {
   if (pantallaCompleta()) barra();
 }
 /* Apoyos 0–3 (§5.3). Nivel 1: pista general. Nivel 2: forma de encastre propia solo para esa pareja. Nivel 3: demostración. */
-function apoyo(l, nivel, dibIntento = null) {
+function apoyo(l, nivel, dibIntento = null, tipoIntento = null) {
   const J = S.J, t = J.t, par = t.parejas.find((p) => p.letra === l);
   J.nivel[l] = nivel; J.apoyos.push({ letra: l, nivel }); J.apoyo_max = Math.max(J.apoyo_max, nivel);
   if (!par) { mensaje(T.no_encaja); return; }            // la letra que sobra no tiene pareja: solo el mensaje neutro
-  // En «Escuchar el sonido», si el animal donde la puso es de conocimiento B o C, la pista invita a escuchar su nombre (5.5 regla b)
-  if (nivel === 1) mensaje(t.modo === "oir" && dibIntento && animal(dibIntento).conoc !== "A" ? T.pista1.oir_otros_nombres : T.pista1[t.modo]);
+  // En «Escuchar el sonido», si el animal donde la puso es de conocimiento B o C, o si la letra es la de otro nombre del animal
+  // (nombre_distinto, aunque el animal sea A), la pista invita a escuchar cómo se llama (FEC-018 v0.4, 5.5 regla b)
+  const escucharNombre = t.modo === "oir" && dibIntento && (animal(dibIntento).conoc !== "A" || tipoIntento === "nombre_distinto");
+  if (nivel === 1) mensaje(escucharNombre ? T.pista1.oir_otros_nombres : T.pista1[t.modo]);
   if (nivel >= 2 && !J.forma[l]) {
     const usadas = Object.values(J.forma); J.forma[l] = D.PROPIAS.find((f) => !usadas.includes(f)) || D.PROPIAS[Object.keys(J.forma).length % D.PROPIAS.length];
     const pl = $(`.pieza.letra[data-letra="${l}"]`), pa = $(`.pieza.animal[data-dest="${par.dib}"]`);
@@ -475,4 +477,22 @@ function vistaProfesional() {
 }
 
 encabezado();
+/* Subrayado de la inicial debajo de toda su tinta (REQ-CLI-ABC-22): se mide cada inicial nueva que aparece en pantalla. */
+const lienzoIni = document.createElement("canvas").getContext("2d");
+function subrayarIniciales(raiz = document) {
+  raiz.querySelectorAll(".ini:not([data-sub])").forEach((el) => {
+    if (!el.isConnected || !el.getClientRects().length) return;
+    const cs = getComputedStyle(el);
+    lienzoIni.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = lienzoIni.measureText(el.textContent), r = el.getBoundingClientRect();
+    const mk = document.createElement("span"); mk.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; el.appendChild(mk);
+    const base = mk.getBoundingClientRect().top - r.top; mk.remove();
+    const x0 = (r.width - m.width) / 2;   // el texto ocupa su ancho de avance dentro de la caja de la letra
+    el.style.setProperty("--ini-l", (x0 - m.actualBoundingBoxLeft).toFixed(1) + "px");
+    el.style.setProperty("--ini-w", (m.actualBoundingBoxLeft + m.actualBoundingBoxRight).toFixed(1) + "px");
+    el.style.setProperty("--ini-t", (base + 3).toFixed(1) + "px");
+    el.dataset.sub = "1";
+  });
+}
+new MutationObserver(() => subrayarIniciales()).observe(document.body, { childList: true, subtree: true });
 (async () => { try { await Promise.all([document.fonts.load('400 20px "Playwrite AR"', "abcñ"), document.fonts.load("800 20px Nunito")]); } catch (e) { } inicio(); })();
