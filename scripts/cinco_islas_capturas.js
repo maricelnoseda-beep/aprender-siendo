@@ -1,0 +1,40 @@
+// «Cinco islas»: capturas de 360 × 640 para el paquete de PSP-SR (control clínico 2). Datos sintéticos.
+// Uso: node scripts/cinco_islas_capturas.js CARPETA
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+const archivo = 'file://' + path.resolve(__dirname, '..', 'app', 'dist-cinco-islas', 'Cinco_islas.html') + '#prueba-automatica';
+const dir = process.argv[2] || 'capturas';
+fs.mkdirSync(dir, { recursive: true });
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  await p.goto(archivo);
+  await p.evaluate(() => localStorage.clear()); await p.reload();
+  const foto = (n) => p.screenshot({ path: path.join(dir, n + '.png') });
+  const jugar = async (k, e, g) => { await p.evaluate(([k, e, g]) => __ISL.jugar(k, e, g), [k, e, g]); if (await p.$('#bPrev')) await p.click('#bPrev'); await p.waitForTimeout(250); };
+  await foto('01_primera_vez_persona_adulta');
+  await p.click('[data-ruta="6-8"]'); await foto('02_elegi_tu_companero');
+  await p.click('[data-av="zorro"]'); await foto('03_mapa_y_jardin');
+  await jugar('num', 1, 0); await foto('04_contar_tocando');
+  const malos = await p.evaluate(() => __ISL.item().tr.opts.map((o, i) => o.ok ? -1 : i).filter((i) => i >= 0));
+  await p.evaluate((i) => __ISL.elegir(i), malos[0]); await p.waitForTimeout(500); await foto('05_primer_error_pista_en_la_franja');
+  await p.evaluate((i) => __ISL.elegir(i), malos[1]); await p.waitForTimeout(500); await foto('06_segundo_error_respuesta_marcada');
+  await jugar('ate', 1, 2); await foto('07_buscar_iguales_4x4');
+  await jugar('mem', 0, 1); await foto('08_memotest_3_parejas');
+  await jugar('eje', 2, 2); await foto('09_ordenar_por_tamano_5');
+  await jugar('len', 1, 1); await foto('10_letra_inicial_minuscula');
+  await jugar('len', 0, 0);
+  const bueno = await p.evaluate(() => __ISL.item().tr.opts.findIndex((o) => o.ok));
+  await p.evaluate((i) => __ISL.elegir(i), bueno); await p.waitForTimeout(300); await foto('11_acierto_devolucion_de_proceso');
+  await p.evaluate(() => { for (let i = 0; i < 6; i++) __ISL.terminarItem(true, false); }); await foto('12_cierre_terminaste');
+  await p.click('#bSeguir'); await foto('13_como_te_resulto');
+  await p.click('#bSalt'); await foto('14_idea_fuera_de_la_pantalla');
+  await p.evaluate(() => { const S = __ISL.estado(); S.tiempo.ms = 30 * 60000; __ISL.guardar(); __ISL.home(); });
+  await p.click('#bNext'); await foto('15_cierre_suave_por_tiempo');
+  await p.evaluate(() => __ISL.pantallaAdultos()); await foto('16_zona_para_personas_adultas');
+  await b.close();
+  console.log('capturas en', dir);
+})();

@@ -16,6 +16,8 @@
                                        (los cinco memotest de la FEC-017, prototipo, para probar con doble clic)
   python3 app/build.py --abecedario  → app/dist-abecedario/Letras_que_encajan.html
                                        (el encastre letra–animal de la FEC-018, prototipo, para probar con doble clic)
+  python3 app/build.py --cinco-islas → app/dist-cinco-islas/Cinco_islas.html
+                                       (las cinco islas de la FEC-019, prueba, para probar con doble clic)
   python3 app/build.py --chef        → app/dist-chef/Chef_en_Accion.html
                                        (los ocho rincones de «Chef en Acción», prototipo, para probar con doble clic)
 
@@ -173,6 +175,33 @@ if "--abecedario" in sys.argv:
     out = root / "dist-abecedario"; out.mkdir(exist_ok=True)
     (out / "Letras_que_encajan.html").write_text(html)
     print("ok abecedario", (out / "Letras_que_encajan.html").stat().st_size, "bytes")
+    sys.exit()
+
+if "--cinco-islas" in sys.argv:
+    # «Cinco islas» (FEC-019) sola, en un archivo: identidad, ficha y láminas adentro (RT-ISL-001).
+    # Un solo dibujo por elemento en el portal (REQ-CLI-ISL-00a): las láminas NO se copian; se toman al armar el archivo del bloque
+    # «dibujos» del Memotest (APR-MEM-002, estilo con volumen) y de la parte «dibujos» de «Letras que encajan».
+    js = lambda t: t.replace("<", "\\u003c")
+    mem = read("herramientas/memotest/memotest.html")
+    d0 = re.search(r'<script id="dibujos">\n(.*?)\n</script>', mem, re.S).group(1)
+    if d0.count('"__ESTILO_LAMINAS__"') != 1 or d0.count("const Dibujo = ") != 1: sys.exit("cambió el bloque de dibujos del Memotest")
+    d0 = d0.replace('"__ESTILO_LAMINAS__"', '"volumen"', 1).replace("const Dibujo = ", "const Dibujo0 = ", 1)
+    banco_abc = json.loads(read("herramientas/abecedario/banco.json"))
+    dibs = sorted({a["dib"] for l in banco_abc["letras"] for a in l["animales"] if a["lamina"] == "memotest"})
+    d1 = read("herramientas/abecedario/parte-dibujos.js").replace("/*__ANIMALES_MEMOTEST__*/", animales_memotest(dibs), 1)
+    # Prefijo propio de los degradés para que no choquen con los del Memotest en la misma página.
+    if d1.count('const u = "v" + (++nVol)') != 1 or d1.count("const Dibujo = ") != 1: sys.exit("cambió la parte de dibujos de Letras que encajan")
+    d1 = d1.replace('const u = "v" + (++nVol)', 'const u = "w" + (++nVol)', 1).replace("const Dibujo = ", "const Dibujo1 = ", 1)
+    html = read("herramientas/cinco-islas/cinco-islas.html")
+    for k, v in (("__DIBUJOS_MEMOTEST__", d0), ("__DIBUJOS_LETRAS__", d1)):
+        if "</script" in v.lower(): sys.exit("un bloque de dibujos trae </script>")
+        html = html.replace(k, v, 1)
+    html = html.replace("__BRAND_FONT__", read("nucleo/estilos/identidad.css"), 1)
+    html = TOKEN.sub(lambda m: "data:%s;base64,%s" % (MIME[pathlib.Path(m.group(1)).suffix], base64.b64encode((root / m.group(1)).read_bytes()).decode()), html)
+    html = html.replace("__MODULO__", js(json.dumps(json.loads(read("herramientas/cinco-islas/modulo.json")), ensure_ascii=False)), 1)
+    out = root / "dist-cinco-islas"; out.mkdir(exist_ok=True)
+    (out / "Cinco_islas.html").write_text(html)
+    print("ok cinco-islas", (out / "Cinco_islas.html").stat().st_size, "bytes", sha(html.encode())[:16])
     sys.exit()
 
 if "--exploradores" in sys.argv:
