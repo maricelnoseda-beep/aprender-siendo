@@ -115,8 +115,9 @@ const medir = (page) => page.evaluate(() => {
 
   // ---- 2. Bancos: pares parecidos, sonido, categorías (REQ-CLI-ISL-12, 13, 14; casos 7, 8, 9, 10) ----
   {
+    // En la vista más exigente (MAYÚSCULA y botones extra grandes, 360 × 640): además de los bancos, cada juego generado tiene que entrar.
     const { ctx, page } = await nueva(browser);
-    await preparar(page);
+    await preparar(page, { prefs: { letra: 'may', big: true } });
     const r = await page.evaluate(() => {
       const P = __ISL.PARECIDOS, LEX = __ISL.LEX, fallas = [];
       const porPalabra = Object.fromEntries(LEX.map((x) => [x.w, x])), porDib = Object.fromEntries(LEX.map((x) => [x.e, x]));
@@ -130,6 +131,7 @@ const medir = (page) => page.evaluate(() => {
         const b = document.getElementById('bPrev'); if (b) b.click();
         n++;
         const stage = document.getElementById('stage');
+        if (stage.dataset.entra !== 'si') fallas.push(`${k} E${e + 1} ${g}: no entra en 360 × 640 («${stage.querySelector('.prompt').textContent}»)`);
         const dibs = [...stage.querySelectorAll('[data-dib]')].map((x) => x.dataset.dib);
         const nombres = new Set(dibs.map(dibNombre).concat([...stage.querySelectorAll('.wd')].map((x) => x.textContent)));
         for (const p of P) if (p.every((w) => nombres.has(w))) fallas.push(`${k} E${e + 1} ${g}: juntos ${p.join('–')}`);

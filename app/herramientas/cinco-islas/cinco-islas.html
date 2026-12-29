@@ -637,6 +637,9 @@ function reservarFranja(tr,act){const f=$('#fb');if(!f)return;const m=document.c
 function ajustar(){const st=$('#stage');if(!st)return;let k=1;
   const entra=()=>st.scrollHeight<=st.clientHeight+1&&st.scrollWidth<=st.clientWidth+1;
   st.style.setProperty('--k',k);st.style.setProperty('--kt',1);
+  /* Opciones de solo texto (contrarios, completar oraciones): si una palabra no entra a lo ancho, van una debajo de la otra, sin achicar la letra. */
+  const op=$('#opts'),anchas=()=>$$('.opt',op).some(b=>b.scrollWidth>b.clientWidth+1);
+  if(op&&$$('.opt',op).length&&$$('.opt',op).every(b=>b.querySelector('.tx'))&&anchas())op.style.setProperty('--cols',1);
   while(!entra()&&k>.5){k=Math.round((k-.05)*100)/100;st.style.setProperty('--k',k);st.style.setProperty('--kt',Math.max(.75,.5+k/2))}
   st.dataset.k=k;st.dataset.entra=entra()?'si':'no'}
 window.addEventListener('resize',()=>{if(document.body.classList.contains('en-juego'))ajustar()});
