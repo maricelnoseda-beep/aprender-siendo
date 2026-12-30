@@ -113,6 +113,7 @@ body.hc .opt{border-width:5px}
 .op{font-size:2.3rem;font-weight:700}
 .cntgrid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:420px}
 .cnt{font-size:2.3rem;line-height:1;border:3px solid transparent;border-radius:var(--as-radio-control,14px);background:none;padding:2px;min-width:max(44px,calc(60px*var(--k)));min-height:max(44px,calc(60px*var(--k)));display:inline-grid;place-items:center}
+.cnt.lit{outline:4px solid var(--sun);outline-offset:1px}
 .cnt.counted{background:color-mix(in srgb,var(--c) 22%,var(--surface));border-color:var(--c)}
 .ten{display:inline-grid;grid-template-rows:repeat(10,7px);gap:1px;width:16px;margin:0 3px}
 .ten i{background:var(--c);border-radius:2px}
@@ -161,10 +162,10 @@ body.hc .opt{border-width:5px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:2px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row small{display:block;color:var(--ink-2);font-size:.85rem}
-.sw{width:68px;height:38px;border-radius:20px;border:0;background:var(--line);position:relative;flex:none}
-.sw::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:var(--surface);transition:left .15s}
+.sw{width:76px;height:44px;border-radius:22px;border:0;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:var(--surface);transition:left .15s}
 .sw[aria-checked="true"]{background:var(--ok)}
-.sw[aria-checked="true"]::after{left:34px}
+.sw[aria-checked="true"]::after{left:36px}
 .seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .seg button{min-height:46px;padding:6px 12px;border-radius:var(--as-radio-control,14px);border:3px solid var(--line);background:var(--surface)}
 .seg button[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 20%,var(--surface))}
@@ -205,6 +206,9 @@ body.en-juego .stage .prompt{margin:2px 0 calc(8px*var(--k))}
 .franja .msj .icon-btn[disabled]{opacity:.35}
 /* REQ-CLI-ISL-26: la letra pedida se ve en minúscula o en MAYÚSCULA según lo elegido (acceso, nivel 0). */
 .letra{text-transform:lowercase} body.may .letra{text-transform:uppercase}
+/* REQ-CLI-ISL-27: las láminas de las opciones, de las cartas y de las figuras a buscar no bajan de --lam-min (modulo.json, 56 px).
+   Si así la actividad no entra, el motor la arma con menos opciones. */
+.opt .lam,.card .face .lam,.cgrid .cell:not(.blk):not(.card)>svg{min-width:var(--lam-min,56px);min-height:var(--lam-min,56px)}
 .medir{position:absolute;visibility:hidden;left:0;top:0;pointer-events:none}
 @keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes glow{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 45%,transparent)}}
@@ -292,7 +296,13 @@ const limiteMs=()=>(RUTAS[S.ruta]||RUTAS['6-8']).min*60000;
 /* Aviso al portal (si está embebido): solo datos de práctica, sin datos personales. El destino exacto lo define DEV-IA. */
 /* Dentro del portal corre en un marco aislado (sin acceso a la app ni a sus datos, como la Isla de la beta 2) y solo avisa datos de práctica.
    Fuera del portal (archivo de prueba) no se envía nada a ningún lugar. */
-function avisarPortal(m){try{if(window.parent&&window.parent!==window)window.parent.postMessage(Object.assign({type:'cinco-islas-sesion',version:VERSION},m),'*')}catch(e){}}
+/* O5 (RT-ISL-001-R, anexo A): los datos de práctica se mandan solo a la página del portal que contiene el juego, nunca con destino abierto «*».
+   Se exige que el marco tenga el mismo origen que el juego. Si el origen no se puede confirmar (archivo suelto, otro sitio), no se manda nada. */
+const ORIGEN_PORTAL=(()=>{try{if(window.parent===window)return null}catch(e){return null}let o=null;
+  try{if(location.ancestorOrigins&&location.ancestorOrigins.length)o=location.ancestorOrigins[0]}catch(e){}
+  if(!o){try{o=document.referrer?new URL(document.referrer).origin:null}catch(e){o=null}}
+  return o&&o!=='null'&&/^https?:/.test(o)&&o===location.origin?o:null})();
+function avisarPortal(m){if(!ORIGEN_PORTAL)return;try{window.parent.postMessage(Object.assign({type:'cinco-islas-sesion',version:VERSION},m),ORIGEN_PORTAL)}catch(e){}}
 
 /* ===== Sonido suave (sin sonidos de error) ===== */
 let AC=null;
@@ -364,7 +374,7 @@ function groupsTrial(){const g=rnd(2,5),k=rnd(2,5),o=pick(OBJ),tot=g*k;
 const tocaN=()=>{const n=rnd(1,3);return {prompt:`Tocá el ${n}`,say:`Tocá el dado que tiene ${NUMW[n]}.`,visual:numeral(n).replace('class="nm"','class="nm" style="font-size:3.2rem"'),cols:3,
    hint:`${n} ${n===1?'punto':'puntos'}`,hintSay:`Buscá el dado con ${NUMW[n]} ${n===1?'punto':'puntos'}.`,opts:shuffle([1,2,3]).map(v=>({h:diceSVG(v),ok:v===n}))}};
 const dado=()=>{const n=rnd(1,6);return {prompt:'¿Cuántos puntos hay?',say:'¿Cuántos puntos hay en el dado?',visual:diceSVG(n),opts:numOpts(n,3,1,6)}};
-const contar=()=>{const n=rnd(3,10),o=pick(OBJ);return {prompt:'Tocá y contá. ¿Cuántos hay?',say:'Tocá cada uno y contá. ¿Cuántos hay?',visual:counter(n,o),
+const contar=()=>{const n=rnd(3,10),o=pick(OBJ);return {contarJuntos:n,prompt:'Tocá y contá. ¿Cuántos hay?',say:'Tocá cada uno y contá. ¿Cuántos hay?',visual:counter(n,o),
    hint:'Tocá cada uno una sola vez. El último número que decís es cuántos hay.',hintSay:'Tocá cada uno una sola vez. El último número que decís es cuántos hay.',opts:numOpts(n,3,1,10)}};
 const recta=()=>{const v=rnd(1,9);return {prompt:'¿En qué número está la marca?',say:'¿En qué número está la marca?',visual:lineSVG(10,v,'all'),opts:numOpts(v,3,0,10)}};
 const suma=()=>{const a=rnd(1,5),b=rnd(1,5),o=pick(OBJ);return {prompt:`${a} + ${b} = ?`,say:`${NUMW[a]} más ${NUMW[b]}. ¿Cuántos hay en total?`,visual:addVis(a,b,o),
@@ -377,14 +387,14 @@ function oddTrial(n,mode){const sh=shuffle(Object.keys(SH)),cl=shuffle([0,1,2,3,
   const od=mode==='big'?{s:sh[1],c:cl[1]}:(Math.random()<.5?{s:base.s,c:cl[1]}:{s:sh[1],c:base.c});const oi=rnd(0,n-1);
   return {prompt:'Tocá el que es diferente',say:'Tocá la figura que es diferente.',cols:n>4?3:n,hint:'Mirá la forma y el color de cada una.',hintSay:'Mirá la forma y el color de cada una.',
     opts:[...Array(n)].map((_,i)=>{const f=i===oi?od:base;return {h:shape(f.s,f.c),ok:i===oi,lab:`${SHN[f.s]} ${COLN[f.c]}`}})}}
-function cancelTrial(rows,cols,t,mode,tol){const N=rows*cols,ts=pick(Object.keys(SH)),tc=rnd(0,4);
+function cancelTrial(rows,cols,t,mode,tol){const reducir=rows*cols>9?()=>cancelTrial(3,3,3,mode,tol):null;const N=rows*cols,ts=pick(Object.keys(SH)),tc=rnd(0,4);
   const os=Object.keys(SH).filter(x=>x!==ts),oc=[0,1,2,3,4].filter(x=>x!==tc);const items=[];
   for(let i=0;i<N;i++){if(i<t){items.push({s:ts,c:tc,k:1});continue}
     if(mode==='shape')items.push({s:pick(os),c:tc,k:0});
     else if(mode==='both')items.push({s:pick(os),c:pick(oc),k:0});
     else items.push(i%2?{s:ts,c:pick(oc),k:0}:{s:pick(os),c:tc,k:0})}
   const cells=shuffle(items);
-  return {prompt:'Buscá todas las iguales a esta',say:`Buscá y tocá todas las figuras iguales a esta. Hay ${t}.`,opts:[],msjs:['Esa no. Mirá bien la figura de arriba.',`${t} de ${t}`],
+  return {prompt:'Buscá todas las iguales a esta',say:`Buscá y tocá todas las figuras iguales a esta. Hay ${t}.`,opts:[],reducir,msjs:['Esa no. Mirá bien la figura de arriba.',`${t} de ${t}`],
     mount(ctx){ctx.vis.style.display='block';
       ctx.vis.innerHTML=`<div class="sample">${shape(ts,tc)}</div><div class="cgrid" style="--cols:${cols}">${cells.map((it,i)=>`<button type="button" class="cell" data-t data-k="${it.k}" aria-label="${SHN[it.s]} ${COLN[it.c]}">${shape(it.s,it.c)}</button>`).join('')}</div>`;
       let found=0,err=0;
@@ -409,7 +419,7 @@ function streamTrial(cfg){
       ctx.fb(errs<=cfg.tol?cfg.okTxt:cfg.softTxt,errs<=cfg.tol?'ok':'soft');ctx.finish(errs<=cfg.tol,true)}
     bGo.onclick=()=>{bGo.hidden=true;bTap.hidden=false;run=true;ctx.setKey(tap);ctx.fb('','');ctx.rescan();next()};
     bTap.onclick=tap}}}
-const vig=(n,ms,noSet)=>streamTrial({n,ms,pGo:.3,tol:1,goSet:['pez'],noSet,prompt:`Tocá solo cuando aparezca el pez ${lam('pez','inl')}`,say:'Tocá el botón solo cuando aparezca el pez. Si es otro animal, esperá.',
+const vig=(n,ms,noSet)=>streamTrial({n,ms,pGo:.3,tol:MOD.tolerancias.pez,goSet:['pez'],noSet,prompt:`Tocá solo cuando aparezca el pez ${lam('pez','inl')}`,say:'Tocá el botón solo cuando aparezca el pez. Si es otro animal, esperá.',
   okTxt:'Miraste con atención y tocaste cuando era el pez.',softTxt:'Lo terminaste. Cuando aparece el pez, tocá; si no, esperá.'});
 
 /* ============ RECORDAR ============ */
@@ -423,7 +433,7 @@ function pairsTrial(np){return {prompt:'Encontrá las parejas',say:'Dá vuelta l
     $('.cgrid',ctx.vis).onclick=e=>{const b=e.target.closest('.card');if(!b||busy||ctx.locked()||b.classList.contains('up')||b.classList.contains('ok'))return;
       b.classList.add('up');SND.tap();open.push(b);
       if(open.length===2){busy=true;const [x,y]=open;open=[];
-        if(x.dataset.e===y.dataset.e){ctx.later(()=>{x.classList.add('ok');y.classList.add('ok');x.disabled=y.disabled=true;busy=false;matched++;if(matched===np)ctx.finish(err<=np)},500)}
+        if(x.dataset.e===y.dataset.e){ctx.later(()=>{x.classList.add('ok');y.classList.add('ok');x.disabled=y.disabled=true;busy=false;matched++;if(matched===np)ctx.finish(err<=np*MOD.tolerancias.memotest_por_pareja)},500)}
         else{err++;ctx.later(()=>{x.classList.remove('up');y.classList.remove('up');busy=false},1100)}}}}}}
 function corsiTrial(span,back){return {prompt:back?'Ahora al revés':'Mirá y repetí',
   say:back?'Mirá el orden. Después tocá al revés, empezando por el último.':'Mirá el orden. Después tocá en el mismo orden.',opts:[],
@@ -463,7 +473,7 @@ function flexTrial(level){const plan=level===1?['color','color','color','forma',
       card=Math.random()<.5?{s:'star',c:1}:{s:'circle',c:0};$('#card',ctx.vis).innerHTML=shape(card.s,card.c)}
     function target(){const byColor=T.findIndex(t=>t.c===card.c),byShape=T.findIndex(t=>t.s===card.s);return rule==='color'?byColor:byShape}
     [0,1].forEach(k=>{$('#t'+k,ctx.vis).onclick=()=>{if(ctx.locked())return;
-      if(k===target()){SND.tap();i++;if(i>=plan.length)ctx.finish(err<=2);else show()}
+      if(k===target()){SND.tap();i++;if(i>=plan.length)ctx.finish(err<=MOD.tolerancias.cambio_regla);else show()}
       else{err++;const b=$('#t'+k,ctx.vis);b.classList.add('shake');ctx.later(()=>b.classList.remove('shake'),400);ctx.fb(rule==='color'?'Fijate en el COLOR.':'Fijate en la FORMA.','soft');
         if(err>=3){$('#t'+target(),ctx.vis).classList.add('hint');ctx.aid()}}}});
     ctx.extraSay=()=>say(rule==='color'?'La regla es: por color.':'La regla es: por forma.');
@@ -473,7 +483,7 @@ function flexTrial(level){const plan=level===1?['color','color','color','forma',
    Cadena con diferencias claras de tamaño. Reemplaza a las rutinas hasta tener láminas de rutinas con volumen. */
 const TAM=[['abeja','abeja'],['raton','ratón'],['gato','gato'],['oveja','oveja'],['caballo','caballo'],['elefante','elefante']];
 function sizeTrial(n){const ix=sample([0,1,2,3,4,5],n).sort((x,y)=>x-y);const steps=ix.map(i=>TAM[i]);const idx=shuffle(steps.map((_,i)=>i));
-  return {prompt:'Tocá del más chico al más grande',say:`Tocá del más chico al más grande de verdad: ${leerOpc(idx.map(i=>steps[i][1]))}.`,cols:n===4?2:3,
+  return {reducir:n>4?()=>sizeTrial(4):null,prompt:'Tocá del más chico al más grande',say:`Tocá del más chico al más grande de verdad: ${leerOpc(idx.map(i=>steps[i][1]))}.`,cols:n===4?2:3,
     hint:'Pensá en cómo son de verdad, no en el tamaño del dibujo. ¿Cuál es el más chiquito?',hintSay:'Pensá en cómo son de verdad. ¿Cuál es el más chiquito?',
     opts:idx.map(i=>({h:`${lam(steps[i][0],'op64')}<span class="wd">${steps[i][1]}</span>`,say:steps[i][1],lab:steps[i][1]})),seq:steps.map((_,j)=>idx.indexOf(j))}}
 
@@ -545,12 +555,12 @@ const BANCO={
       [A(contar,'Contaste de a uno sin saltearte ninguno.','contar tocando'),A(recta,'Miraste dónde estaba la marca en la recta.','ubicar números en una recta'),A(suma,'Juntaste los dos grupos y contaste todo.','sumar con objetos')],
       [A(resta,'Contaste los que quedaron.','restar con objetos'),A(symOp,'Resolviste la cuenta.','sumar y restar hasta 20'),A(()=>Math.random()<.5?placeValue():groupsTrial(),'Contaste de a grupos.','decenas y grupos iguales')]],
  ate:[[A(()=>oddTrial(3,'big'),'Miraste bien y encontraste la diferente.','encontrar lo diferente'),A(()=>oddTrial(4,'one'),'Miraste la forma y el color.','encontrar lo diferente'),A(()=>oddTrial(6,'one'),'Revisaste una por una.','encontrar lo diferente')],
-      [A(()=>cancelTrial(3,3,2,'shape',1),'Buscaste con cuidado todas las iguales.','buscar con la mirada'),A(()=>cancelTrial(4,3,3,'both',1),'Buscaste con cuidado todas las iguales.','buscar con la mirada'),A(()=>cancelTrial(4,4,4,'conj',1),'Miraste forma y color a la vez.','buscar con la mirada')],
+      [A(()=>cancelTrial(3,3,2,'shape',MOD.tolerancias.buscar_iguales),'Buscaste con cuidado todas las iguales.','buscar con la mirada'),A(()=>cancelTrial(4,3,3,'both',MOD.tolerancias.buscar_iguales),'Buscaste con cuidado todas las iguales.','buscar con la mirada'),A(()=>cancelTrial(4,4,4,'conj',MOD.tolerancias.buscar_iguales),'Miraste forma y color a la vez.','buscar con la mirada')],
       [A(()=>vig(10,2400,['perro','gato','loro','tortuga']),'Miraste con atención y tocaste cuando era el pez.','mantener la atención'),A(()=>vig(12,2000,['perro','gato','loro','tortuga']),'Miraste con atención y tocaste cuando era el pez.','mantener la atención'),A(()=>vig(14,1700,['ballena','delfin','foca','pinguino']),'Miraste los detalles y esperaste al pez.','mantener la atención')]],
  mem:[[A(()=>pairsTrial(2),'Te acordaste dónde estaba cada carta.','recordar dónde está'),A(()=>pairsTrial(3),'Te acordaste dónde estaba cada carta.','recordar dónde está'),A(()=>missingTrial(4,3),'Miraste todos y te acordaste del que faltaba.','recordar lo que viste')],
       [A(()=>corsiTrial(2,false),'Te acordaste del orden.','recordar un orden'),A(()=>corsiTrial(3,false),'Te acordaste del orden.','recordar un orden'),A(()=>corsiTrial(4,false),'Te acordaste del orden.','recordar un orden')],
       [A(()=>corsiTrial(2,true),'Pensaste el orden al revés.','recordar y dar vuelta un orden'),A(()=>corsiTrial(3,true),'Pensaste el orden al revés.','recordar y dar vuelta un orden'),A(()=>corsiTrial(4,true),'Pensaste el orden al revés.','recordar y dar vuelta un orden')]],
- eje:[[A(()=>gng(8,2600,.7,2),'Esperaste cuando era la abeja.','esperar antes de tocar'),A(()=>gng(10,2200,.7,2),'Esperaste cuando era la abeja.','esperar antes de tocar'),A(()=>gng(12,1900,.65,1),'Esperaste cuando era la abeja.','esperar antes de tocar')],
+ eje:[[A(()=>gng(8,2600,.7,MOD.tolerancias.rana[0]),'Esperaste cuando era la abeja.','esperar antes de tocar'),A(()=>gng(10,2200,.7,MOD.tolerancias.rana[1]),'Esperaste cuando era la abeja.','esperar antes de tocar'),A(()=>gng(12,1900,.65,MOD.tolerancias.rana[2]),'Esperaste cuando era la abeja.','esperar antes de tocar')],
       [A(()=>flexTrial(1),'Cambiaste de regla cuando hacía falta.','cambiar de regla'),A(()=>flexTrial(2),'Cambiaste de regla cuando hacía falta.','cambiar de regla'),A(()=>flexTrial(3),'Miraste la regla cada vez.','cambiar de regla')],
       [A(()=>sizeTrial(3),'Pensaste cómo son de verdad y los ordenaste.','ordenar por tamaño'),A(()=>sizeTrial(4),'Pensaste cómo son de verdad y los ordenaste.','ordenar por tamaño'),A(()=>sizeTrial(5),'Pensaste cómo son de verdad y los ordenaste.','ordenar por tamaño')]],
  len:[[A(()=>vocab(3),'Escuchaste la palabra y encontraste el dibujo.','entender palabras'),A(rhyme,'Escuchaste cómo terminan las palabras.','rimas'),A(syllables,'Separaste la palabra en partes.','contar sílabas')],
@@ -596,7 +606,11 @@ function startArea(k){stopAll();
 let SES_OK_ADULTO=false;
 function nextTrial(){if(SES.n>=SES.total)return endSession();
   const k=SES.k,z=S.zonas[k],act=BANCO[k][z.est][z.grado],tr=act.f();
-  clearT();T={tr,act,errs:0,aid:false,apoyo:0,pos:0,locked:false,timers:[],key:null,t0:Date.now()};drawTrial(tr,act)}
+  clearT();T={tr,act,errs:0,aid:false,apoyo:0,pos:0,locked:false,timers:[],key:null,t0:Date.now(),adaptado:false};drawTrial(tr,act);
+  /* REQ-CLI-ISL-27: si las láminas quedarían de menos de lamina_min_px de lado, menos opciones en lugar de dibujos más chicos. */
+  if(tr.reducir&&($('#stage').dataset.entra!=='si'||ladoMin()<MOD.lamina_min_px)){const t2=tr.reducir();clearT();T.tr=t2;T.adaptado=true;drawTrial(t2,act)}}
+const ladoMin=()=>Math.min(Infinity,...$$('#stage .opt .lam, #stage .card .face .lam, #stage .cgrid .cell:not(.blk):not(.card)>svg').map(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)}).filter(x=>x>0));
+document.documentElement.style.setProperty('--lam-min',MOD.lamina_min_px+'px');
 /* Mensajes que pueden aparecer en la franja (textos de PSP-SR del prototipo). Sirven para reservar el alto de la franja antes de jugar. */
 const MSJ_OPCIONES=['Probaste otra vez y lo encontraste.','Casi. Probá otra vez.','Mirá, es este. Tocalo.'];
 const MSJ_FIJOS=[...MSJ_OPCIONES,'Esa no. Mirá bien la figura de arriba.','Mirá…','Ahora vos',
@@ -628,6 +642,12 @@ function drawTrial(tr,act){const k=SES.k;document.body.classList.add('en-juego')
   /* Después de 3 errores seguidos, la consigna llega con la pista desde el inicio (M10-5, REQ-CLI-ISL-08) */
   if(pistaYa){T.hinted=true;T.aid=true;T.apoyo=1}
   reservarFranja(tr,act);ajustar();scanStart()}
+/* FEC-019 v0.2 §5.3: al primer error en «contar tocando», la pista de nivel 1 cuenta en voz alta junto con la persona mientras cada
+   objeto se ilumina. Es la única voz que suena sin tocar el parlante, porque la ficha la define como la pista misma. El ítem queda con ayuda. */
+function contarJuntos(n){const TT=T,objs=$$('#vis [data-cnt]');objs.forEach(o=>o.classList.remove('counted'));T.aid=true;T.apoyo=Math.max(T.apoyo,1);
+  say('Contemos juntos.');
+  objs.forEach((o,i)=>{TT.timers.push(setTimeout(()=>{if(T!==TT)return;o.classList.add('counted','lit');say(NUMW[i+1]||String(i+1));
+    TT.timers.push(setTimeout(()=>o.classList.remove('lit'),700))},1400+i*1000))})}
 function mostrarPista(){const p=$('#pista');if(p){p.classList.remove('reservada');p.removeAttribute('aria-hidden')}}
 /* Reserva el alto de la franja para el mensaje más largo que puede salir en este juego: así nada empuja lo de arriba. */
 function reservarFranja(tr,act){const f=$('#fb');if(!f)return;const m=document.createElement('p');m.className='fb medir';m.style.width=f.clientWidth+'px';f.parentNode.appendChild(m);
@@ -644,7 +664,7 @@ function ajustar(){const st=$('#stage');if(!st)return;let k=1;
   st.dataset.k=k;st.dataset.entra=entra()?'si':'no'}
 window.addEventListener('resize',()=>{if(document.body.classList.contains('en-juego'))ajustar()});
 function done(first,keepFb){if(!T||T.locked)return;T.locked=true;T.first=!!first;
-  if(!keepFb)fb(first?T.act.proc:'Probaste otra vez y lo encontraste.','ok');SND.ok();
+  if(!keepFb)fb(first&&!T.aid?T.act.proc:'Probaste otra vez y lo encontraste.','ok');SND.ok();
   const TT=T;TT.timers.push(setTimeout(()=>{if(T===TT)finishTrial()},keepFb?2200:1600))}
 function choose(i){if(!T||T.locked)return;const tr=T.tr,btn=$(`.opt[data-i="${i}"]`);
   if(!btn||btn.classList.contains('gone')||btn.classList.contains('picked'))return;
@@ -655,16 +675,17 @@ function choose(i){if(!T||T.locked)return;const tr=T.tr,btn=$(`.opt[data-i="${i}
     done(T.errs===0)}
   else{T.errs++;btn.classList.add('try');fb('Casi. Probá otra vez.','soft');
     if(!tr.seq){const TT=T;TT.timers.push(setTimeout(()=>{if(T===TT)btn.classList.add('gone')},450))}else{btn.classList.remove('try');btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),450)}
-    if(T.errs===1&&tr.hint&&!T.hinted){T.hinted=true;T.aid=true;T.apoyo=Math.max(T.apoyo,1);mostrarPista();sayAuto(tr.hintSay||'Probá otra vez.')}
+    if(T.errs===1&&tr.hint&&!T.hinted){T.hinted=true;T.aid=true;T.apoyo=Math.max(T.apoyo,1);mostrarPista();if(tr.contarJuntos)contarJuntos(tr.contarJuntos);else sayAuto(tr.hintSay||'Probá otra vez.')}
     if(T.errs>=2){
       const nx=tr.seq?$(`.opt[data-i="${tr.seq[T.pos]}"]`):$$('.opt').find((b,j)=>tr.opts[j].ok);if(nx){nx.classList.add('hint');T.aid=true;T.apoyo=Math.max(T.apoyo,2)}fb('Mirá, es este. Tocalo.','soft')}
     scanStart()}}
 /* Ajuste de dificultad (REQ-CLI-ISL-05 a 10, M10): ventana por isla, mínimo de ítems; sube con aciertos y sin ayuda (como máximo un paso por sesión);
    baja con pocos aciertos o errores seguidos; en Fácil, con errores seguidos otra vez, se deja la isla por hoy (piso). Solo entre grados de la Estación (C5).
    Los números están en modulo.json (m10). */
-function finishTrial(){const z=S.zonas[SES.k],first=T.first,aid=T.aid;
+/* REQ-CLI-ISL-06 (v0.2): acierto = sin ayuda de aprendizaje y dentro de la tolerancia de la actividad (tabla 5.2.1). Con ayuda nunca es acierto. */
+function finishTrial(){const z=S.zonas[SES.k],aid=T.aid,first=T.first&&!aid;
   const now=Date.now();tiempoHoy();S.tiempo.ms+=Math.min(now-SES.mark,MOD.tiempo_por_item_max_ms);SES.mark=now;
-  SES.items.push({isla:SES.k,estacion:EST[z.est],grado:GRADO[z.grado],actividad:T.act.hab,acierto:!!first,con_ayuda:!!aid,apoyo_max:T.apoyo,ms:now-T.t0});
+  SES.items.push({isla:SES.k,estacion:EST[z.est],grado:GRADO[z.grado],actividad:T.act.hab,acierto:!!first,con_ayuda:!!aid,apoyo_max:T.apoyo,adaptado_por_pantalla:!!T.adaptado,ms:now-T.t0});
   SES.n++;z.items++;z.win.push({ok:first,aid});if(z.win.length>M10.ventana)z.win.shift();z.consec=first?0:z.consec+1;
   const n=z.win.length,pOk=z.win.filter(x=>x.ok).length/n,pSin=z.win.filter(x=>!x.aid).length/n;
   if(first)SES.moreHelp=false;
@@ -720,7 +741,7 @@ function respirar(volver){stopAll();let bt=null,n=0;
   app.innerHTML=`<div class="stage center"><div class="top"><span style="width:56px"></span><div class="prompt" style="flex:1">Respirar un momento</div>${parlante()}</div><div class="bubble on" id="bub" aria-live="polite">Tomá aire</div>
    <div class="stack"><button class="btn alt" id="bFin" type="button" data-t>Terminar</button></div></div>`;
   const b=$('#bub');const f=()=>{const t=n%2?'Soltá el aire':'Tomá aire';b.textContent=t;sayAuto(t);n++};f();bt=setInterval(f,4000);
-  const fin=setTimeout(()=>{clearInterval(bt);b.classList.remove('on');b.textContent='Muy bien'},60000);
+  const fin=setTimeout(()=>{clearInterval(bt);b.classList.remove('on');b.textContent='Listo. Respiraste despacio.'},60000);
   $('#bFin').onclick=()=>{clearInterval(bt);clearTimeout(fin);volver()};$('#bSayP').onclick=()=>say(b.textContent);scanStart()}
 /* Cierre suave por tiempo de la ruta (T08, M01-2): no se bloquea en 6–12; en 3–5 hace falta la persona adulta para seguir. */
 function cierreSuave(){stopAll();const r35=S.ruta==='3-5';
@@ -835,7 +856,7 @@ $('#proto').innerHTML='Versión de prueba<span class="fuera-juego"> · contenido
 /* Solo para las pruebas automáticas del repositorio (tests/cinco-islas.e2e.js): con #prueba-automatica se exponen los bancos para revisarlos.
    No cambia nada del juego ni guarda nada. */
 if(location.hash==='#prueba-automatica')window.__ISL={BANCO,LEX,PARECIDOS,RIM,SIL,IDEAS,OPP,CLOZE,EMO,MOD,ZONAS,MSJ_FIJOS,TAM,DESC_EST,
-  estado:()=>S,sesion:()=>SES,item:()=>T,guardar:save,
+  estado:()=>S,sesion:()=>SES,item:()=>T,ladoMin,guardar:save,
   jugar:(k,e,g)=>{const z=S.zonas[k];z.est=e;z.grado=g;z.win=[];z.consec=0;startArea(k)},
   terminarItem:(ok,ayuda)=>{T.locked=true;T.first=!!ok;T.aid=!!ayuda;finishTrial()},elegir:i=>choose(i),pantallaAdultos:()=>adultos(),home:()=>home()};
 applyPrefs();

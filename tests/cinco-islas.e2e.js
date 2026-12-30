@@ -1,4 +1,4 @@
-// «Cinco islas» (FEC-019 v0.1, RT-ISL-001 v1.0): prueba de punta a punta sobre el archivo suelto (python3 app/build.py --cinco-islas).
+// «Cinco islas» (FEC-019 v0.2, RT-ISL-001 v1.1): prueba de punta a punta sobre el archivo suelto (python3 app/build.py --cinco-islas).
 // Recorre las 45 actividades (5 islas × 3 Estaciones × 3 grados) en celulares bajos y verifica los casos de la sección 10 que pasan por
 // la pantalla, más los bancos (pares parecidos, regla del sonido, categorías) generando cada actividad muchas veces.
 'use strict';
@@ -9,7 +9,7 @@ const archivo = 'file://' + path.resolve(__dirname, '..', 'app', 'dist-cinco-isl
 const ISLAS = ['num', 'ate', 'mem', 'eje', 'len'];
 const VISTA_NINO = /E1|E2|E3|Explorar|Reconocer|Integrar|Fácil|Intermedio|Difícil|nivel|Estación|puntaje|%|paciente|subiste|bajaste/;
 // Textos de PSP-SR que el control marca y que DEV-IA no cambia: quedan como observación para PSP-SR (RT-ISL-001 §5).
-const OBSERVADOS = new Set(['Muy bien']);
+const OBSERVADOS = new Set([]);
 let fallas = 0, casos = 0;
 const avisos = [];
 const must = (c, m) => { casos++; if (!c) { fallas++; console.error('FALLA:', m); } };
@@ -72,7 +72,7 @@ const medir = (page) => page.evaluate(() => {
     { nombre: '360×640 barrido', w: 360, h: 640, prefs: { scan: true } },
     { nombre: '1024×768', w: 1024, h: 768, prefs: { tam: 'g', esp: true } },
   ];
-  const ks = [];
+  const ks = [], chicas = new Set();
   for (const v of vistas) {
     const { ctx, page } = await nueva(browser, { w: v.w, h: v.h, movil: v.w < 500 });
     await preparar(page, { prefs: v.prefs });
@@ -83,6 +83,9 @@ const medir = (page) => page.evaluate(() => {
         const m = await medir(page);
         const id = `${v.nombre} · ${k} E${e + 1} ${['F', 'I', 'D'][g]}`;
         ks.push(m.k);
+        const lado = await page.evaluate(() => { const T = __ISL.item(); return { lado: __ISL.ladoMin(), adaptado: T.adaptado }; });
+        must(!(lado.lado < 55.5), `${id}: lámina de ${Math.round(lado.lado)} px (REQ-CLI-ISL-27: mínimo 56)`);
+        if (lado.adaptado) chicas.add(`${v.nombre} · ${k} E${e + 1} ${['F', 'I', 'D'][g]}`);
         must(m.entra === 'si', `${id}: la actividad no entra en la pantalla (k=${m.k})`);
         must(m.sw <= m.W, `${id}: desplazamiento horizontal (${m.sw} > ${m.W})`);
         must(!m.cortadas.length, `${id}: palabras cortadas: ${m.cortadas.join(', ')}`);
@@ -112,6 +115,7 @@ const medir = (page) => page.evaluate(() => {
     await ctx.close();
   }
   console.log(`k mínimo usado para entrar: ${Math.min(...ks)}`);
+  for (const c of chicas) avisos.push(`armado con menos opciones (REQ-CLI-ISL-27): ${c}`);
 
   // ---- 2. Bancos: pares parecidos, sonido, categorías (REQ-CLI-ISL-12, 13, 14; casos 7, 8, 9, 10) ----
   {
@@ -182,6 +186,8 @@ const medir = (page) => page.evaluate(() => {
     // Todo el texto de las pantallas de cierre, respirar y piso pasa por el mismo control.
     const html = await page.content();
     for (const t of ['¡Genial!', 'Qué inteligente', 'misión', 'paciente']) must(!html.includes(t), `el archivo contiene «${t}»`);
+    must(html.includes('Listo. Respiraste despacio.') && !html.includes('Muy bien'), '5.5: el cierre de la respiración no dice «Listo. Respiraste despacio.»');
+    must(!/postMessage\([^)]*'\*'\)/.test(html), 'O5: hay un postMessage con destino abierto «*»');
     for (const t of OBSERVADOS) if (html.includes(t)) avisos.push(`texto «${t}» en la pausa para respirar: marcado por el control (M18-2), queda para PSP-SR`);
     await ctx.close();
   }
@@ -240,6 +246,75 @@ const medir = (page) => page.evaluate(() => {
     await ctx.close();
   }
 
+  // ---- 3b. FEC-019 v0.2: acierto por actividad (5.2.1), contar juntos (5.3), menos opciones (REQ-CLI-ISL-27); casos 17, 18, 19 ----
+  {
+    const { ctx, page } = await nueva(browser);
+    await preparar(page);
+    const M = await page.evaluate(() => __ISL.MOD.tolerancias);
+    must(M.buscar_iguales === 1 && M.memotest_por_pareja === 1 && M.cambio_regla === 2 && M.pez === 1 && JSON.stringify(M.rana) === '[2,2,1]', 'tabla 5.2.1: tolerancias distintas de la FEC en modulo.json');
+    // Caso 17: memotest de 3 parejas con 3 parejas fallidas y sin ayuda → acierto.
+    await page.evaluate(() => __ISL.jugar('mem', 0, 1));
+    const cartas = await page.$$eval('.card', (c) => c.map((x) => x.dataset.e));
+    const pos = {}; cartas.forEach((e, i) => (pos[e] = pos[e] || []).push(i));
+    const es = Object.keys(pos);
+    const carta = (i) => page.click(`.card >> nth=${i}`);
+    for (let f = 0; f < 3; f++) { await carta(pos[es[f]][0]); await carta(pos[es[(f + 1) % 3]][0]); await page.waitForTimeout(1250); }
+    for (const e of es) { await carta(pos[e][0]); await carta(pos[e][1]); await page.waitForTimeout(650); }
+    await page.waitForTimeout(1800);
+    let it = await page.evaluate(() => __ISL.sesion().items.slice(-1)[0]);
+    must(it && it.acierto === true && it.con_ayuda === false, `caso 17: memotest con 3 parejas fallidas no cuenta como acierto (${JSON.stringify(it)})`);
+    // Caso 18: contar tocando con un error → la voz cuenta junto con la persona; con ayuda y no acierto.
+    await page.evaluate(() => { window.__habla = []; __ISL.jugar('num', 1, 0); });
+    const n = await page.evaluate(() => __ISL.item().tr.contarJuntos);
+    const malo = await page.evaluate(() => __ISL.item().tr.opts.findIndex((o) => !o.ok));
+    await page.evaluate((i) => __ISL.elegir(i), malo);
+    await page.waitForTimeout(1400 + n * 1000 + 300);
+    const habla = await page.evaluate(() => window.__habla);
+    must(habla[0] === 'Contemos juntos.' && habla.slice(1, n + 1).join(' ') === ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'].slice(0, n).join(' '), `caso 18: la voz no cuenta junto con la persona (${habla.join(' | ')})`);
+    must(await page.evaluate(() => !document.getElementById('pista').classList.contains('reservada')), 'caso 18: la pista no se ve');
+    const bueno = await page.evaluate(() => __ISL.item().tr.opts.findIndex((o) => o.ok));
+    await page.evaluate((i) => __ISL.elegir(i), bueno);
+    await page.waitForTimeout(1800);
+    it = await page.evaluate(() => __ISL.sesion().items.slice(-1)[0]);
+    must(it && it.acierto === false && it.con_ayuda === true && it.apoyo_max >= 1, `caso 18: el ítem no quedó con ayuda y sin acierto (${JSON.stringify(it)})`);
+    // REQ-CLI-ISL-06: con ayuda nunca es acierto, aunque esté dentro de la tolerancia.
+    await page.evaluate(() => __ISL.jugar('ate', 1, 0));
+    await page.evaluate(() => { __ISL.item().aid = true; __ISL.terminarItem(true, true); });
+    it = await page.evaluate(() => __ISL.sesion().items.slice(-1)[0]);
+    must(it.acierto === false, 'REQ-CLI-ISL-06: un ítem con ayuda contó como acierto');
+    await ctx.close();
+    // Caso 19: 360 × 640 con botones extra grandes, ordenar por tamaño en Difícil → 4 animales y adaptado_por_pantalla.
+    let adaptados = 0;
+    for (const [prefs, nombre] of [[{ big: true }, 'botones extra grandes'], [{ letra: 'may', big: true, tam: 'xg' }, 'MAYÚSCULA, letra muy grande y botones extra grandes'], [{ scan: true }, 'barrido']]) {
+      const c2 = await nueva(browser, { movil: true });
+      await preparar(c2.page, { prefs });
+      for (let rep = 0; rep < 3; rep++) {
+        await c2.page.evaluate(() => __ISL.jugar('eje', 2, 2));
+        const r = await c2.page.evaluate(() => ({ n: document.querySelectorAll('.opt').length, ad: __ISL.item().adaptado, lado: __ISL.ladoMin(), entra: document.getElementById('stage').dataset.entra }));
+        must(r.lado >= 55.5 && r.entra === 'si' && (r.ad ? r.n === 4 : r.n === 5), `caso 19 (${nombre}): ${r.n} animales, lámina ${Math.round(r.lado)} px, adaptado=${r.ad}`);
+        if (rep === 0) avisos.push(`caso 19 (${nombre}, 360 × 640): ${r.n} animales de ${Math.round(r.lado)} px${r.ad ? ', adaptado_por_pantalla' : ''}`);
+        if (r.ad) adaptados++;
+        await c2.page.evaluate(() => __ISL.jugar('ate', 1, 2));
+        const q = await c2.page.evaluate(() => ({ celdas: document.querySelectorAll('.cell').length, ad: __ISL.item().adaptado, lado: __ISL.ladoMin() }));
+        if (q.ad) must(q.celdas === 9, `REQ-CLI-ISL-27 (${nombre}): buscar iguales adaptado con ${q.celdas} figuras`);
+        else must(q.lado >= 56, `REQ-CLI-ISL-27 (${nombre}): buscar iguales con figuras de ${Math.round(q.lado)} px sin adaptar`);
+      }
+      await c2.page.evaluate(() => __ISL.jugar('eje', 2, 2));
+      const ad = await c2.page.evaluate(() => __ISL.item().adaptado);
+      await c2.page.evaluate(() => __ISL.terminarItem(true, false));
+      const it2 = await c2.page.evaluate(() => __ISL.sesion().items.slice(-1)[0]);
+      must(it2.adaptado_por_pantalla === ad, `caso 19 (${nombre}): adaptado_por_pantalla no se registra como pasó`);
+      await c2.ctx.close();
+    }
+    must(adaptados > 0 || chicas.size > 0, 'REQ-CLI-ISL-27: en ninguna vista de celular hizo falta reducir: la reducción no se probó');
+    // Sin achicar: en 1024 × 768 no se adapta nada.
+    const c3 = await nueva(browser, { w: 1024, h: 768 });
+    await preparar(c3.page);
+    await c3.page.evaluate(() => __ISL.jugar('eje', 2, 2));
+    must((await c3.page.evaluate(() => document.querySelectorAll('.opt').length)) === 5, 'REQ-CLI-ISL-27: en 1024 × 768 se redujeron opciones sin necesidad');
+    await c3.ctx.close();
+  }
+
   // ---- 4. Puerta para adultos (REQ-CLI-ISL-21): un toque no abre; mantener 3 s sí ----
   {
     const { ctx, page } = await nueva(browser, { movil: true });
@@ -253,6 +328,16 @@ const medir = (page) => page.evaluate(() => {
     must(!(await page.evaluate(() => document.getElementById('app').innerText.includes('Personas adultas'))), 'puerta: 1,5 s abre la zona adulta');
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.waitForTimeout(3300); await page.mouse.up();
     must(await page.evaluate(() => document.getElementById('app').innerText.includes('Personas adultas')), 'puerta: mantener 3 s no abre la zona adulta');
+    await ctx.close();
+  }
+
+  // ---- 4b. O6: interruptores de Ajustes de 44 px ----
+  {
+    const { ctx, page } = await nueva(browser, { movil: true });
+    await preparar(page);
+    await page.click('#bSet');
+    const alto = await page.$$eval('.sw', (s) => Math.min(...s.map((x) => x.getBoundingClientRect().height)));
+    must(alto >= 44, `O6: interruptores de ${alto} px`);
     await ctx.close();
   }
 

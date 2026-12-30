@@ -1,13 +1,13 @@
 {
  "id": "cinco-islas",
  "nombre": "Cinco islas",
- "nombre_estado": "elegido por la supervisora (FEC-019 D4, 2026-12-28); antes «Isla de Juegos»",
+ "nombre_estado": "elegido por la supervisora (FEC-019 D4, 2026-12-28); reemplaza a la «Isla de Juegos» de la beta 2 cuando tenga las dos aprobaciones (decisión O1, 2026-12-30)",
  "tipo": "herramienta",
- "version": "0.1.0-prueba",
- "fecha": "2026-12-29",
- "fec": "FEC-019 v0.1",
+ "version": "0.1.1-prueba",
+ "fecha": "2026-12-30",
+ "fec": "FEC-019 v0.2",
  "referencia_clinica": "PROTO-ISL v0.1.1-prueba (contenido, textos y reglas de PSP-SR)",
- "revision_tecnica": "RT-ISL-001 v1.0",
+ "revision_tecnica": "RT-ISL-001 v1.1 (responde a RT-ISL-001-R v1.0 y su anexo A)",
  "estado": "borrador: sin registro de aprobación · solo entorno de prueba con datos sintéticos",
  "activo": false,
  "_nota": "Ficha técnica. Islas, Estaciones, grados, umbrales, tiempos y textos salen de la FEC-019 v0.1 y del PROTO-ISL v0.1.1 (contenido clínico de PSP-SR). DEV-IA solo traduce a parámetros de código lo que la ficha dice. activo=false: no entra al portal hasta tener las dos aprobaciones.",
@@ -23,17 +23,81 @@
  },
  "sesion_juegos": 6,
  "rutas": {
-  "3-5": {"nombre": "3 a 5 años", "minutos": 12, "estacion_inicial": 0, "seguir_con_adulto": true, "_minutos": "[Suposición de PSP-SR, dentro de 10–15]"},
-  "6-8": {"nombre": "6 a 8 años", "minutos": 20, "estacion_inicial": 0, "seguir_con_adulto": false},
-  "9-12": {"nombre": "9 a 12 años", "minutos": 25, "estacion_inicial": 1, "seguir_con_adulto": false, "_minutos": "[Suposición de PSP-SR, dentro de 25–30]"}
+  "3-5": {
+   "nombre": "3 a 5 años",
+   "minutos": 12,
+   "estacion_inicial": 0,
+   "seguir_con_adulto": true,
+   "_minutos": "[Suposición de PSP-SR, dentro de 10–15]"
+  },
+  "6-8": {
+   "nombre": "6 a 8 años",
+   "minutos": 20,
+   "estacion_inicial": 0,
+   "seguir_con_adulto": false
+  },
+  "9-12": {
+   "nombre": "9 a 12 años",
+   "minutos": 25,
+   "estacion_inicial": 1,
+   "seguir_con_adulto": false,
+   "_minutos": "[Suposición de PSP-SR, dentro de 25–30]"
+  }
  },
- "rutas_excluidas": ["13-18"],
- "m10": {"_nota": "FEC-019 §5.2 (REQ-CLI-ISL-05 a 10).", "ventana": 10, "minimo": 5, "subir_aciertos": 0.85, "subir_sin_ayuda": 0.70, "bajar_aciertos": 0.60, "errores_seguidos": 3, "subidas_por_sesion": 1, "nuevas_actividades_aciertos": 0.85},
+ "rutas_excluidas": [
+  "13-18"
+ ],
+ "m10": {
+  "_nota": "FEC-019 §5.2 (REQ-CLI-ISL-05 a 10).",
+  "ventana": 10,
+  "minimo": 5,
+  "subir_aciertos": 0.85,
+  "subir_sin_ayuda": 0.7,
+  "bajar_aciertos": 0.6,
+  "errores_seguidos": 3,
+  "subidas_por_sesion": 1,
+  "nuevas_actividades_aciertos": 0.85
+ },
+ "tolerancias": {
+  "_nota": "FEC-019 v0.2 tabla 5.2.1 [Probable de PSP-SR, a calibrar con la supervisora]. Opciones, secuencias y repetir un orden: 0 errores.",
+  "buscar_iguales": 1,
+  "memotest_por_pareja": 1,
+  "cambio_regla": 2,
+  "pez": 1,
+  "rana": [
+   2,
+   2,
+   1
+  ]
+ },
+ "lamina_min_px": 56,
+ "_lamina_min_px": "REQ-CLI-ISL-27 [Suposición de PSP-SR: 56 px a calibrar]. Ordenar por tamaño: máximo 4; buscar iguales: 3 × 3 con 3.",
  "barrido_factor_tiempo": 1.5,
  "tiempo_por_item_max_ms": 90000,
  "puerta_adultos_ms": 3000,
- "guardado": {"clave": "aprender-siendo-cinco-islas-prueba-v1", "donde": "solo este dispositivo (prueba). Producción: según RT-ISL-001 §4"},
- "registro": {"_nota": "FEC-019 §8. Nunca voz, texto, imagen, nombre real ni ubicación. «¿Cómo te resultó?» no se guarda.",
-  "por_item": ["isla", "estacion", "grado", "actividad", "acierto", "con_ayuda", "apoyo_max", "ms"],
-  "por_sesion": ["isla", "items", "cambio_de_grado", "piso", "terminada"]}
+ "guardado": {
+  "clave": "aprender-siendo-cinco-islas-prueba-v1",
+  "donde": "solo este dispositivo (prueba). Producción: según RT-ISL-001 §4"
+ },
+ "registro": {
+  "_nota": "FEC-019 §8. Nunca voz, texto, imagen, nombre real ni ubicación. «¿Cómo te resultó?» no se guarda.",
+  "por_item": [
+   "isla",
+   "estacion",
+   "grado",
+   "actividad",
+   "acierto",
+   "con_ayuda",
+   "apoyo_max",
+   "ms",
+   "adaptado_por_pantalla"
+  ],
+  "por_sesion": [
+   "isla",
+   "items",
+   "cambio_de_grado",
+   "piso",
+   "terminada"
+  ]
+ }
 }

@@ -2,12 +2,50 @@
 TIPO: Revisión técnica
 DE: DEV-IA
 PARA: PSP-SR (copia: Supervisora; Responsable del proyecto; Responsable técnico, a designar)
-ID: RT-ISL-001 v1.0
-FECHA: 2026-12-29
-REFIERE A: FEC-019 v0.1 (2026-12-28); PROTO-ISL v0.1.1-prueba; decisiones D1 a D4 de la supervisora (2026-12-28)
+ID: RT-ISL-001 v1.1
+FECHA: 2026-12-30
+REFIERE A: FEC-019 v0.2 (2026-12-30); RT-ISL-001-R v1.0 y su anexo A (control clínico 2 de la 0.1.0-prueba); decisión O1 de la supervisora (2026-12-30); FEC-019 v0.1; PROTO-ISL v0.1.1-prueba
 ```
 
-# RT-ISL-001 · «Cinco islas» · Revisión técnica y versión de prueba 0.1.0-prueba
+# RT-ISL-001 · «Cinco islas» · Revisión técnica
+
+> v1.1 (2026-12-30): versión de prueba **0.1.1-prueba**, construida sobre la FEC-019 v0.2. Los cambios están en la **Parte G**, al principio. Las partes A a F son las de la v1.0 (0.1.0-prueba) y quedan como historia; donde la Parte G dice otra cosa, vale la Parte G.
+
+## Parte G · v1.1: cambios de la 0.1.1-prueba (FEC-019 v0.2, RT-ISL-001-R v1.0 y anexo A)
+
+**Artefacto:** `AprenderSiendo_Cinco_islas_v0.1.1-prueba.html` · SHA-256 `b798bec586e96b44738c45d6f0bc1ba9aab95b45dcf96d98685f101a814383af` · 622 607 bytes. Batería: **3552 de 3552 verificaciones** (`node tests/cinco-islas.e2e.js`, también en la integración continua).
+
+### G.1 Para la supervisora (sin términos técnicos)
+
+[Seguro] Hice los cambios que pidió PSP-SR. El juego cuenta como «bien hecho» lo mismo que el prototipo, con la tolerancia de cada actividad. Al contar tocando, si la persona se equivoca, la voz cuenta junto con ella. La respiración cierra con «Listo. Respiraste despacio.». Los dibujos ya no quedan más chicos que 56 px: si no entran, el juego pone menos opciones. Los datos de práctica solo se mandan al portal, nunca a cualquier sitio. Los interruptores de Ajustes son más grandes. Registré su decisión de que «Cinco islas» reemplace a la «Isla de Juegos» (O1). El cambio en el portal se hace recién con las dos aprobaciones.
+
+### G.2 Trazabilidad de los cambios
+
+| Pedido | Qué hice | Verificación |
+| --- | --- | --- |
+| REQ-CLI-ISL-06 y tabla 5.2.1 | Acierto = sin ayuda y dentro de la tolerancia. Las tolerancias pasan a `modulo.json` (`tolerancias`: buscar iguales 1, memotest 1 por pareja, cambio de regla 2, pez 1, rana 2/2/1). Con ayuda nunca es acierto, aunque esté dentro de la tolerancia. | e2e: valores de la tabla, caso 17, ítem con ayuda no es acierto |
+| 5.3 Contar tocando | Tocar marca sin voz. Al primer error se ve la pista, la voz dice «Contemos juntos.» y después cuenta cada objeto mientras se ilumina (uno por segundo). El ítem queda con ayuda (apoyo 1). | e2e caso 18 (voz interceptada: «Contemos juntos. uno, dos, tres…») |
+| 5.5 Respiración | «Listo. Respiraste despacio.» en lugar de «Muy bien» | e2e: el control de textos ya no marca nada |
+| REQ-CLI-ISL-26 | Sin cambios: ya hacía lo confirmado. Los dígrafos no aparecen como letra pedida en este banco, porque la lista de letras de «letra inicial» no tiene CH ni LL. | e2e (2700 juegos) |
+| REQ-CLI-ISL-27 | Las láminas de las opciones, de las cartas y de las figuras a buscar no bajan de `lamina_min_px` (56). Si la actividad no entra así, se arma de nuevo con menos opciones: ordenar por tamaño con 4 y buscar iguales 3 × 3 con 3. Se registra `adaptado_por_pantalla`. | e2e: ninguna lámina de menos de 56 px en las 450 pantallas; reducción con barrido en buscar iguales Intermedio y Difícil |
+| Casos 17 a 19 | Agregados a la prueba | Ver G.3 sobre el caso 19 |
+| O5 | El aviso de cada sesión va solo al origen del portal que contiene el juego, como en el Memotest (O10). Si no se puede confirmar el origen (archivo suelto u otro sitio), no se manda nada. | e2e: no hay `postMessage` con «*» |
+| O6 | Interruptores de Ajustes de 44 px de alto | e2e |
+| O2 | [Probable] Al integrar al portal, la puerta de 3 segundos abre solo edad, lectura automática y grupo de actividades. Los datos de práctica, la ficha y el borrado pasan a la cuenta. El archivo suelto los sigue mostrando detrás de la puerta, porque no tiene cuenta. | Se hace al integrar |
+| O3 | `adaptado_por_pantalla` sumado a los campos por ítem. «¿Cómo te resultó?» sigue sin guardarse. | `modulo.json` |
+| O1 | Registrado en `modulo.json`. La «Isla de Juegos» se saca y «Cinco islas» entra en su lugar cuando tenga las dos aprobaciones sobre la misma versión. | Se hace al integrar |
+
+### G.3 Lo que tenés que saber (PSP-SR)
+
+1. **Caso 19.** [Seguro] En 360 × 640 con botones extra grandes, las láminas de ordenar por tamaño quedan de 77 px, así que REQ-CLI-ISL-27 no reduce y hay 5 animales. Pasa igual con MAYÚSCULA y letra muy grande. Con barrido quedan justo en 56 px y tampoco reduce. La reducción sí se activa con barrido en buscar iguales Intermedio y Difícil (3 × 3 con 3). Seguí la regla de REQ-CLI-ISL-27 («si quedarían de menos de 56 px») y no el resultado que espera el caso 19. Si querés que con botones extra grandes ordenar por tamaño tenga siempre 4, es una regla aparte y la agrego.
+2. **La voz de «contemos juntos» suena sin tocar el parlante.** [Seguro] Es la única excepción a D2, porque la FEC v0.2 la define como la pista misma. Confirmá que la supervisora lo acepta así.
+3. **«Letras que encajan» 0.1.2 frente a 0.1.1.** [Seguro] La 0.1.2-prueba (huella a86c0ba2…) es mi respuesta a RT-ABC-001-R v1.1. Cambió: O9 (el subrayado de la inicial se mide sobre la tinta real de la letra), O10 (pares parecidos g–y y G–J) y la pista de «Escuchar el sonido» después de un nombre distinto. **Las láminas no cambiaron**: el archivo de dibujos es idéntico entre las dos versiones. Ratón, abeja, ballena, delfín y zorro siguen sin registro de autoría ni de parecido (O4). Hacen falta para APR-ISL-001 y los hace la supervisora.
+
+### G.4 Pendientes para el registro de aprobación (APR-ISL-001)
+
+Control clínico 2 de esta versión (PSP-SR); registro de autoría y de parecido de las 5 láminas nuevas (O4); grabaciones de voz validadas (REQ-CLI-ISL-17); aprobación técnica del responsable técnico sobre la misma huella.
+
+
 
 **Estado:** borrador para el control clínico 2. Solo entorno de prueba y datos sintéticos. Este documento no es un registro de aprobación.
 
